@@ -391,6 +391,13 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      backup_export_tables: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          key_column: string
+          table_name: string
+        }[]
+      }
       record_action1_install_attempt: {
         Args: { p_ip_hash: string; p_success: boolean }
         Returns: number

@@ -1,5 +1,12 @@
 # Password-protected Action1 installation
 
+## Owner backup export
+
+- [x] Add a service-only table catalog and read-only backup-export endpoint.
+- [x] Add token and sensitive-column masking tests.
+- [x] Deploy and verify unconfigured, OPTIONS, method, catalog, and response-header behavior.
+- [ ] Exercise an authorized export after the owner adds LOCAL_BACKUP_TOKEN; no token has been requested or created.
+
 ## AI services section polish
 
 - [x] Add featured CRM card and balance the remaining five services.
