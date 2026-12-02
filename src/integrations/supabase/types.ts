@@ -22,6 +22,7 @@ export type Database = {
           ip_hash: string
           result: string
         }
+        ComputedFields: never
         Insert: {
           attempted_at?: string
           blocked_until?: string | null
@@ -47,6 +48,7 @@ export type Database = {
           recipient_email: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           alert_type: string
           config?: Json | null
@@ -71,6 +73,7 @@ export type Database = {
           updated_at: string | null
           value: string
         }
+        ComputedFields: never
         Insert: {
           key: string
           updated_at?: string | null
@@ -94,6 +97,7 @@ export type Database = {
           resource_name: string | null
           resource_type: string | null
         }
+        ComputedFields: never
         Insert: {
           action: string
           actor?: string
@@ -124,6 +128,7 @@ export type Database = {
           resolved: boolean
           user_role: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -146,6 +151,7 @@ export type Database = {
           period_key: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           count?: number
           period_key: string
@@ -167,6 +173,7 @@ export type Database = {
           name: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           color?: string | null
           created_at?: string
@@ -199,6 +206,7 @@ export type Database = {
           tags: string[] | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           alias?: string | null
           client?: string | null
@@ -247,6 +255,7 @@ export type Database = {
           triggered_by: string | null
           user_role: string | null
         }
+        ComputedFields: never
         Insert: {
           alert_sent?: boolean | null
           completed_at?: string | null
@@ -296,6 +305,7 @@ export type Database = {
           script_name: string | null
           user_role: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -322,6 +332,7 @@ export type Database = {
           script_name: string
           user_role: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           event_type: string
@@ -350,6 +361,7 @@ export type Database = {
           script_action1: string | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           category?: string
           created_at?: string | null
