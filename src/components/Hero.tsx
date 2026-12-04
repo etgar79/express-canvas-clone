@@ -59,7 +59,7 @@ export const Hero = () => {
               אני בונה לעסקים אוטומציות שקוראות מסמכים, מעדכנות מלאי ופותחות רשומות ב-CRM, ודואג לכל ה-IT של העסק. נסו כאן עם חשבונית לדוגמה.
             </p>
             <p className="animate-fade-in mx-auto lg:mx-0 mt-4 max-w-xl text-base md:text-lg font-semibold text-orange-200" style={{ animationDelay: "0.22s" }}>
-              אחרי הדמו, אני בונה את זה אצלכם. ישירות מולי, בלי מוקד.
+              אחרי הדמו, אני בונה את זה בשבילכם, מותאם לעסק שלכם. ישירות מולי, בלי מוקד.
             </p>
 
             <div className="animate-fade-in mt-9 flex flex-col sm:flex-row items-stretch sm:items-center justify-center lg:justify-start gap-3" style={{ animationDelay: "0.3s" }}>
