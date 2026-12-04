@@ -1,10 +1,10 @@
 import { Button } from "@/components/ui/button";
-import { MessageCircle, Sparkles, Briefcase, AlertCircle, FileInput, PackageCheck, LayoutDashboard, ArrowLeft } from "lucide-react";
+import { MessageCircle, Sparkles, Briefcase, AlertCircle, Play, ArrowLeft } from "lucide-react";
 import { Link } from "react-router-dom";
 import { whatsappUrl } from "@/lib/whatsapp.mjs";
 import { useEffect, useRef, useState } from "react";
 import { NeuralBackground } from "@/components/NeuralBackground";
-import emblem from "@/assets/logo-emblem-192.webp";
+import { InvoiceDemo } from "@/components/InvoiceDemo";
 
 const CountUp = ({ to, suffix = "" }: { to: number; suffix?: string }) => {
   const [n, setN] = useState(to);
@@ -35,11 +35,6 @@ const CountUp = ({ to, suffix = "" }: { to: number; suffix?: string }) => {
   );
 };
 
-const STATUS = [
-  { icon: FileInput, text: "הוקמה אוטומציה לקבלת מסמכים", meta: "✓", tone: "text-emerald-300" },
-  { icon: PackageCheck, text: "עדכון מלאי אוטומטי", meta: "פעיל", tone: "text-orange-300" },
-  { icon: LayoutDashboard, text: "הוקם מסך חדש ב-CRM", meta: "✓", tone: "text-sky-300" },
-];
 
 export const Hero = () => {
   return (
@@ -53,31 +48,30 @@ export const Hero = () => {
           {/* טקסט */}
           <div className="text-center lg:text-right">
 
+            <p className="animate-fade-in mb-4 text-sm font-semibold text-orange-200/90">תמיכת IT ו-AI לעסקים · אתגר אהרוני</p>
             <h1 className="animate-fade-in text-[2.5rem] leading-[1.08] sm:text-5xl lg:text-[4.25rem] font-extrabold tracking-tight text-white">
-              תמיכת IT ו-AI לעסקים.
+              שלחו חשבונית.
               <br />
-              <span className="text-gradient-accent">ישירות מול המומחה,</span>
-              <br className="hidden sm:block" /> בלי מוקד.
+              <span className="text-gradient-accent">תראו אותה נקלטת לבד.</span>
             </h1>
 
             <p className="animate-fade-in mx-auto lg:mx-0 mt-6 max-w-xl text-lg md:text-xl leading-relaxed text-white/70" style={{ animationDelay: "0.15s" }}>
-              תחזוקת IT שוטפת, הטמעת AI ואוטומציות שחוסכות לכם שעות כל שבוע. כי טכנולוגיה צריכה לשרת אתכם, לא להפך.
+              אני בונה לעסקים אוטומציות שקוראות מסמכים, מעדכנות מלאי ופותחות רשומות ב-CRM, ודואג לכל ה-IT של העסק. נסו כאן עם חשבונית לדוגמה.
             </p>
             <p className="animate-fade-in mx-auto lg:mx-0 mt-4 max-w-xl text-base md:text-lg font-semibold text-orange-200" style={{ animationDelay: "0.22s" }}>
-              אני אתגר אהרוני. כשאתם כותבים – אני עונה. לא מוקד, לא נציג.
+              אחרי הדמו, אני בונה את זה אצלכם. ישירות מולי, בלי מוקד.
             </p>
 
             <div className="animate-fade-in mt-9 flex flex-col sm:flex-row items-stretch sm:items-center justify-center lg:justify-start gap-3" style={{ animationDelay: "0.3s" }}>
               <Button
-                asChild
+                type="button"
                 size="lg"
+                onClick={() => window.dispatchEvent(new Event("run-invoice-demo"))}
                 className="btn-shine min-h-14 rounded-2xl px-8 text-lg font-bold text-navy-950 hover:brightness-110"
                 style={{ background: "var(--gradient-button)" }}
               >
-                <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer">
-                  <MessageCircle className="ml-2 h-5 w-5" />
-                  דברו איתי בוואטסאפ
-                </a>
+                <Play className="ml-2 h-5 w-5" />
+                הפעילו את הדמו
               </Button>
               <Button
                 asChild
@@ -85,14 +79,17 @@ export const Hero = () => {
                 variant="ghost"
                 className="min-h-14 rounded-2xl px-6 text-base font-semibold text-white border border-white/20 hover:bg-white/10 hover:text-white"
               >
-                <a href={whatsappUrl("fault")} target="_blank" rel="noopener noreferrer">
-                  <AlertCircle className="ml-2 h-5 w-5 text-orange-300" />
-                  יש לי תקלה עכשיו
+                <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer">
+                  <MessageCircle className="ml-2 h-5 w-5 text-orange-300" />
+                  דברו איתי בוואטסאפ
                 </a>
               </Button>
             </div>
 
             <div className="animate-fade-in mt-5 flex flex-wrap items-center justify-center lg:justify-start gap-x-5 gap-y-2 text-sm" style={{ animationDelay: "0.4s" }}>
+              <a href={whatsappUrl("fault")} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-1.5 text-white/70 hover:text-white">
+                <AlertCircle className="h-4 w-4 text-orange-300" /> יש לי תקלה עכשיו
+              </a>
               <Link to="/ai-services/" className="inline-flex min-h-11 items-center gap-1.5 text-white/70 hover:text-white">
                 <Sparkles className="h-4 w-4 text-orange-300" /> AI לעסק
               </Link>
@@ -105,37 +102,7 @@ export const Hero = () => {
             </div>
           </div>
 
-          {/* לוח "יום שקט בעסק" */}
-          <div className="relative mx-auto w-full max-w-md lg:max-w-none" aria-hidden="true">
-            <div className="absolute -inset-6 rounded-[2rem] bg-gradient-to-br from-orange-500/20 via-transparent to-blue-500/25 blur-2xl" />
-            <div className="glass float-y relative rounded-3xl p-5 md:p-6 shadow-2xl shadow-black/40">
-              <div className="flex items-center justify-between pb-4 border-b border-white/10">
-                <div className="flex items-center gap-2">
-                  <span className="relative flex h-2.5 w-2.5">
-                    <span className="ping-soft absolute inline-flex h-full w-full rounded-full bg-emerald-400" />
-                    <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-400" />
-                  </span>
-                  <span className="text-sm font-semibold text-white">כך נראה יום שקט בעסק</span>
-                </div>
-                <span className="rounded-full border border-white/15 px-2 py-0.5 text-[11px] text-white/55">המחשה</span>
-              </div>
-              <ul className="mt-4 space-y-2.5">
-                {STATUS.map((s, i) => (
-                  <li key={s.text} className="status-in flex items-center gap-3 rounded-2xl bg-white/[0.04] border border-white/[0.06] px-3.5 py-3" style={{ animationDelay: `${0.5 + i * 0.25}s` }}>
-                    <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white/[0.06] ${s.tone}`}>
-                      <s.icon className="h-[18px] w-[18px]" />
-                    </span>
-                    <span className="flex-1 text-sm text-white/85">{s.text}</span>
-                    <span className="text-xs text-white/45 tabular-nums">{s.meta}</span>
-                  </li>
-                ))}
-              </ul>
-              <div className="mt-4 flex items-center gap-3 rounded-2xl bg-gradient-to-l from-orange-500/20 to-orange-500/5 border border-orange-400/20 px-4 py-3">
-                <img src={emblem} alt="" width={40} height={40} className="h-10 w-10 shrink-0" />
-                <span className="text-sm text-white/85">ואם משהו נתקע – אתם מדברים איתי, לא עם מוקד.</span>
-              </div>
-            </div>
-          </div>
+          <InvoiceDemo />
         </div>
 
         {/* מספרים */}
