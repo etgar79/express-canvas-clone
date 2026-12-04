@@ -110,11 +110,10 @@ export const Hero = () => {
           {[
             { n: 10, suffix: "+", label: "שנות ניסיון" },
             { n: 50, suffix: "+", label: "לקוחות מרוצים" },
-            { n: 30, suffix: "", label: "דקות לתגובה בשעות הפעילות", prefix: "<" },
+            { n: 1, suffix: "", label: "איש קשר אחד" },
           ].map((s) => (
             <div key={s.label} className="text-center lg:text-right border-white/10 lg:border-r lg:pr-6 first:border-r-0 first:pr-0">
               <div className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white" dir="ltr">
-                {s.prefix && <span className="text-orange-400">{s.prefix}</span>}
                 <CountUp to={s.n} />
                 {s.suffix && <span className="text-orange-400">{s.suffix}</span>}
               </div>
