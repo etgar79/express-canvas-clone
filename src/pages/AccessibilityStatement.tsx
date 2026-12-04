@@ -82,6 +82,13 @@ const AccessibilityStatement = () => {
               </p>
             </Card>
 
+            <Card className="p-8 border border-border bg-card shadow-sm rounded-2xl mb-8">
+              <h2 className="text-2xl font-bold mb-4 text-foreground">הסדרי נגישות פיזיים</h2>
+              <p className="text-foreground/70 leading-relaxed">
+                לעסק אין משרד לקבלת קהל. השירות ניתן מרחוק (טלפון, וואטסאפ, דוא"ל ותמיכה מרחוק) או בביקור אצל הלקוח. אם נדרשת התאמה כלשהי לקבלת השירות, אשמח לתאם אותה מראש.
+              </p>
+            </Card>
+
             <Card className="p-8 border border-accent/15 bg-accent/5 shadow-sm rounded-2xl">
               <h2 className="text-2xl font-bold mb-4 text-foreground">דיווח על בעיית נגישות</h2>
               <p className="text-foreground/70 mb-6 leading-relaxed">
