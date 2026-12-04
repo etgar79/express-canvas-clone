@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button";
-import { MessageCircle, Sparkles, Briefcase, AlertCircle, FileInput, PackageCheck, LayoutDashboard, MapPin, ArrowLeft } from "lucide-react";
+import { MessageCircle, Sparkles, Briefcase, AlertCircle, FileInput, PackageCheck, LayoutDashboard, ArrowLeft } from "lucide-react";
 import { Link } from "react-router-dom";
 import { whatsappUrl } from "@/lib/whatsapp.mjs";
 import { useEffect, useRef, useState } from "react";
@@ -48,14 +48,10 @@ export const Hero = () => {
       <NeuralBackground />
       <div className="absolute -top-40 left-1/2 h-[520px] w-[520px] -translate-x-1/2 rounded-full bg-orange-500/10 blur-[120px]" aria-hidden="true" />
 
-      <div className="container relative z-10 px-4 pt-14 pb-16 md:pt-20 md:pb-24 lg:pt-24 lg:pb-28">
+      <div className="container relative z-10 px-4 pt-12 pb-16 md:pt-20 md:pb-24 lg:pt-24 lg:pb-28">
         <div className="grid items-center gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
           {/* טקסט */}
           <div className="text-center lg:text-right">
-            <div className="eyebrow mb-6 animate-fade-in">
-              <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
-              פרדס חנה-כרכור · חדרה · בנימינה · זכרון · קיסריה
-            </div>
 
             <h1 className="animate-fade-in text-[2.5rem] leading-[1.08] sm:text-5xl lg:text-[4.25rem] font-extrabold tracking-tight text-white">
               תמיכת IT ו-AI לעסקים.
