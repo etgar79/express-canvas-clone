@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button";
-import { MessageCircle, Sparkles, Briefcase, AlertCircle, ShieldCheck, HardDriveDownload, Bot, Zap, MapPin, ArrowLeft } from "lucide-react";
+import { MessageCircle, Sparkles, Briefcase, AlertCircle, FileInput, PackageCheck, LayoutDashboard, MapPin, ArrowLeft } from "lucide-react";
 import { Link } from "react-router-dom";
 import { whatsappUrl } from "@/lib/whatsapp.mjs";
 import { useEffect, useRef, useState } from "react";
@@ -36,10 +36,9 @@ const CountUp = ({ to, suffix = "" }: { to: number; suffix?: string }) => {
 };
 
 const STATUS = [
-  { icon: ShieldCheck, text: "עדכוני אבטחה הותקנו", meta: "✓", tone: "text-emerald-300" },
-  { icon: HardDriveDownload, text: "גיבוי לילי הושלם", meta: "03:30", tone: "text-emerald-300" },
-  { icon: Bot, text: "סוכן AI ענה ללקוח בוואטסאפ", meta: "לפני 2 דק׳", tone: "text-orange-300" },
-  { icon: Zap, text: "תקלה נפתרה מרחוק", meta: "7 דק׳", tone: "text-sky-300" },
+  { icon: FileInput, text: "הוקמה אוטומציה לקבלת מסמכים", meta: "✓", tone: "text-emerald-300" },
+  { icon: PackageCheck, text: "עדכון מלאי אוטומטי", meta: "פעיל", tone: "text-orange-300" },
+  { icon: LayoutDashboard, text: "הוקם מסך חדש ב-CRM", meta: "✓", tone: "text-sky-300" },
 ];
 
 export const Hero = () => {
