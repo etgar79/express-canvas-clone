@@ -988,8 +988,8 @@ function RunScriptPanel({ scriptName, onClose, userRole }: { scriptName: string;
 }
 
 // --- Main Chat Bot ---
-export const AiChatBot = () => {
-  const [isOpen, setIsOpen] = useState(false);
+export const AiChatBot = ({ defaultOpen = false }: { defaultOpen?: boolean } = {}) => {
+  const [isOpen, setIsOpen] = useState(defaultOpen);
   useEffect(() => {
     const open = () => setIsOpen(true);
     window.addEventListener("open-ai-chat", open);

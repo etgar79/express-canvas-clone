@@ -8,6 +8,7 @@ import Index from "./pages/Index";
 import NotFound from "./pages/NotFound";
 import { RouteRobots } from "@/components/RouteRobots";
 import { HashScroll } from "@/components/HashScroll";
+import { Bot } from "lucide-react";
 
 const Diagnostics = lazy(() => import("./pages/Diagnostics"));
 const TechDashboard = lazy(() => import("./pages/TechDashboard"));
@@ -26,28 +27,41 @@ const AppLoading = () => (
   </div>
 );
 
+/** הבוט (כ-1MB קוד) נטען רק כשמבקר פותח את הצ'אט – כך עמוד הבית נטען מהר. */
 const DeferredAiChatBot = () => {
-  const [AiChatBotComponent, setAiChatBotComponent] = useState<ComponentType | null>(null);
+  const [AiChatBotComponent, setAiChatBotComponent] = useState<ComponentType<{ defaultOpen?: boolean }> | null>(null);
+  const [loading, setLoading] = useState(false);
 
-  useEffect(() => {
-    let isMounted = true;
-
+  const load = () => {
+    if (AiChatBotComponent || loading) return;
+    setLoading(true);
     import("@/components/AiChatBot")
-      .then((module) => {
-        if (isMounted) {
-          setAiChatBotComponent(() => module.AiChatBot);
-        }
-      })
+      .then((module) => setAiChatBotComponent(() => module.AiChatBot))
       .catch((error) => {
         console.error("Failed to load AI chat bot:", error);
+        setLoading(false);
       });
+  };
 
-    return () => {
-      isMounted = false;
-    };
-  }, []);
+  useEffect(() => {
+    if (AiChatBotComponent) return;
+    window.addEventListener("open-ai-chat", load);
+    return () => window.removeEventListener("open-ai-chat", load);
+  });
 
-  return AiChatBotComponent ? <AiChatBotComponent /> : null;
+  if (AiChatBotComponent) return <AiChatBotComponent defaultOpen />;
+  return (
+    <button
+      type="button"
+      onClick={load}
+      onMouseEnter={() => import("@/components/AiChatBot")}
+      className="ai-chat-fab fixed bottom-4 right-3 lg:bottom-6 lg:right-6 z-50 p-3 lg:p-4 rounded-full shadow-2xl shadow-black/25 ring-2 ring-white/20 transition-transform duration-300 hover:scale-105 bg-navy-900 text-orange-300"
+      aria-label="פתח צ'אט"
+      aria-busy={loading}
+    >
+      <Bot className={`h-7 w-7 ${loading ? "animate-pulse" : ""}`} aria-hidden="true" />
+    </button>
+  );
 };
 
 const App = () => (
