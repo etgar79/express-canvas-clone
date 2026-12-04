@@ -95,7 +95,7 @@ const Support = () => {
   return (
     <div className="min-h-screen" dir="rtl">
       <Header />
-      <main id="main-content" className="pt-[132px] lg:pt-[72px]">
+      <main id="main-content" className="pt-[68px] lg:pt-[76px]">
         <section className="py-20 relative overflow-hidden bg-background">
           <div className="absolute inset-0 grid-pattern"></div>
           <div className="absolute top-0 left-0 w-96 h-96 bg-primary/5 rounded-full blur-3xl"></div>
@@ -110,7 +110,7 @@ const Support = () => {
               <h1 className="text-4xl md:text-5xl font-bold mb-4 text-foreground">
                 כל הכלים <span className="text-accent">שלכם</span> במקום אחד
               </h1>
-              <p className="text-lg text-foreground/50 max-w-2xl mx-auto">
+              <p className="text-lg text-foreground/75 max-w-2xl mx-auto">
                 תמיכה מרחוק, קבצי עזר וכלים נוספים – הכל מרוכז כאן בשבילכם
               </p>
             </div>
@@ -125,7 +125,7 @@ const Support = () => {
                     <tool.icon className="h-6 w-6 text-accent" />
                   </div>
                   <h2 className="text-xl font-bold text-foreground mb-2">{tool.title}</h2>
-                  <p className="text-foreground/50 leading-relaxed text-sm mb-6 flex-1">{tool.description}</p>
+                  <p className="text-foreground/75 leading-relaxed text-sm mb-6 flex-1">{tool.description}</p>
                   {tool.external ? (
                     <a
                       href={tool.href}

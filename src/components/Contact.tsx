@@ -1,101 +1,74 @@
 import { whatsappUrl } from "@/lib/whatsapp.mjs";
-import { Card } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { Mail, Phone, MessageCircle, Clock } from "lucide-react";
+import { Mail, Phone, MessageCircle, Clock, MonitorSmartphone, ArrowLeft } from "lucide-react";
 
-export const Contact = () => {
-  return (
-    <section id="contact" className="scroll-mt-[132px] lg:scroll-mt-[72px] py-20 relative overflow-hidden bg-muted">
-      
-      <div className="container px-4 relative z-10">
-        <div className="max-w-5xl mx-auto">
-          <div className="text-center mb-12">
-            <span className="inline-block px-4 py-1.5 rounded-full border border-accent/25 bg-accent/8 text-accent-text text-sm mb-4">
-              דברו איתי
-            </span>
-            <h2 className="text-4xl md:text-5xl font-bold mb-4 text-foreground">
-              אשמח <span className="text-accent">לשמוע</span> מכם
-            </h2>
-            <p className="text-lg text-foreground/50 max-w-2xl mx-auto">
-              טכנאי מחשבים ושירותי AI בפרדס חנה ובאזור – צרו קשר בוואטסאפ, טלפון או מייל
-            </p>
+const CHANNELS = [
+  { icon: MessageCircle, label: "וואטסאפ", value: "שלחו הודעה", href: whatsappUrl(), external: true },
+  { icon: Phone, label: "טלפון", value: "054-536-8629", href: "tel:+972545368629", ltr: true },
+  { icon: Mail, label: "אימייל", value: "info@1979.co.il", href: "mailto:info@1979.co.il", ltr: true },
+  { icon: MonitorSmartphone, label: "תמיכה מרחוק", value: "התחברו לתמיכה", href: "https://898.tv/sos1979", external: true },
+];
+
+export const Contact = () => (
+  <section id="contact" className="scroll-mt-[68px] lg:scroll-mt-[76px] section-dark relative overflow-hidden py-20 md:py-28">
+    <div className="absolute inset-0 grid-dark" aria-hidden="true" />
+    <div className="absolute -bottom-40 right-1/2 h-[480px] w-[480px] translate-x-1/2 rounded-full bg-orange-500/15 blur-[120px]" aria-hidden="true" />
+    <div className="container relative z-10 px-4">
+      <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+        <div className="reveal text-center lg:text-right">
+          <span className="eyebrow mb-5">דברו איתי</span>
+          <h2 className="text-4xl md:text-[3.5rem] font-extrabold tracking-tight leading-[1.08] text-white">
+            כתבו לי. <span className="text-gradient-accent">אני עונה בעצמי.</span>
+          </h2>
+          <p className="mt-5 text-lg text-white/65 max-w-xl mx-auto lg:mx-0">
+            טכנאי מחשבים ושירותי AI בפרדס חנה ובאזור – שיחת היכרות קצרה וללא עלות, ואתם יודעים בדיוק מה עושים הלאה.
+          </p>
+          <div className="mt-8 flex flex-col sm:flex-row gap-3 justify-center lg:justify-start">
+            <a
+              href={whatsappUrl()}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-shine inline-flex min-h-14 items-center justify-center gap-2 rounded-2xl px-8 text-lg font-bold text-navy-950 hover:brightness-110"
+              style={{ background: "var(--gradient-button)" }}
+            >
+              <MessageCircle className="h-5 w-5" aria-hidden="true" />
+              דברו איתי בוואטסאפ
+            </a>
+            <a href="tel:+972545368629" className="inline-flex min-h-14 items-center justify-center gap-2 rounded-2xl border border-white/20 px-7 text-base font-semibold text-white hover:bg-white/10">
+              <Phone className="h-5 w-5 text-orange-300" aria-hidden="true" />
+              התקשרו עכשיו
+            </a>
           </div>
-
-          <div className="max-w-2xl mx-auto">
-            <Card className="p-6 border border-border bg-card shadow-sm rounded-2xl">
-              <h3 className="text-xl font-bold mb-6 text-foreground text-center">
-                איך ליצור קשר
-              </h3>
-
-              <div className="space-y-4">
-                <a href="tel:+972545368629" className="flex items-center gap-4 p-3 rounded-xl border border-accent/10 hover:border-accent/25 transition-colors bg-accent/5">
-                  <div className="p-2 rounded-xl border border-accent/15 bg-accent/10">
-                    <Phone className="h-5 w-5 text-accent" />
-                  </div>
-                  <div>
-                    <p className="text-xs text-foreground/40">טלפון</p>
-                    <p className="font-semibold text-foreground">054-536-8629</p>
-                  </div>
-                </a>
-
-                <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer" className="flex items-center gap-4 p-3 rounded-xl border border-accent/10 hover:border-accent/25 transition-colors bg-accent/5">
-                  <div className="p-2 rounded-xl border border-accent/15 bg-accent/10">
-                    <MessageCircle className="h-5 w-5 text-accent" />
-                  </div>
-                  <div>
-                    <p className="text-xs text-foreground/40">וואטסאפ</p>
-                    <p className="font-semibold text-foreground">שלחו הודעה</p>
-                  </div>
-                </a>
-
-                <a href="mailto:info@1979.co.il" className="flex items-center gap-4 p-3 rounded-xl border border-accent/10 hover:border-accent/25 transition-colors bg-accent/5">
-                  <div className="p-2 rounded-xl border border-accent/15 bg-accent/10">
-                    <Mail className="h-5 w-5 text-accent" />
-                  </div>
-                  <div>
-                    <p className="text-xs text-foreground/40">אימייל</p>
-                    <p className="font-semibold text-foreground">שלחו לי מייל</p>
-                  </div>
-                </a>
-
-                <a href="https://898.tv/sos1979" target="_blank" rel="noopener noreferrer" className="flex items-center gap-4 p-3 rounded-xl border border-primary/10 hover:border-primary/25 transition-colors bg-primary/5">
-                  <div className="p-2 rounded-xl border border-primary/15 bg-primary/10">
-                    <Mail className="h-5 w-5 text-primary" />
-                  </div>
-                  <div>
-                    <p className="text-xs text-foreground/40">תמיכה מרחוק</p>
-                    <p className="font-semibold text-foreground">התחברו לתמיכה</p>
-                  </div>
-                </a>
-              </div>
-
-              <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <Button asChild size="lg" className="w-full">
-                  <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer">
-                    <MessageCircle className="h-5 w-5 ml-2" />
-                    שלחו הודעה בוואטסאפ
-                  </a>
-                </Button>
-                <Button asChild size="lg" variant="outline" className="w-full">
-                  <a href="mailto:info@1979.co.il">
-                    <Mail className="h-5 w-5 ml-2" />
-                    שלחו הודעה במייל
-                  </a>
-                </Button>
-              </div>
-
-              <div className="mt-6 p-4 rounded-xl border border-accent/15 bg-accent/5">
-                <div className="flex items-center gap-2 mb-2">
-                  <Clock className="h-4 w-4 text-accent" />
-                  <p className="font-semibold text-accent-text text-sm">שעות פעילות</p>
-                </div>
-                <p className="text-foreground/50 text-sm">ראשון – חמישי: 9:00 – 18:00</p>
-                <p className="text-foreground/50 text-sm">בוואטסאפ אפשר לכתוב בכל שעה</p>
-              </div>
-            </Card>
+          <div className="mt-8 inline-flex items-start gap-3 rounded-2xl border border-white/10 bg-white/[0.04] px-5 py-4 text-right">
+            <Clock className="h-5 w-5 shrink-0 text-orange-300 mt-0.5" aria-hidden="true" />
+            <div className="text-sm">
+              <p className="font-semibold text-white">שעות פעילות</p>
+              <p className="text-white/60">ראשון – חמישי: 9:00 – 18:00</p>
+              <p className="text-white/60">בוואטסאפ אפשר לכתוב בכל שעה</p>
+            </div>
           </div>
         </div>
+
+        <div className="grid gap-3 sm:grid-cols-2">
+          {CHANNELS.map((c, i) => (
+            <a
+              key={c.label}
+              href={c.href}
+              {...(c.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+              className="reveal glass group flex flex-col rounded-3xl p-6 transition-colors hover:bg-white/[0.09]"
+              style={{ ["--reveal-delay" as string]: `${i * 90}ms` }}
+            >
+              <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white/10 text-orange-300">
+                <c.icon className="h-6 w-6" aria-hidden="true" />
+              </span>
+              <span className="mt-5 text-sm text-white/55">{c.label}</span>
+              <span className="mt-1 flex items-center justify-between gap-2 text-lg font-bold text-white">
+                <span dir={c.ltr ? "ltr" : undefined}>{c.value}</span>
+                <ArrowLeft className="h-4 w-4 text-white/40 transition-transform group-hover:-translate-x-1" aria-hidden="true" />
+              </span>
+            </a>
+          ))}
+        </div>
       </div>
-    </section>
-  );
-};
+    </div>
+  </section>
+);

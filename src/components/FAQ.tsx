@@ -34,33 +34,31 @@ export const faqs = [
 
 export const FAQ = () => {
   return (
-    <section className="py-20 relative overflow-hidden bg-background">
-      
+    <section id="faq" className="py-20 md:py-28 relative overflow-hidden bg-[hsl(var(--surface-2))]">
       <div className="container px-4 relative z-10">
-        <div className="text-center mb-16">
-          <span className="inline-block px-4 py-1.5 rounded-full border border-accent/25 bg-accent/8 text-accent-text text-sm mb-4">
-            שאלות ותשובות
-          </span>
-          <h2 className="text-4xl md:text-5xl font-bold mb-4 text-foreground">
-            שאלתם? <span className="text-accent">אני עונה</span>
+        <div className="reveal text-center mb-12 md:mb-14">
+          <span className="eyebrow mb-5">שאלות ותשובות</span>
+          <h2 className="text-4xl md:text-[3.25rem] font-extrabold tracking-tight leading-[1.1] text-foreground">
+            שאלתם? <span className="text-gradient-accent">אני עונה</span>
           </h2>
-          <p className="text-lg text-foreground/50 max-w-2xl mx-auto">
+          <p className="mt-5 text-lg text-foreground/75 max-w-2xl mx-auto">
             הנה תשובות לשאלות שהכי שואלים אותי
           </p>
         </div>
-        
+
         <div className="max-w-3xl mx-auto">
           <Accordion type="single" collapsible className="space-y-3">
             {faqs.map((faq, index) => (
-              <AccordionItem 
-                key={index} 
+              <AccordionItem
+                key={index}
                 value={`item-${index}`}
-                className="border border-border rounded-2xl px-6 overflow-hidden bg-card shadow-sm"
+                className="reveal border border-border rounded-2xl px-5 md:px-6 overflow-hidden bg-card shadow-sm data-[state=open]:border-accent/30 data-[state=open]:shadow-md transition-[border-color,box-shadow]"
+                style={{ ["--reveal-delay" as string]: `${index * 50}ms` }}
               >
-                <AccordionTrigger className="text-lg font-semibold text-foreground hover:text-primary py-5 text-right">
+                <AccordionTrigger className="text-base md:text-lg font-semibold text-foreground hover:no-underline hover:text-primary py-5 text-right">
                   {faq.question}
                 </AccordionTrigger>
-                <AccordionContent className="text-foreground/50 pb-5 leading-relaxed">
+                <AccordionContent className="text-foreground/75 pb-5 leading-relaxed text-[15px]">
                   {faq.answer}
                 </AccordionContent>
               </AccordionItem>

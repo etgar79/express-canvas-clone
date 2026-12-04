@@ -108,13 +108,13 @@ export default function Diagnostics() {
       {/* Header */}
       <div className="border-b border-border/50 bg-card/80 backdrop-blur-md sticky top-0 z-10">
         <div className="container px-4 py-4 flex justify-between items-center">
-          <Link to="/" className="flex items-center gap-2 text-foreground/50 hover:text-accent transition-colors text-sm">
+          <Link to="/" className="flex items-center gap-2 text-foreground/75 hover:text-accent transition-colors text-sm">
             <ArrowRight className="h-4 w-4" />
             חזרה לאתר
           </Link>
           <div className="flex items-center gap-2">
             <Bot className="h-5 w-5 text-accent" />
-            <h1 className="text-lg font-bold text-accent">איבחון תקלות חינם</h1>
+            <h1 className="text-lg font-bold text-accent-text">איבחון תקלות חינם</h1>
           </div>
         </div>
       </div>
@@ -127,7 +127,7 @@ export default function Diagnostics() {
             <Card className="p-12 border border-border text-center bg-card rounded-2xl animate-fade-in">
               <Loader2 className="h-12 w-12 text-accent animate-spin mx-auto mb-4" />
               <p className="text-foreground text-lg font-medium">טוען פתרונות...</p>
-              <p className="text-foreground/40 mt-2 text-sm">מביא את רשימת התקלות העדכנית</p>
+              <p className="text-foreground/70 mt-2 text-sm">מביא את רשימת התקלות העדכנית</p>
             </Card>
           )}
 
@@ -180,7 +180,7 @@ export default function Diagnostics() {
                                   className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
                                     selectedCategory === cat
                                       ? "bg-accent text-accent-foreground"
-                                      : "bg-muted/50 text-foreground/50 hover:bg-muted hover:text-foreground/70 border border-border"
+                                      : "bg-muted/50 text-foreground/75 hover:bg-muted hover:text-foreground/70 border border-border"
                                   }`}
                                 >
                                   {cat === "all" ? "הכל" : cat}
@@ -191,7 +191,7 @@ export default function Diagnostics() {
                           {/* Search */}
                           {msg.issues.length > 5 && (
                             <div className="relative mb-3">
-                              <Search className="absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 text-foreground/30" />
+                              <Search className="absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 text-foreground/70" />
                               <input
                                 type="text"
                                 aria-label="חיפוש תקלה"
@@ -220,7 +220,7 @@ export default function Diagnostics() {
                       {msg.selectedIssue && (
                         <div className="mt-4">
                           <div className="bg-muted/50 border border-border rounded-xl p-4 relative group">
-                            <div className="flex items-center gap-2 mb-2 text-accent text-xs font-medium">
+                            <div className="flex items-center gap-2 mb-2 text-accent-text text-xs font-medium">
                               <Terminal className="h-3.5 w-3.5" />
                               סקריפט תיקון
                             </div>
@@ -230,7 +230,7 @@ export default function Diagnostics() {
                             <Button
                               size="sm"
                               variant="ghost"
-                              className="absolute top-3 left-3 h-8 px-3 text-xs rounded-lg bg-accent/10 hover:bg-accent/20 text-accent"
+                              className="absolute top-3 left-3 h-8 px-3 text-xs rounded-lg bg-accent/10 hover:bg-accent/20 text-accent-text"
                               onClick={() => handleCopy(msg.selectedIssue!.script, msg.selectedIssue!.id)}
                             >
                               {copied === msg.selectedIssue.id ? (
@@ -279,8 +279,8 @@ export default function Diagnostics() {
 
           {/* Footer */}
           <div className="text-center mt-8">
-            <p className="text-foreground/30 text-xs mb-3">הסקריפטים מתעדכנים באופן שוטף • הריצו כמנהל (Run as Admin)</p>
-            <Link to="/" className="text-foreground/40 hover:text-accent transition-colors text-sm inline-flex items-center gap-1">
+            <p className="text-foreground/70 text-xs mb-3">הסקריפטים מתעדכנים באופן שוטף • הריצו כמנהל (Run as Admin)</p>
+            <Link to="/" className="text-foreground/70 hover:text-accent transition-colors text-sm inline-flex items-center gap-1">
               <Home className="h-4 w-4" />
               חזרה לדף הבית
             </Link>

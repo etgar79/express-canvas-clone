@@ -40,14 +40,14 @@ const AccessibilityStatement = () => {
     <div className="min-h-screen" dir="rtl">
       <SkipLink />
       <Header />
-      <main id="main-content" className="pt-[132px] lg:pt-[72px]">
+      <main id="main-content" className="pt-[68px] lg:pt-[76px]">
         <section className="py-16 relative">
           <div className="container px-4 max-w-4xl mx-auto">
             <span className="inline-block px-4 py-1.5 rounded-full border border-accent/25 bg-accent/8 text-accent-text text-sm mb-4">
               הצהרת נגישות
             </span>
             <h1 className="text-4xl md:text-5xl font-bold mb-6 text-foreground">
-              הצהרת <span className="text-accent">נגישות</span>
+              הצהרת <span className="text-accent-text">נגישות</span>
             </h1>
             <p className="text-lg text-foreground/70 mb-10 leading-relaxed">
               ב-Tech Therapy אני מחויב להנגשת שירותיי ולאפשר גיש שוויוני לכל אדם, לרבות אנשים עם מוגבלות. כחלק ממחויבות זו, אתר זה נבנה ומתוחזק בהתאם לדרישות חוק שוויון זכויות לאנשים עם מוגבלות (תיקון: הנגשת שירותי אינטרנט), התשע"ד-2014 ולתקנות הנגישות שהותקנו מכוחו.
@@ -90,28 +90,28 @@ const AccessibilityStatement = () => {
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <a href="tel:+972545368629" className="flex flex-col items-center gap-2 p-4 rounded-xl border border-accent/15 bg-card hover:border-accent/30 transition-colors text-center">
                   <Phone className="h-6 w-6 text-accent" />
-                  <span className="text-xs text-foreground/50">טלפון</span>
+                  <span className="text-xs text-foreground/75">טלפון</span>
                   <span className="font-semibold text-foreground">054-536-8629</span>
                 </a>
                 <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer" className="flex flex-col items-center gap-2 p-4 rounded-xl border border-accent/15 bg-card hover:border-accent/30 transition-colors text-center">
                   <MessageCircle className="h-6 w-6 text-accent" />
-                  <span className="text-xs text-foreground/50">וואטסאפ</span>
+                  <span className="text-xs text-foreground/75">וואטסאפ</span>
                   <span className="font-semibold text-foreground">שלחו הודעה</span>
                 </a>
                 <a href="mailto:info@1979.co.il" className="flex flex-col items-center gap-2 p-4 rounded-xl border border-accent/15 bg-card hover:border-accent/30 transition-colors text-center">
                   <Mail className="h-6 w-6 text-accent" />
-                  <span className="text-xs text-foreground/50">אימייל</span>
+                  <span className="text-xs text-foreground/75">אימייל</span>
                   <span className="font-semibold text-foreground">info@1979.co.il</span>
                 </a>
               </div>
-              <p className="text-sm text-foreground/60 mt-6 text-center leading-relaxed">
+              <p className="text-sm text-foreground/75 mt-6 text-center leading-relaxed">
                 רכז הנגישות: <strong className="text-foreground">אתגר אהרוני</strong> · Tech Therapy Computers, פרדס חנה-כרכור
                 <br />
                 טלפון: 054-536-8629 · דוא"ל: info@1979.co.il
                 <br />
                 זמן טיפול מקובל בפנייה: עד 7 ימי עסקים.
               </p>
-              <p className="text-sm text-foreground/50 mt-4 text-center">
+              <p className="text-sm text-foreground/75 mt-4 text-center">
                 תאריך עדכון ההצהרה: 12 באוגוסט 2026
               </p>
             </Card>

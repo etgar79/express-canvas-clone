@@ -43,7 +43,7 @@ export default function Install() {
   };
   return <div className="min-h-screen" dir="rtl">
     <SkipLink /><Header />
-    <main id="main-content" className="pt-[132px] lg:pt-[72px]">
+    <main id="main-content" className="pt-[68px] lg:pt-[76px]">
       <section className="container px-4 py-16 max-w-3xl">
         <LockKeyhole className="h-8 w-8 text-primary mb-5" aria-hidden="true" />
         <h1 className="text-3xl md:text-4xl font-bold mb-8">התקנת Action1</h1>

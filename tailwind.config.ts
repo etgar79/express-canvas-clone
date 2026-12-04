@@ -48,6 +48,11 @@ export default {
           DEFAULT: "hsl(var(--card))",
           foreground: "hsl(var(--card-foreground))",
         },
+        navy: {
+          950: "hsl(var(--navy-950))",
+          900: "hsl(var(--navy-900))",
+          800: "hsl(var(--navy-800))",
+        },
         'tech-green': "hsl(var(--tech-green))",
         'tech-cyan': "hsl(var(--tech-cyan))",
         'tech-blue': "hsl(var(--tech-blue))",

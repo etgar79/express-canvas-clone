@@ -55,7 +55,7 @@ export const AccessibilityMenu = () => {
     <>
       <Button
         onClick={() => setIsOpen(true)}
-        className="fixed bottom-24 left-4 z-50 h-14 w-14 rounded-full bg-primary shadow-lg hover:bg-primary/90"
+        className="fixed bottom-[84px] left-3 lg:bottom-24 lg:left-6 z-50 h-12 w-12 lg:h-14 lg:w-14 rounded-full bg-primary text-white shadow-lg shadow-black/25 ring-2 ring-white/20 hover:bg-primary/90"
         aria-label="פתח תפריט נגישות"
       >
         <Accessibility className="h-6 w-6" />

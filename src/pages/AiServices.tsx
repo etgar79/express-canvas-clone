@@ -83,7 +83,7 @@ const AiServices = () => {
     <div className="min-h-screen" dir="rtl">
       <SkipLink />
       <Header />
-      <main id="main-content" className="pt-[132px] lg:pt-[72px]">
+      <main id="main-content" className="pt-[68px] lg:pt-[76px]">
         {/* Hero */}
         <section className="bg-gradient-to-b from-background to-muted py-16 md:py-24">
           <div className="container mx-auto px-4 max-w-5xl text-center">

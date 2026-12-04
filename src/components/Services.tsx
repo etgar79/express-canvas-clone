@@ -7,7 +7,7 @@ export const Services = () => {
       icon: Sparkles,
       title: "שירותי AI",
       question: "רוצים לשלב בינה מלאכותית בעסק?",
-      description: "ייעוץ והטמעת פתרונות AI לעסקים: צ'אטבוטים חכמים, אוטומציה מבוססת AI, יצירת תוכן, ניתוח נתונים והטמעת כלי בינה מלאכותית.",
+      description: "ייעוץ והטמעת פתרונות AI לעסקים: צ'אטבוטים חכמים, אוטומציה מבוססת AI, יצירת תוכן, ניתוח נתונים והטמעת כלי בינה מלאכותית. הסוכנים שאני בונה רצים על שרת משלי.",
       benefit: "עסק חכם ומתקדם",
       href: "/ai-services/"
     },
@@ -46,27 +46,25 @@ export const Services = () => {
       title: "תחזוקה שוטפת",
       question: "רוצים שמישהו ידאג לטכנולוגיה?",
       description: "חבילות תחזוקה חודשיות: ניטור מערכות, עדכוני אבטחה, גיבויים, ותמיכה טכנית בזמינות גבוהה בפרדס חנה ובסביבה.",
-      benefit: "ראש שקט מהטכנולוגיה",
+      benefit: "פחות תקלות, יותר עבודה",
       href: "/it-maintenance/"
     }
   ];
 
   return (
-    <section id="services" className="scroll-mt-[132px] lg:scroll-mt-[72px] py-20 relative overflow-hidden bg-muted">
-      
+    <section id="services" className="scroll-mt-[68px] lg:scroll-mt-[76px] py-20 md:py-28 relative overflow-hidden bg-background">
       <div className="container px-4 relative z-10">
-        <div className="text-center mb-16">
-          <span className="inline-block px-4 py-1.5 rounded-full border border-accent/25 bg-accent/8 text-accent-text text-sm mb-4">
-            מה אני עושה
-          </span>
-          <h2 className="text-4xl md:text-5xl font-bold mb-4 text-foreground">
-            איך אוכל <span className="text-accent">לעזור</span> לכם?
+        <div className="reveal max-w-3xl mb-12 md:mb-16 text-center md:text-right">
+          <span className="eyebrow mb-5">מה אני עושה</span>
+          <h2 className="text-4xl md:text-[3.25rem] font-extrabold tracking-tight leading-[1.1] text-foreground">
+            כל הטכנולוגיה של העסק.<br />
+            <span className="text-gradient-accent">איש מקצוע אחד.</span>
           </h2>
-          <p className="text-lg text-foreground/50 max-w-2xl mx-auto">
+          <p className="mt-5 text-lg text-foreground/75 max-w-2xl md:mr-0 mx-auto">
             שירותי AI, תיקוני מחשבים ופתרונות טכנולוגיים בפרדס חנה – עם גישה אישית לכל לקוח
           </p>
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6">
           {services.map((service, index) => (
             <ServiceCard
               key={index}
@@ -76,6 +74,9 @@ export const Services = () => {
               description={service.description}
               benefit={service.benefit}
               href={service.href}
+              featured={index === 0}
+              className={index === 0 ? "lg:row-span-2 lg:justify-center lg:p-10" : index === services.length - 1 ? "lg:col-span-3" : ""}
+              delay={(index % 3) * 90}
             />
           ))}
         </div>

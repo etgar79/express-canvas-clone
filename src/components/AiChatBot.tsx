@@ -990,6 +990,11 @@ function RunScriptPanel({ scriptName, onClose, userRole }: { scriptName: string;
 // --- Main Chat Bot ---
 export const AiChatBot = () => {
   const [isOpen, setIsOpen] = useState(false);
+  useEffect(() => {
+    const open = () => setIsOpen(true);
+    window.addEventListener("open-ai-chat", open);
+    return () => window.removeEventListener("open-ai-chat", open);
+  }, []);
   const [isUnlocked, setIsUnlocked] = useState(false);
   const [userRole, setUserRole] = useState<UserRole>("client");
   const [passwordInput, setPasswordInput] = useState("");
@@ -1123,7 +1128,7 @@ export const AiChatBot = () => {
       {!isOpen && (
         <button
           onClick={() => setIsOpen(true)}
-          className="fixed bottom-6 right-6 z-50 p-4 rounded-full shadow-2xl transition-all duration-300 hover:scale-110 bg-accent text-accent-foreground"
+          className="ai-chat-fab fixed bottom-4 right-3 lg:bottom-6 lg:right-6 z-50 p-3 lg:p-4 rounded-full shadow-2xl shadow-black/25 ring-2 ring-white/20 transition-transform duration-300 hover:scale-105 bg-navy-900 text-orange-300"
           aria-label="פתח צ'אט"
         >
           <Bot className="h-7 w-7" />
@@ -1131,7 +1136,7 @@ export const AiChatBot = () => {
       )}
 
       {isOpen && (
-        <div className="fixed bottom-6 right-6 z-50 w-[360px] max-w-[calc(100vw-2rem)] h-[520px] max-h-[calc(100vh-3rem)] bg-card border border-border rounded-2xl shadow-2xl flex flex-col overflow-hidden animate-fade-in" dir="rtl">
+        <div className="ai-chat-window fixed bottom-4 right-3 lg:bottom-6 lg:right-6 z-50 w-[360px] max-w-[calc(100vw-2rem)] h-[520px] max-h-[calc(100vh-3rem)] bg-card border border-border rounded-2xl shadow-2xl flex flex-col overflow-hidden animate-fade-in" dir="rtl">
           <div className="flex items-center justify-between px-4 py-3 border-b border-border bg-accent/10">
             <div className="flex items-center gap-2">
               <Bot className="h-5 w-5 text-accent" />

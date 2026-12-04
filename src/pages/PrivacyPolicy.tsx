@@ -8,7 +8,7 @@ import { Card } from "@/components/ui/card";
 import { Mail, Phone, MessageCircle, ShieldCheck } from "lucide-react";
 import { useEffect } from "react";
 
-const LAST_UPDATED = "12 באוגוסט 2026";
+const LAST_UPDATED = "4 בדצמבר 2026";
 
 const PrivacyPolicy = () => {
   useEffect(() => {
@@ -88,7 +88,7 @@ const PrivacyPolicy = () => {
     {
       title: "עוגיות (Cookies)",
       body: [
-        "האתר אינו משתמש בעוגיות פרסום, בכלי מדידה חיצוניים (כגון Google Analytics) או בפיקסלים של רשתות חברתיות. נעשה שימוש באחסון מקומי בדפדפן (localStorage) רק לצורך שמירת העדפות נגישות שבחרתם (גודל טקסט, ניגודיות, מצב כהה) ולשמירת מצב התחברות באזורים מוגנים. מידע זה נשאר במחשב שלכם וניתן למחוק אותו בכל עת דרך הגדרות הדפדפן.",
+        "האתר אינו משתמש בעוגיות פרסום, בכלי מדידה חיצוניים (כגון Google Analytics) או בפיקסלים של רשתות חברתיות. נעשה שימוש באחסון מקומי בדפדפן (localStorage) רק לצורך שמירת העדפות נגישות שבחרתם (גודל טקסט, ניגודיות, מצב כהה) ולשמירת מצב התחברות באזורים מוגנים, וכן לשמירת היסטוריית השיחה שלכם עם העוזר החכם באתר (ניתן למחוק אותה מתוך חלון הצ׳אט). הגופנים באתר נטענים משרת האתר עצמו, ללא פנייה לשירותי צד שלישי. מידע זה נשאר במחשב שלכם וניתן למחוק אותו בכל עת דרך הגדרות הדפדפן.",
         "אם בעתיד יוטמעו כלי אנליטיקה או פרסום, יוצג באתר באנר הסכמה שיאפשר לכם לבחור אילו סוגי עוגיות לאשר.",
       ],
     },
@@ -123,16 +123,16 @@ const PrivacyPolicy = () => {
     <div className="min-h-screen" dir="rtl">
       <SkipLink />
       <Header />
-      <main id="main-content" className="pt-[132px] lg:pt-[72px]">
+      <main id="main-content" className="pt-[68px] lg:pt-[76px]">
         <section className="py-16 relative">
           <div className="container px-4 max-w-4xl mx-auto">
             <span className="inline-block px-4 py-1.5 rounded-full border border-accent/25 bg-accent/8 text-accent-text text-sm mb-4">
               מדיניות פרטיות
             </span>
             <h1 className="text-4xl md:text-5xl font-bold mb-4 text-foreground">
-              מדיניות <span className="text-accent">פרטיות</span>
+              מדיניות <span className="text-accent-text">פרטיות</span>
             </h1>
-            <p className="text-sm text-foreground/50 mb-8">עודכן לאחרונה: {LAST_UPDATED}</p>
+            <p className="text-sm text-foreground/75 mb-8">עודכן לאחרונה: {LAST_UPDATED}</p>
 
             <div className="space-y-6">
               {sections.map((section) => (
@@ -164,17 +164,17 @@ const PrivacyPolicy = () => {
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                   <a href="tel:+972545368629" className="flex flex-col items-center gap-2 p-4 rounded-xl border border-accent/15 bg-card hover:border-accent/30 transition-colors text-center">
                     <Phone className="h-6 w-6 text-accent" aria-hidden="true" />
-                    <span className="text-xs text-foreground/50">טלפון</span>
+                    <span className="text-xs text-foreground/75">טלפון</span>
                     <span className="font-semibold text-foreground">054-536-8629</span>
                   </a>
                   <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer" className="flex flex-col items-center gap-2 p-4 rounded-xl border border-accent/15 bg-card hover:border-accent/30 transition-colors text-center">
                     <MessageCircle className="h-6 w-6 text-accent" aria-hidden="true" />
-                    <span className="text-xs text-foreground/50">וואטסאפ</span>
+                    <span className="text-xs text-foreground/75">וואטסאפ</span>
                     <span className="font-semibold text-foreground">שלחו הודעה</span>
                   </a>
                   <a href="mailto:info@1979.co.il" className="flex flex-col items-center gap-2 p-4 rounded-xl border border-accent/15 bg-card hover:border-accent/30 transition-colors text-center">
                     <Mail className="h-6 w-6 text-accent" aria-hidden="true" />
-                    <span className="text-xs text-foreground/50">אימייל</span>
+                    <span className="text-xs text-foreground/75">אימייל</span>
                     <span className="font-semibold text-foreground">info@1979.co.il</span>
                   </a>
                 </div>

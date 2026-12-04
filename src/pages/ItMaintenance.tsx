@@ -66,7 +66,7 @@ const ItMaintenance = () => {
   return (
     <div className="min-h-screen" dir="rtl">
       <SkipLink /><Header />
-      <main id="main-content" className="pt-[132px] lg:pt-[72px]">
+      <main id="main-content" className="pt-[68px] lg:pt-[76px]">
         <section className="bg-gradient-to-b from-background to-muted py-16 md:py-24">
           <div className="container px-4 max-w-5xl text-center">
             <div className="inline-flex items-center gap-2 bg-primary/10 text-primary px-4 py-2 rounded-full mb-6"><MapPin className="h-4 w-4" aria-hidden="true" /><span className="text-sm">פרדס חנה-כרכור והאזור</span></div>
