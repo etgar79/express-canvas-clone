@@ -51,7 +51,7 @@ const AiServices = () => {
     {
       icon: Workflow,
       title: "אוטומציה חכמה",
-      desc: "חיבור בין הכלים שלכם (Gmail, WhatsApp, Excel, CRM) עם AI שעושה את העבודה השחורה במקומכם.",
+      desc: "חיבור בין הכלים שלכם – Gmail, WhatsApp, Excel ו-CRM – עם AI שעושה את העבודה השחורה במקומכם.",
     },
     {
       icon: Bot,
