@@ -41,7 +41,16 @@ export default function Diagnostics() {
       if (fnError) throw fnError;
       if (data?.error) throw new Error(data.error);
       
-      const fetchedIssues = data.issues || [];
+      // הגנה כפולה: לא מציגים סקריפט עם סודות, ולא "תקלות" שהן בעצם שורות קוד שנשברו מהגיליון.
+      const SECRET_RE = /(secret|token|password|apikey|api_key)\s*=|script\.google\.com\/macros/i;
+      const CODE_LINE_RE = /^\s*(\$|#|\[|\{|\}|\)|try\b|catch\b|if\b|else\b|foreach\b|Write-Host\b|Remove-Item\b|[A-Za-z_][\w-]*\s*=)/i;
+      const fetchedIssues = ((data.issues || []) as Issue[]).filter(
+        (i) =>
+          !!i.description &&
+          !SECRET_RE.test(i.description) &&
+          !SECRET_RE.test(i.script || "") &&
+          !CODE_LINE_RE.test(i.description),
+      );
       setIssues(fetchedIssues);
       
       setMessages([

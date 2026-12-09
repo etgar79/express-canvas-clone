@@ -7,30 +7,34 @@ const corsHeaders = {
 
 const SHEET_ID = "1mR7NpQPcIxwURMKTrSP4scD7eYI4vYXnt2lBkyFNWxc";
 
-function parseCSVLine(line: string): string[] {
-  const result: string[] = [];
-  let current = "";
+// פירוק CSV מלא: תא בתוך מרכאות יכול להכיל פסיקים וירידות שורה (סקריפט מרובה-שורות).
+function parseCSV(text: string): string[][] {
+  const rows: string[][] = [];
+  let row: string[] = [];
+  let cur = "";
   let inQuotes = false;
-
-  for (let i = 0; i < line.length; i++) {
-    const char = line[i];
-    if (char === '"') {
-      if (inQuotes && i + 1 < line.length && line[i + 1] === '"') {
-        current += '"';
-        i++; // skip escaped quote
-      } else {
-        inQuotes = !inQuotes;
-      }
-    } else if (char === ',' && !inQuotes) {
-      result.push(current);
-      current = "";
-    } else {
-      current += char;
-    }
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (inQuotes) {
+      if (ch === '"') {
+        if (text[i + 1] === '"') { cur += '"'; i++; } else inQuotes = false;
+      } else cur += ch;
+    } else if (ch === '"') inQuotes = true;
+    else if (ch === ",") { row.push(cur); cur = ""; }
+    else if (ch === "\n" || ch === "\r") {
+      if (ch === "\r" && text[i + 1] === "\n") i++;
+      row.push(cur); cur = "";
+      if (row.some((c) => c.trim())) rows.push(row);
+      row = [];
+    } else cur += ch;
   }
-  result.push(current);
-  return result;
+  row.push(cur);
+  if (row.some((c) => c.trim())) rows.push(row);
+  return rows;
 }
+
+// סקריפט שמכיל סודות (טוקן, כתובת Apps Script) לא יוצא לעמוד ציבורי.
+const SECRET_RE = /(secret|token|password|apikey|api_key)\s*=|script\.google\.com\/macros/i;
 
 serve(async (req) => {
   if (req.method === "OPTIONS") {
@@ -46,23 +50,16 @@ serve(async (req) => {
     }
 
     const csvText = await response.text();
-    const lines = csvText.split("\n").filter(line => line.trim());
-
-    if (lines.length < 2) {
-      return new Response(JSON.stringify({ issues: [] }), {
-        headers: { ...corsHeaders, "Content-Type": "application/json" },
-      });
-    }
+    const rows = parseCSV(csvText);
 
     const issues = [];
-    for (let i = 1; i < lines.length; i++) {
-      const cols = parseCSVLine(lines[i]);
+    for (let i = 1; i < rows.length; i++) {
+      const cols = rows[i];
       const description = (cols[0] || "").trim();
       const script = (cols[1] || "").trim();
       const category = (cols[2] || "כללי").trim();
-      if (description) {
-        issues.push({ id: i, description, script, category });
-      }
+      if (!description || SECRET_RE.test(description) || SECRET_RE.test(script)) continue;
+      issues.push({ id: i, description, script, category });
     }
 
     return new Response(JSON.stringify({ issues }), {
