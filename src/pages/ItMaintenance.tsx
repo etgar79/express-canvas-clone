@@ -8,15 +8,29 @@ import { Button } from "@/components/ui/button";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { faqs } from "@/components/FAQ";
 import { whatsappUrl } from "@/lib/whatsapp.mjs";
-import { CheckCircle2, MapPin, MessageCircle, Phone, Monitor, Building2, Users } from "lucide-react";
+import { useReveal } from "@/hooks/use-reveal";
+import { CheckCircle2, MessageCircle, Phone, Monitor, Building2, Briefcase } from "lucide-react";
 
 const included = ["ניטור מערכות שוטף", "עדכוני אבטחה", "גיבויים אוטומטיים", "תמיכה טלפונית ובוואטסאפ", "תמיכה מרחוק", "Office 365 ופתרונות ענן", "ניהול רשתות ושרתים", "ביקור טכנאי חודשי בחבילות פרימיום"];
 const steps = ["שיחת היכרות ללא עלות", "מיפוי המחשבים והמערכות בעסק", "הצעה לחבילה מותאמת", "ליווי שוטף"];
-const audiences = [{ name: "עסקים קטנים", icon: Monitor }, { name: "עסקים בינוניים", icon: Building2 }, { name: "ארגונים", icon: Users }];
+const audiences = [
+  { name: "עסקים קטנים", desc: "כמה עמדות, מדפסת, ראוטר ומישהו אחד שמכיר את כולם.", icon: Monitor },
+  { name: "עסקים בינוניים", desc: "שרת, רשת, הרשאות וגיבויים שחייבים לעבוד כל יום.", icon: Building2 },
+  { name: "משרדים ופרילנסרים", desc: "מחשב שעובד, מיילים שמגיעים וגיבוי שלא צריך לחשוב עליו.", icon: Briefcase },
+];
+const deskCards = [
+  { tag: "גיבוי", title: "גיבוי הלילה הושלם. כל הקבצים של המשרד שמורים", chips: ["03:30", "תקין"], hot: true },
+  { tag: "אבטחה", title: "עדכוני אבטחה הותקנו ב-8 עמדות", chips: ["Windows", "Office"] },
+  { tag: "תמיכה מרחוק", title: "המדפסת בקבלה חזרה להדפיס, בלי שמישהו הגיע", chips: ["מרחוק"] },
+  { tag: "Office 365", title: "תיבת מייל לעובדת חדשה נפתחה עם ההרשאות הנכונות", chips: ["רישיון", "Teams"] },
+  { tag: "רשת", title: "הראוטר והשרת תקינים. מקום פנוי בדיסק: 62%", chips: ["ניטור"] },
+  { tag: "תזכורת", title: "חידוש הדומיין בעוד 30 יום. כבר מטופל", chips: ["דומיין"] },
+];
 const maintenanceFaqs = [faqs[4], faqs[3], faqs[5]];
 const canonicalUrl = "https://1979.co.il/it-maintenance/";
 
 const ItMaintenance = () => {
+  useReveal();
   useEffect(() => {
     document.title = "תחזוקת IT לעסקים בפרדס חנה | אתגר אהרוני – Tech Therapy";
     let description = document.querySelector<HTMLMetaElement>('meta[name="description"]');
@@ -67,22 +81,133 @@ const ItMaintenance = () => {
     <div className="min-h-screen" dir="rtl">
       <SkipLink /><Header />
       <main id="main-content" className="pt-[68px] lg:pt-[76px]">
-        <section className="bg-gradient-to-b from-background to-muted py-16 md:py-24">
-          <div className="container px-4 max-w-5xl text-center">
-            <div className="inline-flex items-center gap-2 bg-primary/10 text-primary px-4 py-2 rounded-full mb-6"><MapPin className="h-4 w-4" aria-hidden="true" /><span className="text-sm">פרדס חנה-כרכור והאזור</span></div>
-            <h1 className="text-4xl md:text-6xl font-bold mb-6 leading-tight">תחזוקת IT שוטפת לעסקים<br /><span className="text-primary">בפרדס חנה ובסביבה</span></h1>
-            <p className="text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">אני אתגר אהרוני, מייסד Tech Therapy. כל לקוח עובד ישירות מולי, בלי מוקד ובלי העברות. אני מכיר את העסק שלכם ויודע בדיוק מה אתם צריכים.</p>
+        {/* הירו + לוח מצב חי */}
+        <section className="section-dark relative overflow-hidden">
+          <div className="absolute inset-0 grid-dark" aria-hidden="true" />
+          <div className="absolute -top-40 left-1/2 h-[520px] w-[520px] -translate-x-1/2 rounded-full bg-orange-500/10 blur-[120px]" aria-hidden="true" />
+          <div className="container relative z-10 px-4 pt-14 md:pt-20 text-center">
+            <span className="eyebrow animate-fade-in">תחזוקת IT לעסקים · פרדס חנה והסביבה</span>
+            <h1 className="animate-fade-in mx-auto mt-6 max-w-[16ch] text-[2.5rem] leading-[1.08] sm:text-5xl lg:text-[4.25rem] font-extrabold tracking-tight text-white">
+              המחשבים עובדים. <span className="text-gradient-accent">אתם עובדים.</span>
+            </h1>
+            <p className="animate-fade-in mx-auto mt-6 max-w-2xl text-lg md:text-xl leading-relaxed text-white/70" style={{ animationDelay: "0.15s" }}>
+              ניטור, גיבויים, עדכוני אבטחה, Office 365 ותמיכה מרחוק או במקום. ישירות מולי, בלי מוקד ובלי העברות, אצל מי שכבר מכיר את העסק.
+            </p>
+            <div className="animate-fade-in mt-9 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3" style={{ animationDelay: "0.3s" }}>
+              <Button asChild size="lg" className="btn-shine min-h-14 rounded-2xl px-8 text-lg font-bold text-navy-950 hover:brightness-110" style={{ background: "var(--gradient-button)" }}>
+                <a href={whatsappUrl('maintenance')} target="_blank" rel="noopener noreferrer"><MessageCircle className="ml-2 h-5 w-5" />ספרו לי על העסק</a>
+              </Button>
+              <Button asChild size="lg" variant="ghost" className="min-h-14 rounded-2xl px-6 text-base font-semibold text-white border border-white/20 hover:bg-white/10 hover:text-white">
+                <a href="tel:+972545368629"><Phone className="ml-2 h-5 w-5" />054-536-8629</a>
+              </Button>
+            </div>
+
+            <div className="ai-desk mx-auto mt-14 max-w-[1060px] text-right" role="img" aria-label="המחשה: מצב המערכות בעסק הבוקר – גיבוי הושלם, עדכוני אבטחה הותקנו, מדפסת תוקנה מרחוק, תיבת מייל נפתחה, רשת ושרת תקינים, חידוש דומיין מטופל">
+              <div className="flex items-center gap-5 px-1.5 pb-4 text-sm text-white/60" aria-hidden="true">
+                <b className="whitespace-nowrap font-semibold text-white">מצב המערכות הבוקר</b>
+                <span className="hidden sm:inline">גיבויים</span>
+                <span className="hidden sm:inline">אבטחה</span>
+                <span className="hidden sm:inline">רשת</span>
+                <span className="ms-auto inline-flex items-center gap-2 text-green-300"><i className="ai-live-dot" /> הכול תקין · המחשה</span>
+              </div>
+              <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3" aria-hidden="true">
+                {deskCards.map((c, i) => (
+                  <div key={c.title} className={`ai-tile ${c.hot ? "ai-tile-hot" : ""} ${i >= 3 ? "hidden sm:flex" : "flex"}`} style={{ animationDelay: `${i * 0.15}s` }}>
+                    <small>{c.tag}</small>
+                    <h3>{c.title}</h3>
+                    <div className="mt-auto flex flex-wrap gap-1.5">{c.chips.map((ch) => <span key={ch} className="ai-chip">{ch}</span>)}</div>
+                  </div>
+                ))}
+              </div>
+            </div>
+            <a href={whatsappUrl('maintenance')} target="_blank" rel="noopener noreferrer" className="ai-ask mx-auto max-w-[1060px]">
+              <span>מה הכי מעצבן אתכם היום במחשבים של העסק?</span>
+              <span className="ai-ask-btn" aria-hidden="true"><MessageCircle className="h-5 w-5" /></span>
+              <span className="sr-only">(שלחו לי בוואטסאפ)</span>
+            </a>
           </div>
         </section>
-        <section className="py-16 md:py-24 bg-background">
-          <div className="container px-4 max-w-5xl"><h2 className="text-3xl md:text-4xl font-bold text-center mb-10">מה כלול?</h2>
-            <ul className="grid sm:grid-cols-2 gap-5">{included.map(item => <li key={item} className="flex items-start gap-3 border-b border-border pb-5"><CheckCircle2 className="h-6 w-6 text-primary shrink-0" aria-hidden="true" /><span className="text-lg">{item}</span></li>)}</ul>
+
+        {/* מה כלול */}
+        <section className="py-16 md:py-24">
+          <div className="container px-4 max-w-6xl">
+            <div className="reveal mx-auto mb-11 max-w-2xl text-center">
+              <span className="eyebrow">מה כלול</span>
+              <h2 className="mt-4 text-3xl md:text-5xl font-extrabold leading-tight tracking-tight">כל ה-IT של העסק. <span className="text-accent-text">אצל אחד.</span></h2>
+            </div>
+            <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+              {included.map((item, i) => (
+                <li key={item} className="reveal card-lift flex items-start gap-3 rounded-2xl border bg-card p-5" style={{ ["--reveal-delay" as string]: `${i * 50}ms` }}>
+                  <span className="icon-tile h-9 w-9 flex-none" aria-hidden="true"><CheckCircle2 className="h-5 w-5" /></span>
+                  <span className="pt-1 font-semibold leading-snug">{item}</span>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
-        <section className="py-16 md:py-24 bg-muted"><div className="container px-4 max-w-5xl"><h2 className="text-3xl md:text-4xl font-bold text-center mb-10">למי זה מתאים?</h2><div className="grid sm:grid-cols-3 gap-8">{audiences.map(audience => <div key={audience.name} className="text-center"><audience.icon className="h-8 w-8 mx-auto text-primary mb-4" aria-hidden="true" /><h3 className="text-xl font-bold">{audience.name}</h3></div>)}</div></div></section>
-        <section className="py-16 md:py-24 bg-background"><div className="container px-4 max-w-5xl"><h2 className="text-3xl md:text-4xl font-bold text-center mb-10">איך זה עובד?</h2><ol className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">{steps.map((step, index) => <li key={step} className="border-t border-border pt-5"><span className="text-3xl font-bold text-accent">{index + 1}</span><h3 className="text-lg font-semibold mt-3">{step}</h3></li>)}</ol></div></section>
-        <section className="py-16 md:py-24 bg-muted"><div className="container px-4 max-w-3xl"><h2 className="text-3xl md:text-4xl font-bold text-center mb-10">שאלות ותשובות</h2><Accordion type="single" collapsible>{maintenanceFaqs.map((faq, index) => <AccordionItem key={faq.question} value={`faq-${index}`}><AccordionTrigger className="text-lg text-right min-h-11">{faq.question}</AccordionTrigger><AccordionContent className="text-muted-foreground leading-relaxed">{faq.answer}</AccordionContent></AccordionItem>)}</Accordion></div></section>
-        <section className="py-16 md:py-20 bg-primary text-primary-foreground"><div className="container px-4 max-w-3xl text-center"><h2 className="text-3xl md:text-4xl font-bold mb-4">תחזוקת IT לעסק שלכם</h2><p className="text-lg mb-8">שיחת היכרות ללא עלות – אשמע על העסק ואציע פתרון שמתאים בדיוק לכם.</p><div className="flex flex-wrap gap-4 justify-center"><Button asChild size="lg" variant="secondary" className="min-h-11"><a href={whatsappUrl('maintenance')} target="_blank" rel="noopener noreferrer"><MessageCircle className="h-5 w-5 ml-2" />דברו איתי בוואטסאפ</a></Button><Button asChild size="lg" variant="outline" className="min-h-11 bg-transparent border-primary-foreground text-primary-foreground hover:bg-primary-foreground hover:text-primary"><a href="tel:+972545368629"><Phone className="h-5 w-5 ml-2" />054-536-8629</a></Button></div></div></section>
+
+        {/* למי זה מתאים */}
+        <section className="pb-16 md:pb-24">
+          <div className="container px-4 max-w-6xl">
+            <div className="reveal mx-auto mb-11 max-w-2xl text-center">
+              <span className="eyebrow">למי זה מתאים</span>
+              <h2 className="mt-4 text-3xl md:text-5xl font-extrabold leading-tight tracking-tight">עסקים שרוצים <span className="text-accent-text">לעבוד, לא לתקן.</span></h2>
+            </div>
+            <div className="grid gap-4 md:grid-cols-3">
+              {audiences.map((a, i) => (
+                <div key={a.name} className={`reveal rounded-2xl p-7 ${i === 1 ? "section-dark" : "border bg-card"}`} style={{ ["--reveal-delay" as string]: `${i * 80}ms` }}>
+                  <span className="icon-tile h-12 w-12" aria-hidden="true"><a.icon className="h-6 w-6" /></span>
+                  <h3 className={`mt-4 text-xl font-bold ${i === 1 ? "text-white" : ""}`}>{a.name}</h3>
+                  <p className={`mt-1.5 leading-relaxed ${i === 1 ? "text-white/75" : "text-muted-foreground"}`}>{a.desc}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* איך זה עובד */}
+        <section className="pb-16 md:pb-24">
+          <div className="container px-4 max-w-6xl">
+            <div className="reveal mx-auto mb-11 max-w-2xl text-center">
+              <span className="eyebrow">איך זה עובד</span>
+              <h2 className="mt-4 text-3xl md:text-5xl font-extrabold leading-tight tracking-tight">מהשיחה הראשונה <span className="text-accent-text">לשקט במשרד.</span></h2>
+            </div>
+            <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {steps.map((step, i) => (
+                <li key={step} className="reveal rounded-2xl border bg-card p-6" style={{ ["--reveal-delay" as string]: `${i * 80}ms` }}>
+                  <span className="text-2xl font-extrabold text-accent-text" aria-hidden="true">0{i + 1}</span>
+                  <h3 className="mt-2 text-lg font-bold">{step}</h3>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+
+        {/* שאלות */}
+        <section className="bg-muted/40 py-16 md:py-24">
+          <div className="container px-4 max-w-3xl">
+            <h2 className="reveal text-3xl md:text-4xl font-extrabold text-center mb-10">שאלות ותשובות</h2>
+            <Accordion type="single" collapsible>{maintenanceFaqs.map((faq, index) => <AccordionItem key={faq.question} value={`faq-${index}`}><AccordionTrigger className="text-lg text-right min-h-11">{faq.question}</AccordionTrigger><AccordionContent className="text-muted-foreground leading-relaxed">{faq.answer}</AccordionContent></AccordionItem>)}</Accordion>
+          </div>
+        </section>
+
+        {/* CTA */}
+        <section className="py-16 md:py-20">
+          <div className="container px-4 max-w-5xl">
+            <div className="reveal section-dark relative overflow-hidden rounded-3xl px-6 py-14 text-center md:px-10">
+              <h2 className="text-3xl md:text-4xl font-extrabold text-white">תחזוקת IT לעסק שלכם</h2>
+              <p className="mx-auto mt-3 mb-7 max-w-xl text-lg text-white/75">שיחת היכרות ללא עלות. אשמע על העסק ואציע פתרון שמתאים בדיוק לכם.</p>
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3">
+                <Button asChild size="lg" className="btn-shine min-h-14 rounded-2xl px-8 text-lg font-bold text-navy-950 hover:brightness-110" style={{ background: "var(--gradient-button)" }}>
+                  <a href={whatsappUrl('maintenance')} target="_blank" rel="noopener noreferrer"><MessageCircle className="ml-2 h-5 w-5" />דברו איתי בוואטסאפ</a>
+                </Button>
+                <Button asChild size="lg" variant="ghost" className="min-h-14 rounded-2xl px-6 text-base font-semibold text-white border border-white/20 hover:bg-white/10 hover:text-white">
+                  <a href="tel:+972545368629"><Phone className="ml-2 h-5 w-5" />054-536-8629</a>
+                </Button>
+              </div>
+            </div>
+          </div>
+        </section>
       </main>
       <Footer /><WhatsAppFloat /><AccessibilityMenu />
     </div>
