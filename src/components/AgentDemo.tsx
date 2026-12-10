@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { Pause, Play } from "lucide-react";
 
 // המחשה בלבד: נתוני דמה, בלי AI אמיתי ובלי נתוני לקוחות.
 type Task = { tab: string; who: string; steps: [string, string][]; result: [string, string] };
@@ -22,6 +23,7 @@ export const AgentDemo = () => {
   const [task, setTask] = useState(0);
   const [step, setStep] = useState(0);
   const [auto, setAuto] = useState(true);
+  const [paused, setPaused] = useState(false);
   const reduce = useRef(false);
 
   useEffect(() => {
@@ -30,30 +32,35 @@ export const AgentDemo = () => {
   }, []);
 
   useEffect(() => {
-    if (reduce.current) { setStep(5); return; }
+    if (reduce.current || paused) { setStep(5); return; }
     setStep(0);
     const timers: number[] = [];
     for (let k = 1; k <= 5; k++) timers.push(window.setTimeout(() => setStep(k), 250 + k * STEP_MS));
     if (auto) timers.push(window.setTimeout(() => setTask((t) => (t + 1) % TASKS.length), 250 + 6 * STEP_MS + 2200));
     return () => timers.forEach(clearTimeout);
-  }, [task, auto]);
+  }, [task, auto, paused]);
 
   const t = TASKS[task];
   return (
-    <section className="agent-demo" aria-label="המחשה: מה סוכן AI יכול לעשות בעסק">
+    <section className={`agent-demo ${paused ? "paused" : ""}`} aria-label="המחשה: מה סוכן AI יכול לעשות בעסק">
       <h2 className="text-xl md:text-2xl font-extrabold text-foreground">
         מה הייתם רוצים <span className="text-accent-text">שיקרה לבד?</span>
       </h2>
       <p className="mt-1 text-sm md:text-base text-muted-foreground">לחצו על משימה ותראו סוכן AI עושה אותה</p>
       <div className="agent-pills" role="tablist" aria-label="משימות לדוגמה">
         {TASKS.map((x, i) => (
-          <button key={x.tab} type="button" role="tab" aria-selected={i === task} className="agent-pill" onClick={() => { setAuto(false); setTask(i); }}>
+          <button key={x.tab} type="button" role="tab" aria-selected={i === task} className="agent-pill" onClick={() => { setAuto(false); setPaused(false); setTask(i); }}>
             {x.tab}
           </button>
         ))}
       </div>
-      <span className="agent-who">סוכן {t.who}</span>
-      <ol className="agent-track" aria-live="polite">
+      <div className="mt-6 flex items-center justify-center gap-3">
+        <span className="agent-who !mt-0">סוכן {t.who}</span>
+        <button type="button" className="agent-pause" aria-pressed={paused} onClick={() => setPaused((p) => !p)}>
+          {paused ? <><Play className="h-3.5 w-3.5" aria-hidden="true" />הפעלה</> : <><Pause className="h-3.5 w-3.5" aria-hidden="true" />עצירה</>}
+        </button>
+      </div>
+      <ol className="agent-track" aria-live={auto ? "off" : "polite"}>
         <i className="agent-fill" style={{ width: `${(Math.min(step, 4) / 4) * 80}%` }} aria-hidden="true" />
         {t.steps.map(([icon, label], j) => (
           <li key={label} className={`agent-node ${j < step ? "done" : j === step ? "on" : ""}`}>
