@@ -1,11 +1,19 @@
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
-import { Card } from "@/components/ui/card";
-import { Mail, Smartphone, Apple, FileText, Package, Bot, Terminal, UserCheck, LockKeyhole } from "lucide-react";
+import { WhatsAppFloat } from "@/components/WhatsAppFloat";
+import { AccessibilityMenu } from "@/components/AccessibilityMenu";
+import { SkipLink } from "@/components/SkipLink";
+import { Button } from "@/components/ui/button";
+import { whatsappUrl } from "@/lib/whatsapp.mjs";
+import { useReveal } from "@/hooks/use-reveal";
+import { Mail, Smartphone, Apple, FileText, Package, Bot, Terminal, LockKeyhole, MonitorSmartphone, MessageCircle, Phone, ArrowLeft } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useEffect } from "react";
+import type { LucideIcon } from "lucide-react";
 
-const tools = [
+type Tool = { icon: LucideIcon; title: string; description: string; href: string; external: boolean; cta: string };
+
+const tools: Tool[] = [
   {
     icon: LockKeyhole,
     title: "התקנת Action1 (לטכנאי)",
@@ -72,7 +80,36 @@ const tools = [
   },
 ];
 
+const groups = [
+  { title: "תמיכה מרחוק בנייד", eyebrow: "לטלפון", items: ["AnyDesk לאנדרואיד", "AnyDesk לאייפון"] },
+  { title: "קבצים ותוכנות", eyebrow: "להורדה", items: ["קבצי עזר", "תוכנות זמניות"] },
+  { title: "כלים חכמים", eyebrow: "לבד, בלי לחכות", items: ["מאבחן תקלות", "בוט טכנאים", "התקנת Action1 (לטכנאי)"] },
+];
+const byTitle = (t: string) => tools.find((x) => x.title === t)!;
+
+const ToolCard = ({ tool }: { tool: Tool }) => {
+  const inner = (
+    <>
+      <span className="icon-tile h-12 w-12 flex-none" aria-hidden="true"><tool.icon className="h-6 w-6" /></span>
+      <span className="flex-1">
+        <span className="block text-lg font-bold">{tool.title}</span>
+        <span className="mt-1 block text-sm leading-relaxed text-muted-foreground">{tool.description}</span>
+        <span className="mt-3 inline-flex items-center gap-1.5 text-sm font-bold text-accent-text">
+          {tool.cta} <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+        </span>
+      </span>
+    </>
+  );
+  const cls = "reveal card-lift flex h-full items-start gap-4 rounded-2xl border bg-card p-5 text-right";
+  return tool.external ? (
+    <a href={tool.href} target="_blank" rel="noopener noreferrer" className={cls}>{inner}</a>
+  ) : (
+    <Link to={tool.href} className={cls}>{inner}</Link>
+  );
+};
+
 const Support = () => {
+  useReveal();
   useEffect(() => {
     document.title = "ללקוחות קיימים | Tech Therapy – אתגר אהרוני";
     let description = document.querySelector<HTMLMetaElement>('meta[name="description"]');
@@ -94,62 +131,71 @@ const Support = () => {
 
   return (
     <div className="min-h-screen" dir="rtl">
+      <SkipLink />
       <Header />
       <main id="main-content" className="pt-[68px] lg:pt-[76px]">
-        <section className="py-20 relative overflow-hidden bg-background">
-          <div className="absolute inset-0 grid-pattern"></div>
-          <div className="absolute top-0 left-0 w-96 h-96 bg-primary/5 rounded-full blur-3xl"></div>
-          <div className="absolute bottom-0 right-0 w-80 h-80 bg-accent/5 rounded-full blur-3xl"></div>
+        <section className="section-dark relative overflow-hidden">
+          <div className="absolute inset-0 grid-dark" aria-hidden="true" />
+          <div className="absolute -top-40 left-1/2 h-[520px] w-[520px] -translate-x-1/2 rounded-full bg-orange-500/10 blur-[120px]" aria-hidden="true" />
+          <div className="container relative z-10 px-4 py-14 md:py-20">
+            <div className="grid items-center gap-10 lg:grid-cols-[1.1fr_0.9fr]">
+              <div className="text-center lg:text-right">
+                <span className="eyebrow animate-fade-in">ללקוחות קיימים</span>
+                <h1 className="animate-fade-in mt-6 text-[2.5rem] leading-[1.08] sm:text-5xl lg:text-[4rem] font-extrabold tracking-tight text-white">
+                  משהו לא עובד? <span className="text-gradient-accent">בואו נתחבר.</span>
+                </h1>
+                <p className="animate-fade-in mx-auto lg:mx-0 mt-6 max-w-xl text-lg md:text-xl leading-relaxed text-white/70" style={{ animationDelay: "0.15s" }}>
+                  תמיכה מרחוק, קבצי עזר וכלים שימושיים, הכול כאן. אפשר גם פשוט לכתוב לי.
+                </p>
+                <div className="animate-fade-in mt-8 flex flex-col sm:flex-row items-stretch sm:items-center justify-center lg:justify-start gap-3" style={{ animationDelay: "0.3s" }}>
+                  <Button asChild size="lg" variant="ghost" className="min-h-14 rounded-2xl px-6 text-base font-semibold text-white border border-white/20 hover:bg-white/10 hover:text-white">
+                    <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer"><MessageCircle className="ml-2 h-5 w-5" />וואטסאפ</a>
+                  </Button>
+                  <Button asChild size="lg" variant="ghost" className="min-h-14 rounded-2xl px-6 text-base font-semibold text-white border border-white/20 hover:bg-white/10 hover:text-white">
+                    <a href="tel:+972545368629"><Phone className="ml-2 h-5 w-5" />054-536-8629</a>
+                  </Button>
+                </div>
+              </div>
 
-          <div className="container px-4 relative z-10">
-            <div className="text-center mb-16">
-              <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-accent/25 bg-accent/8 text-accent-text text-sm mb-4">
-                <UserCheck className="h-4 w-4 text-accent" />
-                ללקוחות קיימים
-              </span>
-              <h1 className="text-4xl md:text-5xl font-bold mb-4 text-foreground">
-                כל הכלים <span className="text-accent">שלכם</span> במקום אחד
-              </h1>
-              <p className="text-lg text-foreground/75 max-w-2xl mx-auto">
-                תמיכה מרחוק, קבצי עזר וכלים נוספים – הכל מרוכז כאן בשבילכם
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
-              {tools.map((tool, index) => (
-                <Card
-                  key={index}
-                  className="p-6 hover:border-accent/30 transition-all duration-300 border border-border group bg-card shadow-sm rounded-2xl flex flex-col"
-                >
-                  <div className="p-3 rounded-xl border border-accent/15 bg-accent/8 w-fit mb-4 group-hover:bg-accent/12 transition-colors">
-                    <tool.icon className="h-6 w-6 text-accent" />
-                  </div>
-                  <h2 className="text-xl font-bold text-foreground mb-2">{tool.title}</h2>
-                  <p className="text-foreground/75 leading-relaxed text-sm mb-6 flex-1">{tool.description}</p>
-                  {tool.external ? (
-                    <a
-                      href={tool.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl font-bold text-sm transition-all duration-300 hover:shadow-xl bg-accent text-accent-foreground shadow-lg"
-                    >
-                      {tool.cta}
-                    </a>
-                  ) : (
-                    <Link
-                      to={tool.href}
-                      className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl font-bold text-sm transition-all duration-300 hover:shadow-xl bg-accent text-accent-foreground shadow-lg"
-                    >
-                      {tool.cta}
-                    </Link>
-                  )}
-                </Card>
-              ))}
+              {/* כרטיס תמיכה מרחוק */}
+              <div className="animate-fade-in ai-desk text-right" style={{ animationDelay: "0.2s", borderBottom: "1px solid hsl(220 28% 18%)", borderRadius: 22, paddingBottom: 20 }}>
+                <div className="flex items-center gap-3 pb-4 text-sm text-white/60">
+                  <b className="font-semibold text-white">תמיכה מרחוק</b>
+                  <span className="ms-auto inline-flex items-center gap-2 text-green-300"><i className="ai-live-dot" aria-hidden="true" /> מוכן לחיבור</span>
+                </div>
+                <div className="ai-tile ai-tile-hot flex !min-h-0">
+                  <small>שלב 1</small>
+                  <p className="text-xl font-bold text-navy-950">לוחצים על הכפתור ומורידים את התוכנה</p>
+                </div>
+                <div className="ai-tile mt-3 flex !min-h-0">
+                  <small>שלב 2</small>
+                  <p className="text-lg font-semibold text-white">מקריאים לי את המספר שמופיע. אתם רואים הכול ויכולים לנתק בכל רגע.</p>
+                </div>
+                <Button asChild size="lg" className="btn-shine mt-4 min-h-14 w-full rounded-2xl px-8 text-lg font-bold text-navy-950 hover:brightness-110" style={{ background: "var(--gradient-button)" }}>
+                  <a href={byTitle("תמיכה מרחוק").href} target="_blank" rel="noopener noreferrer"><MonitorSmartphone className="ml-2 h-5 w-5" />התחברו עכשיו</a>
+                </Button>
+              </div>
             </div>
           </div>
         </section>
+
+        {groups.map((g, gi) => (
+          <section key={g.title} className={gi === 0 ? "pt-16 md:pt-20 pb-10" : gi === groups.length - 1 ? "pb-16 md:pb-24" : "pb-10"}>
+            <div className="container mx-auto max-w-6xl px-4">
+              <div className="reveal mb-5 flex items-baseline gap-3">
+                <h2 className="text-2xl md:text-3xl font-extrabold tracking-tight">{g.title}</h2>
+                <span className="eyebrow">{g.eyebrow}</span>
+              </div>
+              <div className={`grid gap-4 ${g.items.length === 3 ? "md:grid-cols-3" : "md:grid-cols-2"}`}>
+                {g.items.map((t) => <ToolCard key={t} tool={byTitle(t)} />)}
+              </div>
+            </div>
+          </section>
+        ))}
       </main>
       <Footer />
+      <WhatsAppFloat />
+      <AccessibilityMenu />
     </div>
   );
 };
