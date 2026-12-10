@@ -45,7 +45,7 @@ export const Header = () => {
       className={`fixed top-0 right-0 left-0 z-50 transition-[background-color,box-shadow,border-color] duration-300 border-b ${
         scrolled || mobileMenuOpen
           ? "bg-navy-950/90 backdrop-blur-xl border-white/10 shadow-[0_10px_30px_-12px_rgba(0,0,0,0.5)]"
-          : "bg-navy-950/75 backdrop-blur-md border-white/5"
+          : "bg-navy-950/95 backdrop-blur-md border-white/5"
       }`}
     >
       <div className="container px-4 h-[68px] lg:h-[76px] flex items-center justify-between gap-4">

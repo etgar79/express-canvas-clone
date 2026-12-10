@@ -1,4 +1,4 @@
-import { Store, Building2, Factory, Rocket, CheckCircle2 } from "lucide-react";
+import { Store, Building2, Briefcase, Rocket, CheckCircle2 } from "lucide-react";
 
 const businessSizes = [
   {
@@ -16,11 +16,11 @@ const businessSizes = [
     benefits: ["ייעול תהליכים מרכזיים", "שקיפות ושליטה", "ליווי שוטף לאורך זמן"],
   },
   {
-    icon: Factory,
-    title: "ארגונים גדולים",
-    subtitle: "50+ עובדים",
-    description: "תשתיות IT יציבות, אבטחת מידע, מדיניות גיבויים, אינטגרציות מורכבות וכלי AI שמסייעים לצוותים גדולים לעבוד ביעילות.",
-    benefits: ["תכנון לטווח ארוך", "תאימות ואבטחה", "צוותים מרובים – פתרון אחד"],
+    icon: Briefcase,
+    title: "משרדים וקליניקות",
+    subtitle: "רו״ח, עו״ד, מרפאות",
+    description: "מידע רגיש שחייב להיות מוגן: הרשאות, גיבויים, תיוק מסמכים אוטומטי, קביעת תורים וסוכני AI שחוסכים עבודה משרדית.",
+    benefits: ["מידע רגיש מוגן", "פחות עבודה ידנית", "שקט מול הלקוחות"],
   },
   {
     icon: Rocket,
@@ -37,7 +37,7 @@ export const BusinessTools = () => (
       <div className="reveal max-w-3xl mx-auto text-center mb-12 md:mb-16">
         <span className="eyebrow mb-5">פתרונות לכל עסק</span>
         <h2 className="text-4xl md:text-[3.25rem] font-extrabold tracking-tight leading-[1.1] text-foreground">
-          כלים חכמים לעסקים <span className="text-gradient-accent">קטנים וגדולים</span>
+          כלים חכמים <span className="text-gradient-accent">לכל סוג של עסק</span>
         </h2>
         <p className="mt-5 text-lg text-foreground/75">
           אני מתאים את הטכנולוגיה בדיוק לצרכים שלכם – בלי פתרונות מיותרים ובלי להתפשר על מה שחשוב.
