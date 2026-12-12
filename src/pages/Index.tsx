@@ -16,8 +16,14 @@ import { useReveal } from "@/hooks/use-reveal";
 const Index = () => {
   useReveal();
   useEffect(() => {
-    document.title = "Tech Therapy | תמיכת IT ו-AI לעסקים בפרדס חנה והסביבה – אתגר אהרוני";
+    document.title = "טק תרפי Tech Therapy | תמיכת IT ו-AI לעסקים בפרדס חנה והסביבה – אתגר אהרוני";
     document.querySelector('meta[property="og:title"]')?.setAttribute("content", document.title);
+    document
+      .querySelector('meta[name="description"]')
+      ?.setAttribute(
+        "content",
+        "טכנאי מחשבים בפרדס חנה ובאזור – טק תרפי (Tech Therapy) של אתגר אהרוני מציע שירותי AI, תיקוני מחשבים, אוטומציה וייעוץ IT אישי לעסקים ולפרטיים",
+      );
     document.querySelector('link[rel="canonical"]')?.setAttribute("href", "https://1979.co.il/");
     document.querySelector('meta[property="og:url"]')?.setAttribute("content", "https://1979.co.il/");
   }, []);
