@@ -4,7 +4,7 @@ import { resolve, extname, sep } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import puppeteer from 'puppeteer';
 
-export const PRERENDER_ROUTES = ['/ai-services', '/support', '/privacy', '/accessibility', '/it-maintenance'];
+export const PRERENDER_ROUTES = ['/ai-services', '/support', '/privacy', '/accessibility', '/it-maintenance', '/demo'];
 
 // Serve only the built site; client-side routes initially receive its SPA entry.
 export async function startStaticServer(directory) {

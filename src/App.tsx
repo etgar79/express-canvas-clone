@@ -18,6 +18,7 @@ const Support = lazy(() => import("./pages/Support"));
 const Install = lazy(() => import("./pages/Install"));
 const AccessibilityStatement = lazy(() => import("./pages/AccessibilityStatement"));
 const PrivacyPolicy = lazy(() => import("./pages/PrivacyPolicy"));
+const Demo = lazy(() => import("./pages/Demo"));
 
 const queryClient = new QueryClient();
 
@@ -124,6 +125,7 @@ const App = () => (
               </Suspense>
             }
           />
+          <Route path="/demo" element={<Suspense fallback={<AppLoading />}><Demo /></Suspense>} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>

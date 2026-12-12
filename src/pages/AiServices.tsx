@@ -7,7 +7,8 @@ import { SkipLink } from "@/components/SkipLink";
 import { Button } from "@/components/ui/button";
 import { useReveal } from "@/hooks/use-reveal";
 import { useEffect } from "react";
-import { Database, Workflow, Brain, GraduationCap, Users, ArrowLeft, MessageCircle } from "lucide-react";
+import { Link } from "react-router-dom";
+import { Database, Workflow, Brain, GraduationCap, Users, ArrowLeft, MessageCircle, Play } from "lucide-react";
 
 const deskCards = [
   { tag: "נקלט לבד", title: "חשבונית 10482 מציוד משרדי נכנסה ל-CRM ולהנהלת החשבונות", chips: ["₪2,340", "2.9 שניות"], hot: true },
@@ -95,6 +96,14 @@ const AiServices = () => {
                 <a href="#ai-services-list">מה אני בונה</a>
               </Button>
             </div>
+            <Link
+              to="/demo/"
+              className="animate-fade-in mx-auto mt-4 inline-flex min-h-12 items-center gap-2 rounded-2xl border-2 border-orange-300/70 bg-orange-500/10 px-5 text-base font-bold text-orange-200 hover:bg-orange-500/20"
+              style={{ animationDelay: "0.4s" }}
+            >
+              <Play className="h-4 w-4" aria-hidden="true" />
+              נסו דמו: אתה מחליט, הסוכן לומד
+            </Link>
 
             <ul className="mt-12 flex flex-wrap justify-center gap-x-8 gap-y-2 text-sm md:text-base font-bold tracking-wide text-white/60" aria-label="כלים שאני עובד איתם">
               {tools.map((t) => (
