@@ -61,6 +61,8 @@ jobs:
           cp -f dist/favicon.png ./favicon.png 2>/dev/null || true
           cp -f dist/favicon.ico ./favicon.ico 2>/dev/null || true
           cp -f dist/apple-touch-icon.png ./apple-touch-icon.png 2>/dev/null || true
+          # תמונת תצוגה מקדימה לוואטסאפ/פייסבוק (og:image)
+          cp -f dist/og-image.jpg ./og-image.jpg 2>/dev/null || true
 
       - name: Install Puppeteer browser and system dependencies
         continue-on-error: true
@@ -74,7 +76,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add -A assets 404.html robots.txt sitemap.xml favicon.png favicon.ico apple-touch-icon.png
+          git add -A assets 404.html robots.txt sitemap.xml favicon.png favicon.ico apple-touch-icon.png og-image.jpg
           git add llms.txt
           for directory in $(node --input-type=module -e "import { PRERENDER_ROUTES } from './scripts/prerender.mjs'; console.log(PRERENDER_ROUTES.map(route => route.slice(1)).join(' '))"); do
             if [ -d "$directory" ]; then

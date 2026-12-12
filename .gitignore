@@ -22,3 +22,8 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Supabase vars are passed in deploy.yml; never serve this file
+.env
+.env.*
+!.env.example
