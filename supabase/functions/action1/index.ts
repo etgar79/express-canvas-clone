@@ -166,6 +166,14 @@ serve(async (req) => {
     return new Response(null, { headers: corsHeaders });
   }
 
+  const TEMPORARILY_DISABLED: boolean = true;
+  if (TEMPORARILY_DISABLED) {
+    return new Response(JSON.stringify({ error: "השירות סגור זמנית לתחזוקה" }), {
+      status: 503,
+      headers: { ...corsHeaders, "Content-Type": "application/json" },
+    });
+  }
+
   try {
     const url = new URL(req.url);
     const action = url.searchParams.get("action");
