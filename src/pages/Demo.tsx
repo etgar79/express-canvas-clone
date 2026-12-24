@@ -44,7 +44,7 @@ const Demo = () => {
           <div className="container relative z-10 px-4 pt-10 pb-16 md:pt-14 md:pb-24">
             <div className="mx-auto max-w-2xl text-center">
               <span className="eyebrow">ככה עובדים איתנו</span>
-              <h1 className="mt-4 text-3xl md:text-5xl font-extrabold leading-tight tracking-tight text-foreground">
+              <h1 className="mt-4 text-3xl md:text-5xl font-display font-bold leading-tight text-foreground">
                 הסוכן עושה. <span className="text-gradient-accent">אתה מחליט.</span>
               </h1>
               <p className="mt-4 text-base md:text-lg leading-relaxed text-muted-foreground">

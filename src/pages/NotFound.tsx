@@ -9,7 +9,7 @@ const NotFound = () => {
       <SkipLink />
       <main id="main-content" className="text-center px-4">
         <p className="text-7xl md:text-8xl font-extrabold text-accent-text mb-4">404</p>
-        <h1 className="text-2xl md:text-3xl font-bold text-foreground mb-3">
+        <h1 className="text-2xl md:text-3xl font-display font-bold text-foreground mb-3">
           העמוד לא נמצא
         </h1>
         <p className="text-foreground/75 mb-8 max-w-md mx-auto leading-relaxed">

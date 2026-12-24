@@ -46,7 +46,7 @@ export default function Install() {
     <main id="main-content" className="pt-[68px] lg:pt-[76px]">
       <section className="container px-4 py-16 max-w-3xl">
         <LockKeyhole className="h-8 w-8 text-primary mb-5" aria-hidden="true" />
-        <h1 className="text-3xl md:text-4xl font-bold mb-8">התקנת Action1</h1>
+        <h1 className="text-3xl md:text-4xl font-display font-bold mb-8">התקנת Action1</h1>
         <form onSubmit={submit} className="space-y-4 max-w-md" autoComplete="off">
           <Label htmlFor="install-password">סיסמה</Label>
           <Input id="install-password" type="password" autoComplete="off" value={password} onChange={event => setPassword(event.target.value)} disabled={busy} required maxLength={4096} />

@@ -14,6 +14,8 @@ import { SkipLink } from "@/components/SkipLink";
 import { useReveal } from "@/hooks/use-reveal";
 import { Link } from "react-router-dom";
 import { Play } from "lucide-react";
+import { AgentDemo } from "@/components/AgentDemo";
+import businessPhoto from "@/assets/people-business.webp";
 
 const Index = () => {
   useReveal();
@@ -37,25 +39,39 @@ const Index = () => {
         <section id="hero" className="scroll-mt-[68px] lg:scroll-mt-[76px]">
           <Hero />
         </section>
-        <section aria-label="דמו: אתה מחליט, הסוכן לומד" className="px-4 pb-4">
-          <Link
-            to="/demo/"
-            className="section-dark mx-auto flex max-w-[940px] flex-col items-center gap-4 rounded-3xl px-6 py-7 text-center sm:flex-row sm:justify-between sm:text-right card-lift"
-          >
-            <span>
-              <span className="block text-xl md:text-2xl font-extrabold text-white">
-                ככה עובדים איתנו: <span className="text-orange-300">אתה מחליט, הסוכן לומד</span>
-              </span>
-              <span className="mt-1 block text-white/75">הסוכן עושה את העבודה ועוצר לאישור שלכם. נסו בעצמכם, בלחיצה.</span>
-            </span>
-            <span
-              className="btn-shine inline-flex min-h-12 flex-none items-center gap-2 rounded-2xl px-6 font-bold text-navy-950"
-              style={{ background: "var(--gradient-button)" }}
-            >
-              <Play className="h-4 w-4" aria-hidden="true" />
-              לדמו
-            </span>
-          </Link>
+        <section aria-label="המחשה: מה סוכן AI יכול לעשות בעסק" className="bg-[hsl(var(--surface-2))] py-14 md:py-20">
+          <div className="container px-4">
+            <AgentDemo />
+          </div>
+        </section>
+        <section aria-labelledby="demo-teaser-title" className="py-16 md:py-24">
+          <div className="container px-4">
+            <div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-16">
+              <figure className="reveal">
+                <div className="photo-frame aspect-[3/2]">
+                  <img src={businessPhoto} alt="בעלת עסק עוברת עם לקוחה על הצעת מחיר מודפסת ליד שולחן עבודה מואר" width={1200} height={800} loading="lazy" />
+                </div>
+                <figcaption className="mt-2 text-xs text-muted-foreground">תמונת אילוסטרציה</figcaption>
+              </figure>
+              <div className="reveal">
+                <p className="eyebrow">ככה עובדים איתנו</p>
+                <h2 id="demo-teaser-title" className="font-display mt-4 text-3xl md:text-5xl font-bold leading-[1.1] text-foreground">
+                  אתה מחליט, <span className="text-accent-text">הסוכן לומד.</span>
+                </h2>
+                <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted-foreground">
+                  הסוכן מכין את העבודה ועוצר לאישור שלכם: אתם מאשרים, מתקנים או דוחים, והוא זוכר את ההחלטה בפעם הבאה. נסו בעצמכם, בלחיצה.
+                </p>
+                <Link
+                  to="/demo/"
+                  className="btn-shine mt-7 inline-flex min-h-12 items-center gap-2 rounded-2xl px-6 font-bold text-navy-950 hover:brightness-105"
+                  style={{ background: "var(--gradient-button)" }}
+                >
+                  <Play className="h-4 w-4" aria-hidden="true" />
+                  לדמו האינטראקטיבי
+                </Link>
+              </div>
+            </div>
+          </div>
         </section>
         <Services />
         <Process />

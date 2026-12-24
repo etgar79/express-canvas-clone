@@ -8,26 +8,26 @@ All colors MUST be HSL.
 
 @layer base {
   :root {
-    /* רקע בהיר עם כיתוב כחול עמוק ודגשי כתום זהוב */
-    --background: 220 20% 97%;
-    --foreground: 220 35% 18%;
+    /* רענון 2026-12: לבן-שבור, כחול-אפור מאופק ודגש כתום מקורי */
+    --background: 210 25% 98.5%;
+    --foreground: 215 30% 16%;
 
     --card: 0 0% 100%;
-    --card-foreground: 220 35% 18%;
+    --card-foreground: 215 30% 16%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 220 35% 18%;
+    --popover-foreground: 215 30% 16%;
 
     /* צבע ראשי - כחול עמוק */
-    --primary: 220 55% 40%;
+    --primary: 214 32% 30%;
     --primary-foreground: 0 0% 100%;
 
     /* צבע משני */
-    --secondary: 220 15% 92%;
-    --secondary-foreground: 220 30% 25%;
+    --secondary: 212 22% 94%;
+    --secondary-foreground: 215 30% 22%;
 
-    --muted: 220 12% 94%;
-    --muted-foreground: 220 17% 40%;
+    --muted: 212 22% 95%;
+    --muted-foreground: 215 16% 36%;
 
     /* דגש - כתום זהוב חם */
     --accent: 30 90% 52%;
@@ -37,14 +37,14 @@ All colors MUST be HSL.
     --destructive: 0 70% 55%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 220 15% 88%;
-    --input: 220 12% 92%;
-    --ring: 30 90% 52%;
+    --border: 214 20% 88%;
+    --input: 214 20% 90%;
+    --ring: 214 32% 30%;
 
     --radius: 1rem;
     
     /* גרדיאנטים */
-    --gradient-hero: linear-gradient(135deg, hsl(220 20% 96%) 0%, hsl(220 18% 93%) 50%, hsl(215 15% 95%) 100%);
+    --gradient-hero: linear-gradient(180deg, hsl(210 25% 98.5%) 0%, hsl(212 26% 95.5%) 100%);
     --gradient-card: linear-gradient(145deg, hsl(0 0% 100%) 0%, hsl(220 15% 98%) 100%);
     --gradient-card-hover: linear-gradient(145deg, hsl(220 15% 98%) 0%, hsl(220 12% 96%) 100%);
     --gradient-tech: linear-gradient(135deg, hsl(220 55% 40%) 0%, hsl(30 90% 52%) 100%);
@@ -63,7 +63,7 @@ All colors MUST be HSL.
     --navy-950: 221 53% 9%;
     --navy-900: 221 54% 15%;
     --navy-800: 221 50% 22%;
-    --surface-2: 220 20% 94%;
+    --surface-2: 212 26% 95.5%;
 
     --sidebar-background: 220 20% 96%;
     --sidebar-foreground: 220 35% 18%;
@@ -133,6 +133,11 @@ All colors MUST be HSL.
     letter-spacing: -0.01em;
     font-size: 1.05rem;
   }
+
+  .font-display {
+    font-family: 'Frank Ruhl Libre Variable', 'Frank Ruhl Libre', 'Heebo Variable', Georgia, serif;
+    letter-spacing: -0.015em;
+  }
 }
 
 /* Warm golden glow effects */
@@ -165,10 +170,7 @@ All colors MUST be HSL.
   position: relative;
   overflow: hidden;
   isolation: isolate;
-  box-shadow:
-    0 0 0 1px hsl(var(--accent) / 0.4),
-    0 6px 24px hsl(var(--accent) / 0.45),
-    0 2px 8px hsl(var(--accent) / 0.3);
+  box-shadow: 0 6px 18px -8px hsl(var(--accent) / 0.55);
 }
 
 .btn-shine::after {
@@ -676,3 +678,98 @@ html {
 .agent-pause { display: inline-flex; align-items: center; gap: 5px; min-height: 32px; padding: 0 12px; border-radius: 999px; border: 1px solid hsl(var(--border)); font-size: 0.8rem; font-weight: 600; color: hsl(var(--muted-foreground)); background: hsl(var(--card)); }
 .agent-pause:hover { color: hsl(var(--foreground)); border-color: hsl(var(--accent) / 0.5); }
 .hero-light:has(.agent-demo.paused) .hero-medal, .hero-light:has(.agent-demo.paused) .hero-medal img { animation-play-state: paused; }
+
+/* ===== רענון "אנשים במרכז" (2026-12-24): שכבה בהירה ומאופקת מעל הרכיבים הציבוריים ===== */
+.panel-soft {
+  background: hsl(var(--surface-2));
+  color: hsl(var(--foreground));
+  border: 1px solid hsl(var(--border));
+}
+.text-gradient-accent {
+  background: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  color: hsl(var(--accent-text));
+}
+.eyebrow {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: hsl(var(--accent-text));
+}
+.eyebrow::before {
+  content: "";
+  width: 28px;
+  height: 2px;
+  flex: none;
+  background: hsl(var(--accent));
+}
+.icon-tile {
+  border-radius: 12px;
+  background: hsl(var(--primary) / 0.08);
+  border: 0;
+  color: hsl(var(--primary));
+}
+.dark .icon-tile { color: hsl(215 80% 82%); background: hsl(var(--primary) / 0.25); }
+.card-lift:hover {
+  transform: translateY(-2px);
+  border-color: hsl(var(--primary) / 0.35);
+  box-shadow: 0 16px 34px -24px hsl(var(--foreground) / 0.35);
+}
+.hero-light { background: hsl(var(--background)); }
+.hero-light-grid { display: none; }
+.hero-meter { border-radius: 14px; box-shadow: none; }
+.hero-meter a:last-child { background: none; color: hsl(var(--foreground)); }
+.hero-meter a:last-child small { color: hsl(var(--muted-foreground)); }
+
+/* קישור שמכסה כרטיס שלם; קישורים משניים בכרטיס נשארים לחיצים מעליו */
+.stretched-link::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.photo-frame { border-radius: 1.25rem; overflow: hidden; background: hsl(var(--surface-2)); }
+.photo-frame img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+/* צ'אט: כפתור הפתיחה בצבעי האתר, בלי לגעת בלוגיקה */
+.ai-chat-fab { background-color: hsl(var(--primary)); color: hsl(var(--primary-foreground)); box-shadow: 0 12px 28px -12px hsl(var(--foreground) / 0.5); }
+
+/* דמו */
+.agent-demo { border-radius: 20px; box-shadow: 0 24px 60px -44px hsl(var(--foreground) / 0.45); }
+.agent-pill[aria-selected="true"] { background: hsl(var(--primary)); color: hsl(var(--primary-foreground)); border-color: hsl(var(--primary)); }
+.agent-pill:focus-visible, .agent-pause:focus-visible { outline: 3px solid hsl(var(--primary)); outline-offset: 2px; }
+.demo-step { display: flex; align-items: flex-start; gap: 0.625rem; color: hsl(var(--muted-foreground)); transition: color 300ms; }
+.demo-step.done, .demo-step.on { color: hsl(var(--foreground)); }
+.demo-step-mark {
+  display: grid; place-items: center; flex: none; width: 1.5rem; height: 1.5rem; margin-top: 0.1rem; border-radius: 999px;
+  border: 1.5px solid hsl(var(--border)); font-size: 0.75rem; font-weight: 700; transition: background 300ms, border-color 300ms, color 300ms;
+}
+.demo-step.done .demo-step-mark { background: hsl(var(--primary)); border-color: hsl(var(--primary)); color: hsl(var(--primary-foreground)); }
+.demo-step.on .demo-step-mark { border-color: hsl(var(--accent)); box-shadow: 0 0 0 4px hsl(var(--accent) / 0.18); }
+.demo-result { opacity: 0.45; transition: opacity 400ms, border-color 400ms; }
+.demo-result.on { opacity: 1; border-color: hsl(var(--accent) / 0.6); }
+@media (prefers-reduced-motion: reduce) {
+  .demo-step, .demo-step-mark, .demo-result { transition: none; }
+}
+
+/* לוח ההמחשה בעמודי AI / תחזוקה / לקוחות: בהיר */
+.ai-desk {
+  background: hsl(var(--card));
+  border: 1px solid hsl(var(--border));
+  border-radius: 20px;
+  box-shadow: 0 24px 60px -44px hsl(var(--foreground) / 0.45);
+}
+.ai-live-dot { background: hsl(142 60% 36%); animation: none; }
+.ai-tile { background: hsl(var(--surface-2)); border-color: hsl(var(--border)); }
+.ai-tile small { color: hsl(var(--muted-foreground)); }
+.ai-tile h3 { color: hsl(var(--foreground)); }
+.ai-chip { border-color: hsl(var(--border)); color: hsl(var(--muted-foreground)); background: hsl(var(--card)); }
+.ai-tile-hot { background: hsl(var(--accent) / 0.12); border-color: hsl(var(--accent) / 0.45); }
+.ai-tile-hot small, .ai-tile-hot h3, .ai-tile-hot .ai-chip { color: hsl(var(--foreground)); border-color: hsl(var(--accent) / 0.45); }
+.ai-ask {
+  margin-top: 0.75rem; background: hsl(var(--card)); border: 1px solid hsl(var(--border)); border-radius: 16px;
+  color: hsl(var(--foreground)); font-weight: 600;
+}
+.ai-ask:hover { color: hsl(var(--foreground)); border-color: hsl(var(--primary) / 0.4); }
+.diag-code { background: hsl(var(--surface-2)); border: 1px solid hsl(var(--border)); }
+.diag-code pre { color: hsl(var(--foreground)); }

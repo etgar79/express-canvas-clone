@@ -1,20 +1,20 @@
-import { useEffect, useRef, useState } from "react";
-import { Pause, Play } from "lucide-react";
+import { useEffect, useRef, useState, type KeyboardEvent } from "react";
+import { Check, Pause, Play } from "lucide-react";
 
-// המחשה בלבד: נתוני דמה, בלי AI אמיתי ובלי נתוני לקוחות.
-type Task = { tab: string; who: string; steps: [string, string][]; result: [string, string] };
+// המחשה בלבד: נתוני דמה, בלי AI אמיתי, בלי קריאות רשת ובלי נתוני לקוחות. שום דבר לא נשלח באמת.
+type Task = { tab: string; who: string; scene: string; steps: string[]; result: [string, string]; approval?: boolean };
 
 const TASKS: Task[] = [
-  { tab: "📄 הצעת מחיר", who: "מכירות", steps: [["✉", "מייל נקרא"], ["◉", "לקוח נמצא"], ["▤", "מלאי נבדק"], ["▦", "PDF הופק"], ["✓", "מחכה לאישורך"]], result: ["הצעת מחיר מוכנה · ", "₪14,870"] },
-  { tab: "🎯 ליד מפייסבוק", who: "שיווק", steps: [["◎", "ליד נכנס"], ["◉", "נשמר ב-CRM"], ["💬", "וואטסאפ נשלח"], ["📅", "פגישה נקבעה"], ["🔔", "תזכורת ביומן"]], result: ["פגישה נקבעה ", "ליום ג׳ 10:00"] },
-  { tab: "💬 תורים בוואטסאפ", who: "שירות לקוחות", steps: [["💬", "הודעה נכנסה"], ["📅", "יומן נבדק"], ["🕘", "תור הוצע"], ["✓", "הלקוח אישר"], ["🔔", "תזכורת יום קודם"]], result: ["תור נקבע ", "בלי להרים טלפון"] },
-  { tab: "🎙 סיכום פגישה", who: "ניהול", steps: [["🎙", "הקלטה נקלטה"], ["≡", "תומללה"], ["✎", "סוכמה"], ["☑", "3 משימות נפתחו"], ["👥", "נשלח לצוות"]], result: ["כל אחד יודע ", "מה עליו לעשות"] },
-  { tab: "📦 הזמנת מלאי", who: "רכש", steps: [["▤", "מלאי נבדק"], ["!", "4 פריטים חסרים"], ["⚖", "מחירים הושוו"], ["▦", "הזמנה הוכנה"], ["✓", "מחכה לאישורך"]], result: ["הזמנה לספק מוכנה · ", "₪3,420"] },
-  { tab: "💰 גבייה", who: "כספים", steps: [["▦", "חשבוניות פתוחות"], ["⏰", "6 באיחור"], ["💬", "תזכורת נשלחה"], ["₪", "4 שילמו"], ["≡", "דוח אליך"]], result: ["", "4 מתוך 6 שילמו השבוע"] },
-  { tab: "☀️ דוח בוקר", who: "ניהול", steps: [["₪", "מכירות אתמול"], ["✉", "פניות פתוחות"], ["▤", "מלאי קריטי"], ["☑", "משימות היום"], ["💬", "נשלח 07:30"]], result: ["כל העסק ", "בהודעה אחת"] },
-  { tab: "📑 חידוש חוזים", who: "משרד", steps: [["▦", "חוזים נסרקו"], ["📅", "תאריכים זוהו"], ["!", "2 בחודש הבא"], ["✎", "טיוטה הוכנה"], ["🔔", "תזכורת אליך"]], result: ["אף חידוש ", "לא מתפספס"] },
-  { tab: "🖥 השרת מתמלא", who: "IT", steps: [["▣", "דיסק 91%"], ["▧", "112GB ישנים"], ["☁", "עברו לארכיון"], ["⟲", "גיבוי נבדק"], ["≡", "דוח נשלח"]], result: ["השרת ירד ל-", "58%"] },
-  { tab: "📊 סגירת חודש", who: "הנהלת חשבונות", steps: [["✉", "47 חשבוניות"], ["⌁", "נקלטו"], ["₪", "הותאמו לבנק"], ["!", "3 חסרות"], ["▲", "תיקייה מוכנה"]], result: ["נובמבר ", "מוכן לרואה החשבון"] },
+  { tab: "הצעת מחיר", who: "מכירות", scene: "אתם בפגישה אצל לקוח. בינתיים נכנס מייל עם בקשה להצעת מחיר.", steps: ["המייל נקרא", "הלקוח נמצא", "המלאי נבדק", "קובץ PDF הופק", "מחכה לאישורכם"], result: ["הצעת מחיר מוכנה · ", "₪14,870"], approval: true },
+  { tab: "ליד מפייסבוק", who: "שיווק", scene: "מישהו השאיר פרטים במודעה בשמונה בערב, כשהמשרד כבר סגור.", steps: ["הליד נכנס", "נשמר ב-CRM", "וואטסאפ נשלח", "פגישה נקבעה", "תזכורת ביומן"], result: ["פגישה נקבעה ", "ליום ג׳ 10:00"] },
+  { tab: "תורים בוואטסאפ", who: "שירות לקוחות", scene: "לקוחה כותבת בוואטסאפ ומבקשת תור, בזמן שאתם עם לקוח אחר.", steps: ["ההודעה נכנסה", "היומן נבדק", "תור הוצע", "הלקוחה אישרה", "תזכורת יום קודם"], result: ["תור נקבע ", "בלי להרים טלפון"] },
+  { tab: "סיכום פגישה", who: "ניהול", scene: "ישיבת צוות של שעה הסתיימה, ואף אחד לא רשם מה סוכם.", steps: ["ההקלטה נקלטה", "תומללה", "סוכמה", "3 משימות נפתחו", "נשלח לצוות"], result: ["כל אחד יודע ", "מה עליו לעשות"] },
+  { tab: "הזמנת מלאי", who: "רכש", scene: "סוף השבוע מתקרב, והמדפים מתרוקנים בלי שמישהו שם לב.", steps: ["המלאי נבדק", "4 פריטים חסרים", "מחירים הושוו", "הזמנה הוכנה", "מחכה לאישורכם"], result: ["הזמנה לספק מוכנה · ", "₪3,420"], approval: true },
+  { tab: "גבייה", who: "כספים", scene: "שש חשבוניות פתוחות, ולא נעים להתקשר ולהזכיר.", steps: ["חשבוניות פתוחות", "6 באיחור", "תזכורת נשלחה", "4 שילמו", "דוח אליכם"], result: ["", "4 מתוך 6 שילמו השבוע"] },
+  { tab: "דוח בוקר", who: "ניהול", scene: "שבע וחצי בבוקר, קפה ראשון, עוד לפני שפותחים את המחשב.", steps: ["מכירות אתמול", "פניות פתוחות", "מלאי קריטי", "משימות היום", "נשלח ב-07:30"], result: ["כל העסק ", "בהודעה אחת"] },
+  { tab: "חידוש חוזים", who: "משרד", scene: "חוזה שירות מתחדש בחודש הבא, והתאריך קבור בקובץ ישן.", steps: ["החוזים נסרקו", "התאריכים זוהו", "2 בחודש הבא", "טיוטה הוכנה", "תזכורת אליכם"], result: ["אף חידוש ", "לא מתפספס"] },
+  { tab: "השרת מתמלא", who: "IT", scene: "הדיסק בשרת כמעט מלא, ואתם באמצע יום עבודה רגיל.", steps: ["דיסק 91%", "112GB ישנים", "עברו לארכיון", "הגיבוי נבדק", "דוח נשלח"], result: ["השרת ירד ל-", "58%"] },
+  { tab: "סגירת חודש", who: "הנהלת חשבונות", scene: "סוף החודש, ורואה החשבון מחכה לחשבוניות.", steps: ["47 חשבוניות", "נקלטו", "הותאמו לבנק", "3 חסרות", "התיקייה מוכנה"], result: ["נובמבר ", "מוכן לרואה החשבון"] },
 ];
 
 const STEP_MS = 800;
@@ -25,6 +25,7 @@ export const AgentDemo = () => {
   const [auto, setAuto] = useState(true);
   const [paused, setPaused] = useState(false);
   const reduce = useRef(false);
+  const tabs = useRef<(HTMLButtonElement | null)[]>([]);
 
   useEffect(() => {
     reduce.current = !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
@@ -40,37 +41,93 @@ export const AgentDemo = () => {
     return () => timers.forEach(clearTimeout);
   }, [task, auto, paused]);
 
+  const pick = (i: number) => { setAuto(false); setPaused(false); setTask(i); };
+  // בעברית (RTL) חץ שמאלה מתקדם ללשונית הבאה.
+  const onKey = (e: KeyboardEvent<HTMLButtonElement>, i: number) => {
+    const n = TASKS.length;
+    const to = e.key === "ArrowLeft" ? (i + 1) % n : e.key === "ArrowRight" ? (i - 1 + n) % n : e.key === "Home" ? 0 : e.key === "End" ? n - 1 : -1;
+    if (to < 0) return;
+    e.preventDefault();
+    pick(to);
+    tabs.current[to]?.focus();
+  };
+
   const t = TASKS[task];
+  const done = step >= 5;
   return (
-    <section className={`agent-demo ${paused ? "paused" : ""}`} aria-label="המחשה: מה סוכן AI יכול לעשות בעסק">
-      <h2 className="text-xl md:text-2xl font-extrabold text-foreground">
-        מה הייתם רוצים <span className="text-accent-text">שיקרה לבד?</span>
-      </h2>
-      <p className="mt-1 text-sm md:text-base text-muted-foreground">לחצו על משימה ותראו סוכן AI עושה אותה</p>
-      <div className="agent-pills" role="tablist" aria-label="משימות לדוגמה">
+    <section className={`agent-demo !mt-0 !max-w-none text-right ${paused ? "paused" : ""}`} aria-labelledby="agent-demo-title">
+      <div className="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <h2 id="agent-demo-title" className="font-display text-2xl md:text-4xl font-bold text-foreground">
+            מה הייתם רוצים <span className="text-accent-text">שיקרה לבד?</span>
+          </h2>
+          <p className="mt-2 text-base text-muted-foreground">בחרו מצב מוכר מהעסק, וראו מה מחכה לכם בסופו.</p>
+        </div>
+        <span className="rounded-full border border-dashed border-border px-3 py-1 text-xs font-semibold text-muted-foreground">המחשה · נתוני דמה</span>
+      </div>
+
+      <div className="agent-pills !justify-start" role="tablist" aria-label="מצבים לדוגמה">
         {TASKS.map((x, i) => (
-          <button key={x.tab} type="button" role="tab" aria-selected={i === task} className="agent-pill" onClick={() => { setAuto(false); setPaused(false); setTask(i); }}>
+          <button
+            key={x.tab}
+            ref={(el) => { tabs.current[i] = el; }}
+            id={`agent-tab-${i}`}
+            type="button"
+            role="tab"
+            aria-selected={i === task}
+            aria-controls="agent-demo-panel"
+            tabIndex={i === task ? 0 : -1}
+            className="agent-pill"
+            onClick={() => pick(i)}
+            onKeyDown={(e) => onKey(e, i)}
+          >
             {x.tab}
           </button>
         ))}
       </div>
-      <div className="mt-6 flex items-center justify-center gap-3">
-        <span className="agent-who !mt-0">סוכן {t.who}</span>
-        <button type="button" className="agent-pause" aria-pressed={paused} onClick={() => setPaused((p) => !p)}>
-          {paused ? <><Play className="h-3.5 w-3.5" aria-hidden="true" />הפעלה</> : <><Pause className="h-3.5 w-3.5" aria-hidden="true" />עצירה</>}
-        </button>
+
+      <div id="agent-demo-panel" role="tabpanel" aria-labelledby={`agent-tab-${task}`} className="mt-6 grid gap-5 lg:grid-cols-[1fr_1fr_1.05fr] lg:gap-8">
+        <div>
+          <h3 className="text-sm font-bold text-muted-foreground">המצב</h3>
+          <p className="font-display mt-2 text-xl md:text-2xl font-medium leading-snug text-foreground">{t.scene}</p>
+        </div>
+
+        <div>
+          <div className="flex items-center justify-between gap-3">
+            <h3 className="text-sm font-bold text-muted-foreground">מה הסוכן עושה · סוכן {t.who}</h3>
+            <button type="button" className="agent-pause" aria-pressed={paused} onClick={() => setPaused((p) => !p)}>
+              {paused ? <><Play className="h-3.5 w-3.5" aria-hidden="true" />הפעלה</> : <><Pause className="h-3.5 w-3.5" aria-hidden="true" />עצירה</>}
+            </button>
+          </div>
+          <ol className="mt-3 space-y-2 text-[15px] font-medium">
+            {t.steps.map((label, j) => (
+              <li key={label} className={`demo-step ${j < step ? "done" : j === step ? "on" : ""}`}>
+                <span className="demo-step-mark" aria-hidden="true">{j < step ? <Check className="h-3.5 w-3.5" /> : j + 1}</span>
+                <span>{label}<span className="sr-only">{j < step ? " (הושלם)" : j === step ? " (עכשיו)" : ""}</span></span>
+              </li>
+            ))}
+          </ol>
+        </div>
+
+        <div className={`demo-result rounded-2xl border-2 border-border bg-background p-5 ${done ? "on" : ""}`} aria-live={auto ? "off" : "polite"} aria-atomic="true">
+          <h3 className="text-sm font-bold text-muted-foreground">מה מחכה לכם</h3>
+          {done ? (
+            <>
+              <p className="mt-2 text-xl md:text-2xl font-bold leading-snug text-foreground">{t.result[0]}<span className="text-accent-text">{t.result[1]}</span></p>
+              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                {t.approval ? "שום דבר לא יוצא לפני שאתם מאשרים. פותחים, עוברים, ומחליטים." : "אתם מקבלים עדכון קצר, וממשיכים במה שחשוב לכם."}
+              </p>
+              {t.approval && <span className="mt-3 inline-block rounded-full bg-accent/15 px-3 py-1 text-xs font-bold text-foreground">ממתין לאישור שלכם</span>}
+            </>
+          ) : (
+            <p className="mt-2 text-base text-muted-foreground">הסוכן עובד על זה…</p>
+          )}
+        </div>
       </div>
-      <ol className="agent-track" aria-live={auto ? "off" : "polite"}>
-        <i className="agent-fill" style={{ width: `${(Math.min(step, 4) / 4) * 80}%` }} aria-hidden="true" />
-        {t.steps.map(([icon, label], j) => (
-          <li key={label} className={`agent-node ${j < step ? "done" : j === step ? "on" : ""}`}>
-            <span className="agent-ic" aria-hidden="true">{icon}</span>
-            <span className="agent-lb">{label}</span>
-          </li>
-        ))}
-      </ol>
-      <div className={`agent-res ${step >= 5 ? "on" : ""}`}>✓ {t.result[0]}<b>{t.result[1]}</b></div>
-      <span className="mt-3 block text-xs text-muted-foreground">המחשה · אצלכם הסוכן נבנה על הכלים של העסק ועוצר לאישור שלכם</span>
+
+      <p className="mt-5 text-xs text-muted-foreground">
+        המחשה בלבד, עם נתוני דמה: שום הודעה לא נשלחת ושום מערכת לא מופעלת כאן. אצלכם הסוכן נבנה על הכלים של העסק ועוצר לאישור שלכם.
+      </p>
     </section>
   );
 };

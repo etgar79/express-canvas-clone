@@ -70,6 +70,9 @@ export default {
           ring: "hsl(var(--sidebar-ring))",
         },
       },
+      fontFamily: {
+        display: ["'Frank Ruhl Libre Variable'", "'Frank Ruhl Libre'", "'Heebo Variable'", "Georgia", "serif"],
+      },
       borderRadius: {
         lg: "var(--radius)",
         md: "calc(var(--radius) - 2px)",

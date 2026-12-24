@@ -129,7 +129,7 @@ const PrivacyPolicy = () => {
             <span className="inline-block px-4 py-1.5 rounded-full border border-accent/25 bg-accent/8 text-accent-text text-sm mb-4">
               מדיניות פרטיות
             </span>
-            <h1 className="text-4xl md:text-5xl font-bold mb-4 text-foreground">
+            <h1 className="text-4xl md:text-5xl font-display font-bold mb-4 text-foreground">
               מדיניות <span className="text-accent-text">פרטיות</span>
             </h1>
             <p className="text-sm text-foreground/75 mb-8">עודכן לאחרונה: {LAST_UPDATED}</p>
@@ -137,7 +137,7 @@ const PrivacyPolicy = () => {
             <div className="space-y-6">
               {sections.map((section) => (
                 <Card key={section.title} className="p-8 border border-border bg-card shadow-sm rounded-2xl">
-                  <h2 className="text-2xl font-bold mb-4 text-foreground">{section.title}</h2>
+                  <h2 className="text-2xl font-display font-bold mb-4 text-foreground">{section.title}</h2>
                   {section.body.map((p, i) => (
                     <p key={i} className="text-foreground/70 leading-relaxed mb-3">
                       {p}
@@ -157,7 +157,7 @@ const PrivacyPolicy = () => {
               ))}
 
               <Card className="p-8 border border-accent/15 bg-accent/5 shadow-sm rounded-2xl">
-                <h2 className="text-2xl font-bold mb-4 text-foreground">פניות בנושא פרטיות</h2>
+                <h2 className="text-2xl font-display font-bold mb-4 text-foreground">פניות בנושא פרטיות</h2>
                 <p className="text-foreground/70 mb-6 leading-relaxed">
                   אחראי הגנת הפרטיות ומידע: אתגר אהרוני · Tech Therapy Computers, פרדס חנה-כרכור. לכל בקשת עיון, תיקון או מחיקה של מידע:
                 </p>

@@ -12,3 +12,5 @@
 - Service cards render a single static heading and optional service-page link; hidden duplicate content and flip-only interactions are avoided.
 - Installation commands are retrieved only after server-side secret validation, never persisted in browser storage; a service-only advisory-locked database function serializes per-IP attempt decisions.
 - The owner backup export is a read-only edge function backed by a service-only table catalog; credential stores stay excluded and sensitive column values are nulled before serialization.
+- Public pages share one light token layer in src/index.css (`panel-soft`, `font-display`, `photo-frame`, `stretched-link`); dashboard, chatbot and installer internals keep their own markup and only inherit tokens, so visual work never touches their logic.
+- Photos and fonts are bundled from src/assets and npm (no CDN or third-party font/image hosts), so public pages make no third-party requests on load.

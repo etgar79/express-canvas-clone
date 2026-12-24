@@ -56,7 +56,7 @@ const DeferredAiChatBot = () => {
       type="button"
       onClick={load}
       onMouseEnter={() => import("@/components/AiChatBot")}
-      className="ai-chat-fab fixed bottom-4 right-3 lg:bottom-6 lg:right-6 z-50 p-3 lg:p-4 rounded-full shadow-2xl shadow-black/25 ring-2 ring-white/20 transition-transform duration-300 hover:scale-105 bg-navy-900 text-orange-300"
+      className="ai-chat-fab fixed bottom-4 right-3 lg:bottom-6 lg:right-6 z-50 p-3 lg:p-4 rounded-full shadow-lg ring-2 ring-background transition-colors duration-300 bg-primary text-primary-foreground"
       aria-label="פתח צ'אט"
       aria-busy={loading}
     >

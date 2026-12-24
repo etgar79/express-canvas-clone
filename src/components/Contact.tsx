@@ -1,5 +1,7 @@
 import { whatsappUrl } from "@/lib/whatsapp.mjs";
-import { Mail, Phone, MessageCircle, Clock, MonitorSmartphone, ArrowLeft } from "lucide-react";
+import { Mail, Phone, MessageCircle, MonitorSmartphone, ArrowLeft } from "lucide-react";
+import { Link } from "react-router-dom";
+import supportPhoto from "@/assets/people-support.webp";
 
 const CHANNELS = [
   { icon: MessageCircle, label: "וואטסאפ", value: "שלחו הודעה", href: whatsappUrl(), external: true },
@@ -9,64 +11,71 @@ const CHANNELS = [
 ];
 
 export const Contact = () => (
-  <section id="contact" className="scroll-mt-[68px] lg:scroll-mt-[76px] section-dark relative overflow-hidden py-20 md:py-28">
-    <div className="absolute inset-0 grid-dark" aria-hidden="true" />
-    <div className="absolute -bottom-40 right-1/2 h-[480px] w-[480px] translate-x-1/2 rounded-full bg-orange-500/15 blur-[120px]" aria-hidden="true" />
-    <div className="container relative z-10 px-4">
-      <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
-        <div className="reveal text-center lg:text-right">
-          <span className="eyebrow mb-5">דברו איתי</span>
-          <h2 className="text-4xl md:text-[3.5rem] font-extrabold tracking-tight leading-[1.08] text-white">
-            כתבו לי. <span className="text-gradient-accent">אני עונה בעצמי.</span>
+  <section id="contact" className="scroll-mt-[68px] lg:scroll-mt-[76px] bg-background py-16 md:py-24">
+    <div className="container px-4">
+      <div className="grid items-start gap-10 lg:grid-cols-2 lg:gap-16">
+        <div className="reveal">
+          <p className="eyebrow">דברו איתי</p>
+          <h2 className="font-display mt-4 text-4xl md:text-[3.5rem] font-bold leading-[1.08] text-foreground">
+            כתבו לי. <span className="text-accent-text">אני עונה בעצמי.</span>
           </h2>
-          <p className="mt-5 text-lg text-white/65 max-w-xl mx-auto lg:mx-0">
+          <p className="mt-5 max-w-xl text-lg text-muted-foreground">
             טכנאי מחשבים ושירותי AI בפרדס חנה ובאזור – שיחת היכרות קצרה וללא עלות, ואתם יודעים בדיוק מה עושים הלאה.
           </p>
-          <div className="mt-8 flex flex-col sm:flex-row gap-3 justify-center lg:justify-start">
+          <div className="mt-8 flex flex-col sm:flex-row gap-3">
             <a
               href={whatsappUrl()}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-shine inline-flex min-h-14 items-center justify-center gap-2 rounded-2xl px-8 text-lg font-bold text-navy-950 hover:brightness-110"
+              className="btn-shine inline-flex min-h-14 items-center justify-center gap-2 rounded-2xl px-8 text-lg font-bold text-navy-950 hover:brightness-105"
               style={{ background: "var(--gradient-button)" }}
             >
               <MessageCircle className="h-5 w-5" aria-hidden="true" />
               דברו איתי בוואטסאפ
             </a>
-            <a href="tel:+972545368629" className="inline-flex min-h-14 items-center justify-center gap-2 rounded-2xl border border-white/20 px-7 text-base font-semibold text-white hover:bg-white/10">
-              <Phone className="h-5 w-5 text-orange-300" aria-hidden="true" />
+            <a href="tel:+972545368629" className="inline-flex min-h-14 items-center justify-center gap-2 rounded-2xl border border-border bg-card px-7 text-base font-semibold text-foreground hover:border-primary/40">
+              <Phone className="h-5 w-5 text-primary" aria-hidden="true" />
               התקשרו עכשיו
             </a>
           </div>
-          <div className="mt-8 inline-flex items-start gap-3 rounded-2xl border border-white/10 bg-white/[0.04] px-5 py-4 text-right">
-            <Clock className="h-5 w-5 shrink-0 text-orange-300 mt-0.5" aria-hidden="true" />
-            <div className="text-sm">
-              <p className="font-semibold text-white">שעות פעילות</p>
-              <p className="text-white/60">ראשון – חמישי: 9:00 – 18:00</p>
-              <p className="text-white/60">בוואטסאפ אפשר לכתוב בכל שעה</p>
-            </div>
-          </div>
+          <dl className="mt-8 border-t border-border pt-5 text-sm">
+            <dt className="font-bold text-foreground">שעות פעילות</dt>
+            <dd className="mt-1 text-muted-foreground">ראשון – חמישי: 9:00 – 18:00</dd>
+            <dd className="text-muted-foreground">בוואטסאפ אפשר לכתוב בכל שעה</dd>
+          </dl>
+          <p className="mt-5 max-w-xl text-xs leading-relaxed text-muted-foreground">
+            הפנייה נעשית בוואטסאפ, בטלפון או במייל שלכם, ביוזמתכם. האתר עצמו לא שומר את פרטי הפנייה.{" "}
+            <Link to="/privacy/" className="font-semibold text-foreground underline underline-offset-4">מדיניות פרטיות</Link>
+          </p>
         </div>
 
-        <div className="grid gap-3 sm:grid-cols-2">
-          {CHANNELS.map((c, i) => (
-            <a
-              key={c.label}
-              href={c.href}
-              {...(c.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-              className="reveal glass group flex flex-col rounded-3xl p-6 transition-colors hover:bg-white/[0.09]"
-              style={{ ["--reveal-delay" as string]: `${i * 90}ms` }}
-            >
-              <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white/10 text-orange-300">
-                <c.icon className="h-6 w-6" aria-hidden="true" />
-              </span>
-              <span className="mt-5 text-sm text-white/55">{c.label}</span>
-              <span className="mt-1 flex items-center justify-between gap-2 text-lg font-bold text-white">
-                <span dir={c.ltr ? "ltr" : undefined}>{c.value}</span>
-                <ArrowLeft className="h-4 w-4 text-white/40 transition-transform group-hover:-translate-x-1" aria-hidden="true" />
-              </span>
-            </a>
-          ))}
+        <div>
+          <figure className="reveal">
+            <div className="photo-frame aspect-[3/2]">
+              <img src={supportPhoto} alt="אדם יושב ליד מחשב במשרד מואר ומדבר בטלפון, רגוע" width={1200} height={800} loading="lazy" />
+            </div>
+            <figcaption className="mt-2 text-xs text-muted-foreground">תמונת אילוסטרציה</figcaption>
+          </figure>
+          <div className="mt-5 grid gap-3 sm:grid-cols-2">
+            {CHANNELS.map((c, i) => (
+              <a
+                key={c.label}
+                href={c.href}
+                {...(c.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                className="reveal card-lift group flex items-center gap-4 rounded-2xl border border-border bg-card p-4"
+                style={{ ["--reveal-delay" as string]: `${i * 90}ms` }}
+              >
+                <span className="icon-tile h-11 w-11 flex-none" aria-hidden="true">
+                  <c.icon className="h-5 w-5" />
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span className="block text-xs text-muted-foreground">{c.label}</span>
+                  <span className="block truncate font-bold text-foreground" dir={c.ltr ? "ltr" : undefined} style={c.ltr ? { textAlign: "right" } : undefined}>{c.value}</span>
+                </span>
+                <ArrowLeft className="h-4 w-4 flex-none text-muted-foreground transition-transform group-hover:-translate-x-1" aria-hidden="true" />
+              </a>
+            ))}
+          </div>
         </div>
       </div>
     </div>

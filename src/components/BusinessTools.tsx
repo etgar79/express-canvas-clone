@@ -32,11 +32,11 @@ const businessSizes = [
 ];
 
 export const BusinessTools = () => (
-  <section id="business-tools" className="py-20 md:py-28 relative overflow-hidden bg-[hsl(var(--surface-2))]">
+  <section id="business-tools" className="py-16 md:py-24 bg-[hsl(var(--surface-2))]">
     <div className="container px-4 relative z-10">
       <div className="reveal max-w-3xl mx-auto text-center mb-12 md:mb-16">
         <span className="eyebrow mb-5">פתרונות לכל עסק</span>
-        <h2 className="text-4xl md:text-[3.25rem] font-extrabold tracking-tight leading-[1.1] text-foreground">
+        <h2 className="text-4xl md:text-[3.25rem] font-display font-bold leading-[1.1] text-foreground">
           כלים חכמים <span className="text-gradient-accent">לכל סוג של עסק</span>
         </h2>
         <p className="mt-5 text-lg text-foreground/75">
@@ -59,8 +59,8 @@ export const BusinessTools = () => (
             <p className="mt-5 text-[15px] leading-relaxed text-foreground/75">{size.description}</p>
             <ul className="mt-5 flex flex-wrap gap-2">
               {size.benefits.map((b) => (
-                <li key={b} className="inline-flex items-center gap-1.5 rounded-full bg-accent/[0.07] border border-accent/15 px-3 py-1.5 text-sm text-foreground/80">
-                  <CheckCircle2 className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
+                <li key={b} className="inline-flex items-center gap-1.5 rounded-full border border-border px-3 py-1.5 text-sm text-foreground/80">
+                  <CheckCircle2 className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
                   {b}
                 </li>
               ))}

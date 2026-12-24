@@ -134,44 +134,42 @@ const Support = () => {
       <SkipLink />
       <Header />
       <main id="main-content" className="pt-[68px] lg:pt-[76px]">
-        <section className="section-dark relative overflow-hidden">
-          <div className="absolute inset-0 grid-dark" aria-hidden="true" />
-          <div className="absolute -top-40 left-1/2 h-[520px] w-[520px] -translate-x-1/2 rounded-full bg-orange-500/10 blur-[120px]" aria-hidden="true" />
-          <div className="container relative z-10 px-4 py-14 md:py-20">
+        <section className="bg-background">
+          <div className="container px-4 py-12 md:py-16">
             <div className="grid items-center gap-10 lg:grid-cols-[1.1fr_0.9fr]">
               <div className="text-center lg:text-right">
                 <span className="eyebrow animate-fade-in">ללקוחות קיימים</span>
-                <h1 className="animate-fade-in mt-6 text-[2.5rem] leading-[1.08] sm:text-5xl lg:text-[4rem] font-extrabold tracking-tight text-white">
+                <h1 className="animate-fade-in mt-6 text-[2.5rem] leading-[1.08] sm:text-5xl lg:text-[4rem] font-display font-bold text-foreground">
                   משהו לא עובד? <span className="text-gradient-accent">בואו נתחבר.</span>
                 </h1>
-                <p className="animate-fade-in mx-auto lg:mx-0 mt-6 max-w-xl text-lg md:text-xl leading-relaxed text-white/70" style={{ animationDelay: "0.15s" }}>
+                <p className="animate-fade-in mx-auto lg:mx-0 mt-6 max-w-xl text-lg md:text-xl leading-relaxed text-muted-foreground" style={{ animationDelay: "0.15s" }}>
                   תמיכה מרחוק, קבצי עזר וכלים שימושיים, הכול כאן. אפשר גם פשוט לכתוב לי.
                 </p>
                 <div className="animate-fade-in mt-8 flex flex-col sm:flex-row items-stretch sm:items-center justify-center lg:justify-start gap-3" style={{ animationDelay: "0.3s" }}>
-                  <Button asChild size="lg" variant="ghost" className="min-h-14 rounded-2xl px-6 text-base font-semibold text-white border border-white/20 hover:bg-white/10 hover:text-white">
+                  <Button asChild size="lg" variant="ghost" className="min-h-14 rounded-2xl px-6 text-base font-semibold text-foreground border border-border hover:bg-secondary hover:text-foreground">
                     <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer"><MessageCircle className="ml-2 h-5 w-5" />וואטסאפ</a>
                   </Button>
-                  <Button asChild size="lg" variant="ghost" className="min-h-14 rounded-2xl px-6 text-base font-semibold text-white border border-white/20 hover:bg-white/10 hover:text-white">
+                  <Button asChild size="lg" variant="ghost" className="min-h-14 rounded-2xl px-6 text-base font-semibold text-foreground border border-border hover:bg-secondary hover:text-foreground">
                     <a href="tel:+972545368629"><Phone className="ml-2 h-5 w-5" />054-536-8629</a>
                   </Button>
                 </div>
               </div>
 
               {/* כרטיס תמיכה מרחוק */}
-              <div className="animate-fade-in ai-desk text-right" style={{ animationDelay: "0.2s", borderBottom: "1px solid hsl(220 28% 18%)", borderRadius: 22, paddingBottom: 20 }}>
-                <div className="flex items-center gap-3 pb-4 text-sm text-white/60">
-                  <b className="font-semibold text-white">תמיכה מרחוק</b>
-                  <span className="ms-auto inline-flex items-center gap-2 text-green-300"><i className="ai-live-dot" aria-hidden="true" /> מוכן לחיבור</span>
+              <div className="animate-fade-in ai-desk text-right" style={{ animationDelay: "0.2s", paddingBottom: 20 }}>
+                <div className="flex items-center gap-3 pb-4 text-sm text-muted-foreground">
+                  <b className="font-semibold text-foreground">תמיכה מרחוק</b>
+                  <span className="ms-auto text-muted-foreground">שני צעדים</span>
                 </div>
                 <div className="ai-tile ai-tile-hot flex !min-h-0">
                   <small>שלב 1</small>
-                  <p className="text-xl font-bold text-navy-950">לוחצים על הכפתור ומורידים את התוכנה</p>
+                  <p className="text-xl font-bold text-foreground">לוחצים על הכפתור ומורידים את התוכנה</p>
                 </div>
                 <div className="ai-tile mt-3 flex !min-h-0">
                   <small>שלב 2</small>
-                  <p className="text-lg font-semibold text-white">מקריאים לי את המספר שמופיע. אתם רואים הכול ויכולים לנתק בכל רגע.</p>
+                  <p className="text-lg font-semibold text-foreground">מקריאים לי את המספר שמופיע. אתם רואים הכול ויכולים לנתק בכל רגע.</p>
                 </div>
-                <Button asChild size="lg" className="btn-shine mt-4 min-h-14 w-full rounded-2xl px-8 text-lg font-bold text-navy-950 hover:brightness-110" style={{ background: "var(--gradient-button)" }}>
+                <Button asChild size="lg" className="btn-shine mt-4 min-h-14 w-full rounded-2xl px-8 text-lg font-bold text-navy-950 hover:brightness-105" style={{ background: "var(--gradient-button)" }}>
                   <a href={byTitle("תמיכה מרחוק").href} target="_blank" rel="noopener noreferrer"><MonitorSmartphone className="ml-2 h-5 w-5" />התחברו עכשיו</a>
                 </Button>
               </div>
@@ -183,7 +181,7 @@ const Support = () => {
           <section key={g.title} className={gi === 0 ? "pt-16 md:pt-20 pb-10" : gi === groups.length - 1 ? "pb-16 md:pb-24" : "pb-10"}>
             <div className="container mx-auto max-w-6xl px-4">
               <div className="reveal mb-5 flex items-baseline gap-3">
-                <h2 className="text-2xl md:text-3xl font-extrabold tracking-tight">{g.title}</h2>
+                <h2 className="text-2xl md:text-3xl font-display font-bold">{g.title}</h2>
                 <span className="eyebrow">{g.eyebrow}</span>
               </div>
               <div className={`grid gap-4 ${g.items.length === 3 ? "md:grid-cols-3" : "md:grid-cols-2"}`}>

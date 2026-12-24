@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { useReveal } from "@/hooks/use-reveal";
 import { useEffect } from "react";
 import { Link } from "react-router-dom";
+import businessPhoto from "@/assets/people-business.webp";
 import { Database, Workflow, Brain, GraduationCap, Users, ArrowLeft, MessageCircle, Play } from "lucide-react";
 
 const deskCards = [
@@ -74,38 +75,47 @@ const AiServices = () => {
       <Header />
       <main id="main-content" className="pt-[68px] lg:pt-[76px]">
         {/* הירו + שולחן עבודה חי */}
-        <section className="section-dark relative overflow-hidden">
-          <div className="absolute inset-0 grid-dark" aria-hidden="true" />
-          <div className="absolute -top-40 left-1/2 h-[520px] w-[520px] -translate-x-1/2 rounded-full bg-orange-500/10 blur-[120px]" aria-hidden="true" />
-          <div className="container relative z-10 px-4 pt-14 md:pt-20 text-center">
+        <section className="bg-background">
+          <div className="container px-4 pt-12 md:pt-16 pb-14 md:pb-20">
+            <div className="grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
+            <div>
             <span className="eyebrow animate-fade-in">AI לעסקים · אתגר אהרוני</span>
-            <h1 className="animate-fade-in mx-auto mt-6 max-w-[15ch] text-[2.5rem] leading-[1.08] sm:text-5xl lg:text-[4.25rem] font-extrabold tracking-tight text-white">
+            <h1 className="animate-fade-in mt-5 max-w-[15ch] text-[2.5rem] leading-[1.08] sm:text-5xl lg:text-[4.25rem] font-display font-bold text-foreground">
               AI שעושה את <span className="text-gradient-accent">העבודה השחורה</span> של העסק.
             </h1>
-            <p className="animate-fade-in mx-auto mt-6 max-w-2xl text-lg md:text-xl leading-relaxed text-white/70" style={{ animationDelay: "0.15s" }}>
+            <p className="animate-fade-in mt-6 max-w-xl text-lg md:text-xl leading-relaxed text-muted-foreground" style={{ animationDelay: "0.15s" }}>
               מסמכים נקלטים לבד, המלאי מתעדכן, ומסכי CRM נבנים בדיוק לפי איך שאתם עובדים. אני בונה, אני מלווה.
             </p>
-            <div className="animate-fade-in mt-9 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3" style={{ animationDelay: "0.3s" }}>
-              <Button asChild size="lg" className="btn-shine min-h-14 rounded-2xl px-8 text-lg font-bold text-navy-950 hover:brightness-110" style={{ background: "var(--gradient-button)" }}>
+            <div className="animate-fade-in mt-8 flex flex-col sm:flex-row items-stretch sm:items-center gap-3" style={{ animationDelay: "0.3s" }}>
+              <Button asChild size="lg" className="btn-shine min-h-14 rounded-2xl px-8 text-lg font-bold text-navy-950 hover:brightness-105" style={{ background: "var(--gradient-button)" }}>
                 <a href={whatsappUrl("ai")} target="_blank" rel="noopener noreferrer">
                   <MessageCircle className="ml-2 h-5 w-5" />
                   ספרו לי מה מעיק עליכם
                 </a>
               </Button>
-              <Button asChild size="lg" variant="ghost" className="min-h-14 rounded-2xl px-6 text-base font-semibold text-white border border-white/20 hover:bg-white/10 hover:text-white">
+              <Button asChild size="lg" variant="ghost" className="min-h-14 rounded-2xl px-6 text-base font-semibold text-foreground border border-border hover:bg-secondary hover:text-foreground">
                 <a href="#ai-services-list">מה אני בונה</a>
               </Button>
             </div>
             <Link
               to="/demo/"
-              className="animate-fade-in mx-auto mt-4 inline-flex min-h-12 items-center gap-2 rounded-2xl border-2 border-orange-300/70 bg-orange-500/10 px-5 text-base font-bold text-orange-200 hover:bg-orange-500/20"
+              className="animate-fade-in mt-4 inline-flex min-h-12 items-center gap-2 rounded-2xl border-2 border-accent/60 bg-accent/10 px-5 text-base font-bold text-accent-text hover:bg-accent/20"
               style={{ animationDelay: "0.4s" }}
             >
               <Play className="h-4 w-4" aria-hidden="true" />
               נסו דמו: אתה מחליט, הסוכן לומד
             </Link>
+            </div>
+              <figure>
+                <div className="photo-frame aspect-[3/2]">
+                  <img src={businessPhoto} alt="בעלת עסק עוברת עם לקוחה על הצעת מחיר מודפסת ליד שולחן עבודה מואר" width={1200} height={800} />
+                </div>
+                <figcaption className="mt-2 text-xs text-muted-foreground">תמונת אילוסטרציה</figcaption>
+              </figure>
+            </div>
 
-            <ul className="mt-12 flex flex-wrap justify-center gap-x-8 gap-y-2 text-sm md:text-base font-bold tracking-wide text-white/60" aria-label="כלים שאני עובד איתם">
+            <div className="text-center">
+            <ul className="mt-12 flex flex-wrap justify-center gap-x-8 gap-y-2 text-sm md:text-base font-semibold text-muted-foreground" aria-label="כלים שאני עובד איתם">
               {tools.map((t) => (
                 <li key={t} dir="ltr">{t}</li>
               ))}
@@ -113,13 +123,13 @@ const AiServices = () => {
 
             {/* שולחן העבודה */}
             <div className="ai-desk mx-auto mt-12 max-w-[1060px] text-right" role="img" aria-label="המחשה: מה האוטומציות עשו היום בעסק – חשבונית נקלטה, מלאי עודכן, מסך הצעות מחיר, דוח בוקר, תיוק מיילים וסיכום פגישה">
-              <div className="flex items-center gap-5 px-1.5 pb-4 text-sm text-white/60" aria-hidden="true">
-                <b className="whitespace-nowrap font-semibold text-white">היום בעסק</b>
+              <div className="flex items-center gap-5 px-1.5 pb-4 text-sm text-muted-foreground" aria-hidden="true">
+                <b className="whitespace-nowrap font-semibold text-foreground">היום בעסק</b>
                 <span className="hidden sm:inline">מסמכים</span>
                 <span className="hidden sm:inline">מלאי</span>
                 <span className="hidden sm:inline">CRM</span>
-                <span className="ms-auto inline-flex items-center gap-2 text-green-300">
-                  <i className="ai-live-dot" /> רץ עכשיו · המחשה
+                <span className="ms-auto inline-flex items-center gap-2 text-muted-foreground">
+                  המחשה · נתוני דמה
                 </span>
               </div>
               <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3" aria-hidden="true">
@@ -141,6 +151,7 @@ const AiServices = () => {
               <span className="ai-ask-btn" aria-hidden="true"><ArrowLeft className="h-5 w-5" /></span>
               <span className="sr-only">(שלחו לי בוואטסאפ)</span>
             </a>
+            </div>
           </div>
         </section>
 
@@ -149,20 +160,20 @@ const AiServices = () => {
           <div className="container mx-auto max-w-6xl px-4">
             <div className="reveal mx-auto mb-11 max-w-2xl text-center">
               <span className="eyebrow">מה אני בונה</span>
-              <h2 className="mt-4 text-3xl md:text-5xl font-extrabold leading-tight tracking-tight">
+              <h2 className="mt-4 text-3xl md:text-5xl font-display font-bold leading-tight">
                 פחות הקלדה. <span className="text-accent-text">יותר עסק.</span>
               </h2>
               <p className="mt-3 text-lg text-muted-foreground">כל פתרון נבנה אחרי שיחה והבנה של איך העסק שלכם עובד באמת.</p>
             </div>
             <div className="grid gap-4 md:grid-cols-3">
-              <div className="reveal section-dark md:col-span-2 flex flex-col items-start gap-6 rounded-2xl p-7 md:flex-row md:items-center md:p-9">
+              <div className="reveal panel-soft md:col-span-2 flex flex-col items-start gap-6 rounded-2xl p-7 md:flex-row md:items-center md:p-9">
                 <span className="icon-tile h-16 w-16 flex-none" aria-hidden="true"><Database className="h-8 w-8" /></span>
                 <div>
-                  <h3 className="text-2xl font-bold text-white">מערכת CRM בהתאמה אישית</h3>
-                  <p className="mt-2 leading-relaxed text-white/75">
+                  <h3 className="text-2xl font-bold text-foreground">מערכת CRM בהתאמה אישית</h3>
+                  <p className="mt-2 leading-relaxed text-muted-foreground">
                     מערכת שנבנית סביב העסק שלכם, ולא להפך: לקוחות, פניות, משימות והצעות מחיר במקום אחד, עם אוטומציות שחוסכות עבודה ידנית.
                   </p>
-                  <a href={whatsappUrl("crm")} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex items-center gap-2 font-semibold text-orange-300 hover:text-orange-200">
+                  <a href={whatsappUrl("crm")} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex items-center gap-2 font-semibold text-accent-text hover:text-foreground">
                     ספרו לי מה העסק צריך <ArrowLeft className="h-4 w-4" aria-hidden="true" />
                   </a>
                 </div>
@@ -183,7 +194,7 @@ const AiServices = () => {
           <div className="container mx-auto max-w-6xl px-4">
             <div className="reveal mx-auto mb-11 max-w-2xl text-center">
               <span className="eyebrow">איך זה עובד</span>
-              <h2 className="mt-4 text-3xl md:text-5xl font-extrabold leading-tight tracking-tight">
+              <h2 className="mt-4 text-3xl md:text-5xl font-display font-bold leading-tight">
                 מהשיחה הראשונה <span className="text-accent-text">לאוטומציה שרצה.</span>
               </h2>
             </div>
@@ -202,7 +213,7 @@ const AiServices = () => {
         {/* תוכן מקומי */}
         <section className="bg-muted/40 py-16 md:py-20">
           <div className="container mx-auto max-w-3xl px-4 text-center">
-            <h2 className="reveal text-2xl md:text-3xl font-bold">AI בפרדס חנה, ישירות מולי</h2>
+            <h2 className="reveal text-2xl md:text-3xl font-display font-bold">AI בפרדס חנה, ישירות מולי</h2>
             <p className="reveal mt-4 text-lg leading-relaxed text-muted-foreground">
               אני עובד עם עסקים קטנים ובינוניים, פרילנסרים ומשרדים בפרדס חנה-כרכור, חדרה, בנימינה, זכרון יעקב וקיסריה. מרחוק או אצלכם, ובלי ז'רגון: מבינים יחד מה גוזל לכם זמן, ובונים פתרון שעובד בשבילכם.
             </p>
@@ -212,14 +223,14 @@ const AiServices = () => {
         {/* CTA */}
         <section className="py-16 md:py-20">
           <div className="container mx-auto max-w-5xl px-4">
-            <div className="reveal section-dark relative overflow-hidden rounded-3xl px-6 py-14 text-center md:px-10">
-              <h2 className="text-3xl md:text-4xl font-extrabold text-white">מה הייתם רוצים שיקרה לבד?</h2>
-              <p className="mx-auto mt-3 mb-7 max-w-xl text-lg text-white/75">שיחה קצרה, ואני אגיד לכם בכנות אם זה שווה אוטומציה.</p>
+            <div className="reveal panel-soft relative overflow-hidden rounded-3xl px-6 py-14 text-center md:px-10">
+              <h2 className="text-3xl md:text-4xl font-display font-bold text-foreground">מה הייתם רוצים שיקרה לבד?</h2>
+              <p className="mx-auto mt-3 mb-7 max-w-xl text-lg text-muted-foreground">שיחה קצרה, ואני אגיד לכם בכנות אם זה שווה אוטומציה.</p>
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3">
-                <Button asChild size="lg" className="btn-shine min-h-14 rounded-2xl px-8 text-lg font-bold text-navy-950 hover:brightness-110" style={{ background: "var(--gradient-button)" }}>
+                <Button asChild size="lg" className="btn-shine min-h-14 rounded-2xl px-8 text-lg font-bold text-navy-950 hover:brightness-105" style={{ background: "var(--gradient-button)" }}>
                   <a href={whatsappUrl("ai")} target="_blank" rel="noopener noreferrer">דברו איתי בוואטסאפ</a>
                 </Button>
-                <Button asChild size="lg" variant="ghost" className="min-h-14 rounded-2xl px-6 text-base font-semibold text-white border border-white/20 hover:bg-white/10 hover:text-white">
+                <Button asChild size="lg" variant="ghost" className="min-h-14 rounded-2xl px-6 text-base font-semibold text-foreground border border-border hover:bg-secondary hover:text-foreground">
                   <a href="mailto:info@1979.co.il">info@1979.co.il</a>
                 </Button>
               </div>

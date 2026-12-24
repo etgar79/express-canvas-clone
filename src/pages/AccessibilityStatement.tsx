@@ -46,7 +46,7 @@ const AccessibilityStatement = () => {
             <span className="inline-block px-4 py-1.5 rounded-full border border-accent/25 bg-accent/8 text-accent-text text-sm mb-4">
               הצהרת נגישות
             </span>
-            <h1 className="text-4xl md:text-5xl font-bold mb-6 text-foreground">
+            <h1 className="text-4xl md:text-5xl font-display font-bold mb-6 text-foreground">
               הצהרת <span className="text-accent-text">נגישות</span>
             </h1>
             <p className="text-lg text-foreground/70 mb-10 leading-relaxed">
@@ -54,7 +54,7 @@ const AccessibilityStatement = () => {
             </p>
 
             <Card className="p-8 border border-border bg-card shadow-sm rounded-2xl mb-8">
-              <h2 className="text-2xl font-bold mb-4 text-foreground">אמצעי נגישות באתר</h2>
+              <h2 className="text-2xl font-display font-bold mb-4 text-foreground">אמצעי נגישות באתר</h2>
               <p className="text-foreground/70 mb-6 leading-relaxed">
                 על מנת להקל על הגלישה והשימוש באתר, הותאמו מגוון אמצעי נגישות:
               </p>
@@ -76,21 +76,21 @@ const AccessibilityStatement = () => {
             </Card>
 
             <Card className="p-8 border border-border bg-card shadow-sm rounded-2xl mb-8">
-              <h2 className="text-2xl font-bold mb-4 text-foreground">תאימות לתקנים</h2>
+              <h2 className="text-2xl font-display font-bold mb-4 text-foreground">תאימות לתקנים</h2>
               <p className="text-foreground/70 leading-relaxed">
                 האתר הונגש בהתאם לתקן הישראלי ת"י 5568 (המבוסס על הנחיות WCAG 2.0) ברמת AA, ובהתאם להנחיות WCAG 2.1 ברמת AA, כנדרש בתקנות שוויון זכויות לאנשים עם מוגבלות (התאמות נגישות לשירות), התשע\"ג-2013. האתר נבדק ב-4 בדצמבר 2026 בכלי בדיקה אוטומטי (axe) בכל עמודיו, במחשב ובטלפון, במצב בהיר וכהה, וכן בניווט מקלדת. עם זאת, ייתכן שיימצאו באתר דפים או רכיבים שטרם הונגשו במלואם; אני פועל באופן שוטף לשפר ולהרחיב את הנגישות באתר.
               </p>
             </Card>
 
             <Card className="p-8 border border-border bg-card shadow-sm rounded-2xl mb-8">
-              <h2 className="text-2xl font-bold mb-4 text-foreground">הסדרי נגישות פיזיים</h2>
+              <h2 className="text-2xl font-display font-bold mb-4 text-foreground">הסדרי נגישות פיזיים</h2>
               <p className="text-foreground/70 leading-relaxed">
                 לעסק אין משרד לקבלת קהל. השירות ניתן מרחוק (טלפון, וואטסאפ, דוא"ל ותמיכה מרחוק) או בביקור אצל הלקוח. אם נדרשת התאמה כלשהי לקבלת השירות, אשמח לתאם אותה מראש.
               </p>
             </Card>
 
             <Card className="p-8 border border-accent/15 bg-accent/5 shadow-sm rounded-2xl">
-              <h2 className="text-2xl font-bold mb-4 text-foreground">דיווח על בעיית נגישות</h2>
+              <h2 className="text-2xl font-display font-bold mb-4 text-foreground">דיווח על בעיית נגישות</h2>
               <p className="text-foreground/70 mb-6 leading-relaxed">
                 נתקלתם בקושי בגלישה באתר? אשמח לקבל את הדיווח ולטפל בו בהקדם. ניתן לפנות אליי בדרכים הבאות:
               </p>

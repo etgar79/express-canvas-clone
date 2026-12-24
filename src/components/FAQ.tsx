@@ -34,11 +34,11 @@ export const faqs = [
 
 export const FAQ = () => {
   return (
-    <section id="faq" className="py-20 md:py-28 relative overflow-hidden bg-[hsl(var(--surface-2))]">
+    <section id="faq" className="py-16 md:py-24 bg-[hsl(var(--surface-2))]">
       <div className="container px-4 relative z-10">
         <div className="reveal text-center mb-12 md:mb-14">
           <span className="eyebrow mb-5">שאלות ותשובות</span>
-          <h2 className="text-4xl md:text-[3.25rem] font-extrabold tracking-tight leading-[1.1] text-foreground">
+          <h2 className="text-4xl md:text-[3.25rem] font-display font-bold leading-[1.1] text-foreground">
             שאלתם? <span className="text-gradient-accent">אני עונה</span>
           </h2>
           <p className="mt-5 text-lg text-foreground/75 max-w-2xl mx-auto">

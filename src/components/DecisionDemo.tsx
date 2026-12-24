@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Pause, Play, RotateCcw, MessageCircle, ArrowLeft } from "lucide-react";
+import { Pause, Play, RotateCcw, MessageCircle, ArrowLeft, Check, PenLine, X } from "lucide-react";
 import { whatsappUrl } from "@/lib/whatsapp.mjs";
 
 // המחשה בלבד: נתוני דמה קבועים בקוד. אין AI אמיתי, אין קריאות רשת ואין שמירה של שום דבר.
@@ -10,6 +10,9 @@ type Line = { text: string; by?: LessonId };
 type Fix = { label: string; lesson: LessonId };
 type Task = {
   tab: string;
+  /** המצב האנושי שממנו המשימה מתחילה, ומה בעל העסק מרוויח כשהוא מאשר. */
+  scene: string;
+  gain: string;
   ask: string;
   wait: string;
   steps: string[];
@@ -30,6 +33,8 @@ const LESSON_TEXT: Record<string, string> = {
 const TASKS: Task[] = [
   {
     tab: "הצעת מחיר",
+    scene: "לקוח ביקש במייל הצעת מחיר לחמש עמדות עבודה, ואתה באמצע יום עמוס.",
+    gain: "ההצעה מוכנה ללקוח, ולך זה לקח לחיצה אחת.",
     ask: "ביקשת הצעת מחיר ללקוח",
     wait: "לקוח",
     steps: ["קרא את המייל מהלקוח", "בדק מחירון ומלאי", "הכין הצעת מחיר"],
@@ -47,10 +52,12 @@ const TASKS: Task[] = [
       { label: "קצר יותר", lesson: "short" },
       { label: "טון רשמי", lesson: "formal" },
     ],
-    sent: "נשלח ללקוח ✔",
+    sent: "נשלח ללקוח",
   },
   {
     tab: "פוסט לפייסבוק",
+    scene: "עבר שבוע בלי פוסט בעמוד העסק, ואין לך זמן לשבת ולכתוב.",
+    gain: "הפוסט מוכן לעמוד, בלי שישבת לכתוב אותו.",
     ask: "ביקשת פוסט לעמוד העסק",
     wait: "פייסבוק",
     steps: ["אסף תמונות מהשבוע", "בדק מה עבד בפוסטים קודמים", "כתב טיוטה"],
@@ -67,10 +74,12 @@ const TASKS: Task[] = [
       { label: "בלי הנחה", lesson: "noDiscount" },
       { label: "טון רשמי", lesson: "formal" },
     ],
-    sent: "פורסם ✔",
+    sent: "פורסם",
   },
   {
     tab: "הזמנה מספק",
+    scene: "הטונר נגמר שוב, והמלאי במשרד הולך ואוזל.",
+    gain: "ההזמנה מוכנה לספק, ואתה רק אישרת.",
     ask: "ביקשת לחדש מלאי",
     wait: "ספק",
     steps: ["בדק מה חסר במלאי", "השווה מחירים", "הכין הזמנה"],
@@ -88,10 +97,12 @@ const TASKS: Task[] = [
       { label: "קצר יותר", lesson: "short" },
       { label: "טון רשמי", lesson: "formal" },
     ],
-    sent: "נשלח לספק ✔",
+    sent: "נשלח לספק",
   },
   {
     tab: "לקוח כועס",
+    scene: "לקוח כתב בכעס שהמדפסת שוב תקועה, וחשוב לענות לו נכון.",
+    gain: "התשובה מוכנה ללקוח, בנוסח שאתה עומד מאחוריו.",
     ask: "לקוח כתב שהמדפסת שוב תקועה",
     wait: "לקוח",
     steps: ["קרא את ההודעה", "בדק את היסטוריית הלקוח", "ניסח תשובה"],
@@ -111,7 +122,7 @@ const TASKS: Task[] = [
       { label: "בלי הנחה", lesson: "noDiscount" },
       { label: "טון רשמי", lesson: "formal" },
     ],
-    sent: "נשלח ללקוח ✔",
+    sent: "נשלח ללקוח",
   },
 ];
 
@@ -258,7 +269,7 @@ export const DecisionDemo = () => {
         : phase === "fix"
           ? "בחר מה לתקן"
           : outcome === "ok"
-            ? t.sent
+            ? `${t.sent} (בהמחשה בלבד)`
             : "נסגר. לא נעשה כלום בלי אישורך";
 
   return (
@@ -267,11 +278,11 @@ export const DecisionDemo = () => {
       aria-labelledby="decision-demo-title"
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h2 id="decision-demo-title" className="text-lg md:text-2xl font-extrabold text-foreground">
+        <h2 id="decision-demo-title" className="font-display text-2xl md:text-3xl font-bold text-foreground">
           אתה מחליט, <span className="text-accent-text">הסוכן לומד</span>
         </h2>
         <span className="rounded-full border border-dashed border-border px-3 py-1 text-xs font-semibold text-muted-foreground">
-          המחשה: נתוני דמה
+          המחשה: נתוני דמה, שום דבר לא נשלח
         </span>
       </div>
 
@@ -298,29 +309,29 @@ export const DecisionDemo = () => {
             aria-current={i === task && !finished ? "step" : undefined}
             className={`rounded-full px-2.5 py-1 font-semibold ${
               i === task && !finished
-                ? "bg-navy-950 text-white dark:bg-accent dark:text-navy-950"
+                ? "bg-primary text-primary-foreground"
                 : i < task || finished
                   ? "bg-muted text-foreground"
                   : "text-muted-foreground"
             }`}
           >
-            {i < task || finished ? "✓ " : `${i + 1}. `}
+            {i < task || finished ? <Check className="me-1 inline h-3 w-3" aria-label="הושלם" /> : `${i + 1}. `}
             {x.tab}
           </li>
         ))}
       </ol>
 
       {finished ? (
-        <div className="mt-6 rounded-2xl border border-orange-300 bg-orange-50 p-5 text-center dark:border-orange-400/40 dark:bg-orange-500/10">
+        <div className="mt-6 rounded-2xl border border-border bg-[hsl(var(--surface-2))] p-6 text-center">
           <p className="text-lg font-bold text-foreground">ככה זה עובד: הסוכן עושה, אתה מחליט, והוא לומד ממך.</p>
           <p className="mt-1 text-sm text-muted-foreground">שום דבר לא יצא בלי האישור שלך.</p>
-          <h3 className="mt-5 text-2xl font-extrabold text-foreground">רוצה מערכת כזו לעסק שלך?</h3>
+          <h3 className="font-display mt-5 text-2xl md:text-3xl font-bold text-foreground">רוצה מערכת כזו לעסק שלך?</h3>
           <div className="mt-4 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
             <a
               href={whatsappUrl("ai")}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-shine inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl px-6 text-base font-bold text-navy-950 hover:brightness-110"
+              className="btn-shine inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl px-6 text-base font-bold text-navy-950 hover:brightness-105"
               style={{ background: "var(--gradient-button)" }}
             >
               <MessageCircle className="h-5 w-5" aria-hidden="true" />
@@ -334,6 +345,12 @@ export const DecisionDemo = () => {
         </div>
       ) : (
         <>
+          {/* המצב */}
+          <div className="mt-5 border-s-4 border-accent ps-4">
+            <p className="text-xs font-bold text-muted-foreground">המצב</p>
+            <p className="font-display mt-1 text-xl md:text-2xl font-medium leading-snug text-foreground">{t.scene}</p>
+          </div>
+
           {/* תרשים זרימה */}
           <ol className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4" aria-label="שלבי המשימה">
             {flow.map((n) => (
@@ -350,7 +367,7 @@ export const DecisionDemo = () => {
 
           <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
             <span className="text-xs font-semibold text-muted-foreground">
-              {readCount > 0 ? `🧠 הסוכן קרא ${readCount} לקחים לפני שהתחיל` : "🧠 משימה ראשונה: עוד אין לקחים"}
+              {readCount > 0 ? `הסוכן קרא ${readCount} לקחים לפני שהתחיל` : "משימה ראשונה: עוד אין לקחים"}
             </span>
             <button type="button" className="agent-pause" aria-pressed={paused} onClick={() => setPaused((p) => !p)}>
               {paused ? <><Play className="h-3.5 w-3.5" aria-hidden="true" />הפעלה</> : <><Pause className="h-3.5 w-3.5" aria-hidden="true" />עצירה</>}
@@ -370,7 +387,7 @@ export const DecisionDemo = () => {
                       done ? "bg-green-600 text-white" : on ? "bg-green-100 text-green-800 ring-2 ring-green-500 motion-safe:animate-pulse dark:bg-green-500/20 dark:text-green-100" : "border border-border"
                     }`}
                   >
-                    {done ? "✓" : ""}
+                    {done ? <Check className="h-3 w-3" /> : ""}
                   </span>
                   {s}
                   <span className="sr-only"> ({done ? "הושלם" : on ? "עכשיו" : "עוד לא"})</span>
@@ -386,13 +403,13 @@ export const DecisionDemo = () => {
             <div
               ref={cardRef}
               tabIndex={-1}
-              className="mt-4 rounded-2xl border-2 border-orange-300 bg-card p-4 outline-none focus-visible:ring-2 focus-visible:ring-orange-500 dark:border-orange-400/50"
+              className="mt-4 rounded-2xl border-2 border-accent/60 bg-background p-5 outline-none focus-visible:ring-2 focus-visible:ring-primary"
               aria-label={`${t.title}: ההחלטה שלך`}
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h3 className="text-base font-bold text-foreground">{t.title}</h3>
-                <span className="rounded-full bg-orange-100 px-2.5 py-0.5 text-xs font-bold text-orange-900 dark:bg-orange-500/20 dark:text-orange-100">
-                  ההחלטה שלך
+                <span className="rounded-full bg-accent/15 px-2.5 py-0.5 text-xs font-bold text-foreground">
+                  {phase === "done" ? (outcome === "ok" ? "אושר על ידך" : "נדחה על ידך") : "טיוטה · ממתינה להחלטה שלך"}
                 </span>
               </div>
               <ul className="mt-3 space-y-1.5 text-sm leading-relaxed text-foreground">
@@ -401,7 +418,7 @@ export const DecisionDemo = () => {
                     {l.text}
                     {l.by && (
                       <span className="ms-1.5 inline-block rounded-full bg-green-100 px-2 py-0.5 text-[0.7rem] font-semibold text-green-900 dark:bg-green-500/20 dark:text-green-100">
-                        🧠 לפי לקח
+                        לפי לקח
                       </span>
                     )}
                   </li>
@@ -411,13 +428,13 @@ export const DecisionDemo = () => {
               {phase === "decide" && (
                 <div className="mt-4 grid grid-cols-3 gap-2">
                   <button type="button" onClick={() => decide("ok")} className="min-h-12 rounded-xl bg-green-700 px-2 text-sm font-bold text-white hover:bg-green-800">
-                    ✅ אשר
+                    <Check className="me-1 inline h-4 w-4" aria-hidden="true" />אשר
                   </button>
-                  <button type="button" onClick={() => setPhase("fix")} className="min-h-12 rounded-xl border-2 border-orange-400 px-2 text-sm font-bold text-foreground hover:bg-orange-50 dark:hover:bg-orange-500/10">
-                    🔁 תקן
+                  <button type="button" onClick={() => setPhase("fix")} className="min-h-12 rounded-xl border-2 border-accent px-2 text-sm font-bold text-foreground hover:bg-accent/10">
+                    <PenLine className="me-1 inline h-4 w-4" aria-hidden="true" />תקן
                   </button>
                   <button type="button" onClick={() => decide("no")} className="min-h-12 rounded-xl border border-border px-2 text-sm font-bold text-foreground hover:bg-muted">
-                    ✖ דחה
+                    <X className="me-1 inline h-4 w-4" aria-hidden="true" />דחה
                   </button>
                 </div>
               )}
@@ -441,13 +458,14 @@ export const DecisionDemo = () => {
               {phase === "done" && (
                 <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
                   <p className={`text-sm font-bold ${outcome === "ok" ? "text-green-800 dark:text-green-200" : "text-foreground"}`}>
-                    {outcome === "ok" ? `${t.sent} (בהמחשה)` : "נסגר. לא נעשה כלום בלי אישורך"}
+                    {outcome === "ok" ? `${t.sent} (בהמחשה בלבד)` : "נסגר. לא נעשה כלום בלי אישורך"}
+                    {outcome === "ok" && <span className="mt-0.5 block font-medium text-muted-foreground">{t.gain}</span>}
                   </p>
                   <button
                     ref={nextRef}
                     type="button"
                     onClick={next}
-                    className="inline-flex min-h-11 items-center gap-1.5 rounded-xl bg-navy-950 px-4 text-sm font-bold text-white hover:brightness-125 dark:bg-accent dark:text-navy-950"
+                    className="inline-flex min-h-11 items-center gap-1.5 rounded-xl bg-primary px-4 text-sm font-bold text-primary-foreground hover:bg-primary/90"
                   >
                     {task + 1 >= TASKS.length ? "לסיכום" : "למשימה הבאה"}
                     <ArrowLeft className="h-4 w-4" aria-hidden="true" />
@@ -460,14 +478,14 @@ export const DecisionDemo = () => {
       )}
 
       {/* המוח של העסק */}
-      <div className="mt-5 rounded-2xl border border-green-300 bg-green-50/60 p-4 dark:border-green-400/30 dark:bg-green-500/10">
-        <h3 className="text-sm font-bold text-foreground">🧠 המוח של העסק</h3>
+      <div className="mt-5 rounded-2xl border border-border bg-[hsl(var(--surface-2))] p-4">
+        <h3 className="text-sm font-bold text-foreground">המוח של העסק</h3>
         {lessons.length === 0 ? (
           <p className="mt-1 text-xs text-muted-foreground">כל החלטה שלך תהפוך כאן ללקח, והסוכן יקרא אותו לפני המשימה הבאה.</p>
         ) : (
           <ul className="mt-2 flex flex-wrap gap-2" aria-label="לקחים שהסוכן למד">
             {lessons.map((l) => (
-              <li key={l.id} className="rounded-lg border border-green-300 bg-card px-2.5 py-1 text-xs font-semibold text-foreground dark:border-green-400/30">
+              <li key={l.id} className="rounded-lg border border-border bg-card px-2.5 py-1 text-xs font-semibold text-foreground">
                 {l.text}
               </li>
             ))}

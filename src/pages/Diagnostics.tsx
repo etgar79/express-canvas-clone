@@ -82,7 +82,7 @@ export default function Diagnostics() {
           <div className="absolute inset-0 hero-light-grid" aria-hidden="true" />
           <div className="container relative z-10 px-4 pt-12 pb-10 md:pt-16 text-center">
             <span className="eyebrow animate-fade-in">כלי חינמי · בלי הרשמה</span>
-            <h1 className="animate-fade-in mx-auto mt-5 max-w-[22ch] text-[2.4rem] leading-[1.08] sm:text-5xl lg:text-[3.6rem] font-extrabold tracking-tight text-foreground">
+            <h1 className="animate-fade-in mx-auto mt-5 max-w-[22ch] text-[2.4rem] leading-[1.08] sm:text-5xl lg:text-[3.6rem] font-display font-bold text-foreground">
               תקלה במחשב? <span className="text-gradient-accent">נסו לתקן לבד.</span>
             </h1>
             <p className="animate-fade-in mx-auto mt-5 max-w-2xl text-lg md:text-xl leading-relaxed text-muted-foreground" style={{ animationDelay: "0.12s" }}>
@@ -122,7 +122,7 @@ export default function Diagnostics() {
               {!loading && !error && issues.length > 0 && (
                 <>
                   <div className="flex flex-wrap items-baseline justify-between gap-2">
-                    <h2 className="text-xl md:text-2xl font-extrabold">מה לא עובד?</h2>
+                    <h2 className="text-xl md:text-2xl font-display font-bold">מה לא עובד?</h2>
                     <span className="text-sm text-muted-foreground">{issues.length} פתרונות מוכנים</span>
                   </div>
                   <div className="relative mt-4">
@@ -159,7 +159,7 @@ export default function Diagnostics() {
                           {isOpen && (
                             <div className="px-4 pb-4">
                               <div className="diag-code">
-                                <div className="flex items-center gap-2 pb-2 text-xs font-semibold text-white/60">
+                                <div className="flex items-center gap-2 pb-2 text-xs font-semibold text-muted-foreground">
                                   <Terminal className="h-3.5 w-3.5" aria-hidden="true" /> סקריפט תיקון · להריץ כמנהל
                                   <button type="button" onClick={() => copy(i)} className="ms-auto inline-flex min-h-9 items-center gap-1.5 rounded-lg px-3 text-xs font-bold text-navy-950" style={{ background: "var(--gradient-button)" }}>
                                     {copied === i.id ? <><CheckCircle className="h-3.5 w-3.5" aria-hidden="true" />הועתק</> : <><Copy className="h-3.5 w-3.5" aria-hidden="true" />העתקה</>}

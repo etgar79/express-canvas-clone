@@ -52,32 +52,20 @@ export const Services = () => {
   ];
 
   return (
-    <section id="services" className="scroll-mt-[68px] lg:scroll-mt-[76px] py-20 md:py-28 relative overflow-hidden bg-background">
-      <div className="container px-4 relative z-10">
-        <div className="reveal max-w-3xl mb-12 md:mb-16 text-center md:text-right">
-          <span className="eyebrow mb-5">מה אני עושה</span>
-          <h2 className="text-4xl md:text-[3.25rem] font-extrabold tracking-tight leading-[1.1] text-foreground">
-            כל הטכנולוגיה של העסק.<br />
-            <span className="text-gradient-accent">איש מקצוע אחד.</span>
+    <section id="services" className="scroll-mt-[68px] lg:scroll-mt-[76px] py-16 md:py-24 bg-background">
+      <div className="container px-4">
+        <div className="reveal max-w-3xl mb-10 md:mb-14">
+          <p className="eyebrow">מה אני עושה</p>
+          <h2 className="font-display mt-4 text-4xl md:text-[3.25rem] font-bold leading-[1.1] text-foreground">
+            כל הטכנולוגיה של העסק. <span className="text-accent-text">איש מקצוע אחד.</span>
           </h2>
-          <p className="mt-5 text-lg text-foreground/75 max-w-2xl md:mr-0 mx-auto">
+          <p className="mt-5 text-lg text-muted-foreground max-w-2xl">
             שירותי AI, תיקוני מחשבים ופתרונות טכנולוגיים בפרדס חנה – עם גישה אישית לכל לקוח
           </p>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6">
           {services.map((service, index) => (
-            <ServiceCard
-              key={index}
-              icon={service.icon}
-              title={service.title}
-              question={service.question}
-              description={service.description}
-              benefit={service.benefit}
-              href={service.href}
-              featured={index === 0}
-              className={index === 0 ? "lg:row-span-2 lg:justify-center lg:p-10" : index === services.length - 1 ? "lg:col-span-3" : ""}
-              delay={(index % 3) * 90}
-            />
+            <ServiceCard key={service.title} {...service} delay={(index % 3) * 90} />
           ))}
         </div>
       </div>
