@@ -50,7 +50,7 @@ export const Header = () => {
     >
       <div className="container px-4 h-[68px] lg:h-[76px] flex items-center justify-between gap-4">
         <a href="/#hero" className="rounded-xl">
-          <BrandLogo animated />
+          <BrandLogo />
           <span className="sr-only">– לדף הבית</span>
         </a>
 

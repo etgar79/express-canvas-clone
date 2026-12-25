@@ -1,6 +1,6 @@
 import { whatsappUrl } from "@/lib/whatsapp.mjs";
 import { Heart, Zap, Award, TrendingUp, MessageCircle } from "lucide-react";
-import emblem from "@/assets/logo-emblem-512.webp";
+import { LogoMark } from "@/components/LogoMark";
 
 const advantages = [
   { icon: Heart, title: "גישה אישית", description: "כל לקוח עובד ישירות מולי, בלי מוקד ובלי העברות. אני מכיר את העסק שלכם ויודע בדיוק מה אתם צריכים.", stat: "אנושי" },
@@ -16,7 +16,7 @@ export const About = () => (
         {/* כרטיס מותג */}
         <div className="reveal mx-auto w-full max-w-md">
           <div className="rounded-[1.5rem] border border-border bg-card p-8 md:p-10 text-center">
-            <img src={emblem} alt="הלוגו של Tech Therapy – שבב, יד רובוטית ועכבר" width={280} height={280} loading="lazy" className="mx-auto h-52 w-52 md:h-60 md:w-60" />
+            <LogoMark large alt="הלוגו של Tech Therapy – שבב, יד רובוטית ועכבר" className="mx-auto h-52 w-52 md:h-60 md:w-60" />
             <p className="mt-6 text-2xl font-extrabold text-foreground">אתגר אהרוני</p>
             <p className="mt-1 text-sm text-muted-foreground">מייסד Tech Therapy · IT ו-AI לעסקים</p>
             <blockquote className="font-display mt-6 border-t border-border pt-6 text-2xl font-medium leading-snug text-foreground">

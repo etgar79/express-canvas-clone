@@ -1,26 +1,40 @@
 import { useCallback, useEffect, useRef } from "react";
 import emblem from "@/assets/logo-emblem-clean-256.webp";
+import emblemLarge from "@/assets/logo-emblem-clean-512.webp";
 import sprite from "@/assets/logo-like-sprite.webp";
+import spriteLarge from "@/assets/logo-like-sprite-512.webp";
 
-// גיליון: 42 פריימים ב-7 עמודות, כל אחד 267×256, 30 בשנייה. הפריים הראשון זהה לסמל, שהוא הלוגו המקורי עם קצה נקי.
+// גיליון: 42 פריימים ב-7 עמודות, 30 בשנייה, כל אחד ביחס 267:256. הפריים הראשון זהה לסמל, שהוא הלוגו המקורי עם קצה נקי.
 const FRAMES = 42;
 const COLS = 7;
 const ROWS = 6;
 const FPS = 30;
 const START_MS = 900;
+const AGAIN_MS = 8000;
+const TIMES = 3; // בכל פעם שהלוגו נכנס למסך
 
-/** הסמל בכותרת: היד של הלוגו יוצאת, עושה לייק וחוזרת. פעם אחת בטעינה, ושוב במעבר עכבר או בנגיעה. */
-export const LogoMark = ({ className }: { className: string }) => {
+interface LogoMarkProps {
+  className: string;
+  /** ללוגו הגדול: קובץ בחדות כפולה, שנטען רק כשמגיעים אליו. */
+  large?: boolean;
+  alt?: string;
+}
+
+/** הלוגו: היד יוצאת, עושה לייק וחוזרת. שלוש פעמים כשהוא נכנס למסך, ושוב במעבר עכבר או בנגיעה. */
+export const LogoMark = ({ className, large = false, alt = "" }: LogoMarkProps) => {
+  const box = useRef<HTMLSpanElement>(null);
   const img = useRef<HTMLImageElement>(null);
   const hand = useRef<HTMLSpanElement>(null);
   const raf = useRef(0);
   const ready = useRef(false);
+  const sheet = large ? spriteLarge : sprite;
 
   const play = useCallback(() => {
     const i = img.current;
     const h = hand.current;
     if (!i || !h || !ready.current || raf.current) return;
-    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
+    // "הפחתת תנועה" (גם חיסכון בסוללה באנדרואיד): היד זזה במקום, בלי שהלוגו גדל
+    const zoom = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ? 0 : large ? 0.12 : 0.3;
     let start = 0;
     const tick = (now: number) => {
       start ||= now;
@@ -34,41 +48,65 @@ export const LogoMark = ({ className }: { className: string }) => {
         return;
       }
       h.style.backgroundPosition = `${((n % COLS) / (COLS - 1)) * 100}% ${(Math.floor(n / COLS) / (ROWS - 1)) * 100}%`;
-      h.style.transform = `scale(${1 + 0.3 * Math.min(1, Math.sin(Math.PI * p) * 1.4)})`;
+      h.style.transform = `scale(${1 + zoom * Math.min(1, Math.sin(Math.PI * p) * 1.4)})`;
       h.style.opacity = "1";
       i.style.opacity = "0";
       raf.current = requestAnimationFrame(tick);
     };
     raf.current = requestAnimationFrame(tick);
-  }, []);
+  }, [large]);
 
   useEffect(() => {
-    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
+    if (!box.current) return;
     let alive = true;
-    const timer = window.setTimeout(() => {
+    let timer = 0;
+    let left = 0;
+    const next = () => {
+      play();
+      if (--left > 0) timer = window.setTimeout(next, AGAIN_MS);
+    };
+    const begin = () => {
+      if (ready.current) return next();
       const pre = new Image();
-      pre.src = sprite;
+      pre.src = sheet;
       pre.decode().then(() => {
         if (!alive || !hand.current) return;
-        hand.current.style.backgroundImage = `url(${sprite})`;
+        hand.current.style.backgroundImage = `url(${sheet})`;
         ready.current = true;
-        play();
+        if (left > 0) next();
       }, () => undefined);
-    }, START_MS);
+    };
+    const seen = new IntersectionObserver(([e]) => {
+      window.clearTimeout(timer);
+      left = e.isIntersecting ? TIMES : 0;
+      if (e.isIntersecting) timer = window.setTimeout(begin, START_MS);
+    }, { threshold: 0.6 });
+    seen.observe(box.current);
     return () => {
       alive = false;
+      seen.disconnect();
       window.clearTimeout(timer);
       cancelAnimationFrame(raf.current);
       raf.current = 0;
     };
-  }, [play]);
+  }, [play, sheet]);
 
   return (
-    <span className={`relative block ${className}`} onPointerEnter={play}>
-      <img ref={img} src={emblem} alt="" aria-hidden="true" width={52} height={52} className="h-full w-full" />
+    <span ref={box} className={`relative block ${className}`} onPointerEnter={play}>
+      <img
+        ref={img}
+        src={large ? emblemLarge : emblem}
+        alt={alt}
+        aria-hidden={alt ? undefined : true}
+        width={large ? 280 : 52}
+        height={large ? 280 : 52}
+        loading={large ? "lazy" : undefined}
+        className="h-full w-full"
+      />
       <span
         ref={hand}
         aria-hidden="true"
+        data-logo-hand=""
         className="pointer-events-none absolute left-0 top-0 h-full opacity-0"
         style={{ width: `${(267 / 256) * 100}%`, backgroundSize: `${COLS * 100}% ${ROWS * 100}%`, transformOrigin: "48% 50%" }}
       />
