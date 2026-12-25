@@ -1,5 +1,8 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { Check, Pause, Play } from "lucide-react";
+import { LikeOnce } from "@/components/LogoMark";
+import { useStill } from "@/lib/motion";
+import { DrawCheck } from "@/components/DrawCheck";
 
 // המחשה בלבד: נתוני דמה, בלי AI אמיתי, בלי קריאות רשת ובלי נתוני לקוחות. שום דבר לא נשלח באמת.
 type Task = { tab: string; who: string; scene: string; steps: string[]; result: [string, string]; approval?: boolean };
@@ -24,24 +27,22 @@ export const AgentDemo = () => {
   const [step, setStep] = useState(0);
   const [auto, setAuto] = useState(true);
   const [paused, setPaused] = useState(false);
-  const reduce = useRef(false);
+  const [approved, setApproved] = useState(false);
+  const still = useStill();
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
 
   useEffect(() => {
-    reduce.current = !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-    if (reduce.current) setStep(5);
-  }, []);
-
-  useEffect(() => {
-    if (reduce.current || paused) { setStep(5); return; }
+    if (still || paused || approved) { setStep(5); return; }
     setStep(0);
     const timers: number[] = [];
     for (let k = 1; k <= 5; k++) timers.push(window.setTimeout(() => setStep(k), 250 + k * STEP_MS));
     if (auto) timers.push(window.setTimeout(() => setTask((t) => (t + 1) % TASKS.length), 250 + 6 * STEP_MS + 2200));
     return () => timers.forEach(clearTimeout);
-  }, [task, auto, paused]);
+  }, [task, auto, paused, approved, still]);
 
-  const pick = (i: number) => { setAuto(false); setPaused(false); setTask(i); };
+  const pick = (i: number) => { setAuto(false); setPaused(false); setApproved(false); setTask(i); };
+  // הדגמה בלבד: שום דבר לא נשלח. האישור גם עוצר את ההחלפה האוטומטית.
+  const approve = () => { setAuto(false); setApproved(true); };
   // בעברית (RTL) חץ שמאלה מתקדם ללשונית הבאה.
   const onKey = (e: KeyboardEvent<HTMLButtonElement>, i: number) => {
     const n = TASKS.length;
@@ -95,7 +96,7 @@ export const AgentDemo = () => {
         <div>
           <div className="flex items-center justify-between gap-3">
             <h3 className="text-sm font-bold text-muted-foreground">מה הסוכן עושה · סוכן {t.who}</h3>
-            <button type="button" className="agent-pause" aria-pressed={paused} onClick={() => setPaused((p) => !p)}>
+            <button type="button" className="agent-pause" aria-pressed={paused} onClick={() => { setApproved(false); setPaused((p) => !p); }}>
               {paused ? <><Play className="h-3.5 w-3.5" aria-hidden="true" />הפעלה</> : <><Pause className="h-3.5 w-3.5" aria-hidden="true" />עצירה</>}
             </button>
           </div>
@@ -109,7 +110,7 @@ export const AgentDemo = () => {
           </ol>
         </div>
 
-        <div className={`demo-result rounded-2xl border-2 border-border bg-background p-5 ${done ? "on" : ""}`} aria-live={auto ? "off" : "polite"} aria-atomic="true">
+        <div className={`demo-result rounded-2xl border-2 border-border bg-background p-5 ${done ? "on" : ""}`} aria-live={auto || approved ? "off" : "polite"} aria-atomic="true">
           <h3 className="text-sm font-bold text-muted-foreground">מה מחכה לכם</h3>
           {done ? (
             <>
@@ -117,7 +118,15 @@ export const AgentDemo = () => {
               <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
                 {t.approval ? "שום דבר לא יוצא לפני שאתם מאשרים. פותחים, עוברים, ומחליטים." : "אתם מקבלים עדכון קצר, וממשיכים במה שחשוב לכם."}
               </p>
-              {t.approval && <span className="mt-3 inline-block rounded-full bg-accent/15 px-3 py-1 text-xs font-bold text-foreground">ממתין לאישור שלכם</span>}
+              {t.approval && (
+                <div className="mt-4 flex min-h-[4.5rem] items-center gap-4">
+                  <button type="button" className={`demo-approve ${approved ? "is-ok" : ""}`} aria-disabled={approved} onClick={approved ? undefined : approve}>
+                    {approved && <DrawCheck className="h-5 w-5" />}
+                    {approved ? "אושר (הדגמה)" : "אישור (הדגמה)"}
+                  </button>
+                  {approved && <LikeOnce className="w-[4.5rem]" />}
+                </div>
+              )}
             </>
           ) : (
             <p className="mt-2 text-base text-muted-foreground">הסוכן עובד על זה…</p>
@@ -125,6 +134,7 @@ export const AgentDemo = () => {
         </div>
       </div>
 
+      <p className="sr-only" role="status">{approved ? "אושר, בהדגמה בלבד. שום דבר לא נשלח." : ""}</p>
       <p className="mt-5 text-xs text-muted-foreground">
         המחשה בלבד, עם נתוני דמה: שום הודעה לא נשלחת ושום מערכת לא מופעלת כאן. אצלכם הסוכן נבנה על הכלים של העסק ועוצר לאישור שלכם.
       </p>

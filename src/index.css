@@ -773,3 +773,64 @@ html {
 .ai-ask:hover { color: hsl(var(--foreground)); border-color: hsl(var(--primary) / 0.4); }
 .diag-code { background: hsl(var(--surface-2)); border: 1px solid hsl(var(--border)); }
 .diag-code pre { color: hsl(var(--foreground)); }
+
+/* ===== תנועה עם משמעות (25.12.2026): כל דבר רץ פעם אחת ===== */
+/* קו שמצויר: ✓, חוט הנורה */
+.draw-line { stroke-dasharray: 1; animation: draw-line 450ms ease-out backwards; }
+@keyframes draw-line { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+
+/* דמו הסוכן: הקו מתמלא בין השלבים, והתוצאה עולה כשהיא מוכנה */
+.demo-step { position: relative; }
+.demo-step:not(:last-child)::before,
+.demo-step:not(:last-child)::after {
+  content: ""; position: absolute; inset-inline-start: calc(0.75rem - 1px); top: 1.6rem; bottom: -0.6rem; width: 2px; background: hsl(var(--border));
+}
+.demo-step:not(:last-child)::after { background: hsl(var(--primary)); transform: scaleY(0); transform-origin: top; transition: transform 700ms ease-out; }
+.demo-step.done:not(:last-child)::after { transform: scaleY(1); }
+.demo-step-mark { position: relative; z-index: 1; background: hsl(var(--card)); }
+.demo-result { transition: opacity 400ms, border-color 400ms, transform 500ms cubic-bezier(0.2, 0.7, 0.2, 1); }
+.demo-result.on { transform: translateY(-4px); }
+.demo-result { min-height: 15.75rem; }
+@media (max-width: 1023px) { .demo-result { min-height: 17.5rem; } }
+.demo-approve {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 48px; padding: 0 1.25rem; border-radius: 14px;
+  font-weight: 700; background: hsl(var(--primary)); color: hsl(var(--primary-foreground));
+}
+.demo-approve.is-ok { background: hsl(var(--accent) / 0.15); color: hsl(var(--foreground)); cursor: default; }
+.demo-approve:focus-visible, .support-call:focus-visible { outline: 3px solid hsl(var(--primary)); outline-offset: 2px; }
+
+/* תמיכה מרחוק: ההדגשה עוברת לשלב 2 */
+.support-step.is-done small::before { display: none; }
+.support-step { transition: background-color 500ms, border-color 500ms; }
+.support-call {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 48px; margin-top: 0.25rem; padding: 0 1rem; border-radius: 14px;
+  font-weight: 700; background: hsl(var(--primary)); color: hsl(var(--primary-foreground)); animation: ai-in-soft 400ms ease-out backwards;
+}
+@keyframes ai-in-soft { from { opacity: 0; transform: translateY(6px); } }
+
+/* כרטיסי שירות: כל אייקון עושה פעולה אחת כשהכרטיס נכנס למסך */
+.icon-tile [class*="move-"], .icon-tile [class*="move-"] * { animation-play-state: paused; }
+.reveal.is-in .icon-tile [class*="move-"], .reveal.is-in .icon-tile [class*="move-"] * { animation-play-state: running; }
+[class*="move-"] { --wait: calc(500ms + var(--reveal-delay, 0ms)); overflow: visible; }
+[class*="move-"].is-again { --wait: 0ms; }
+.move-check .draw-line, .move-bulb .draw-line { animation-delay: var(--wait); animation-duration: 700ms; }
+.move-wrench { transform-origin: 30% 70%; animation: move-wrench 900ms ease-in-out var(--wait) backwards; }
+@keyframes move-wrench { 0%, 100% { transform: none; } 45%, 60% { transform: rotate(-90deg); } }
+.move-nod { transform-origin: 50% 90%; animation: move-nod 800ms ease-in-out var(--wait) backwards; }
+@keyframes move-nod { 0%, 100% { transform: none; } 30% { transform: rotate(-14deg) translateY(1px); } 65% { transform: rotate(6deg); } }
+.move-windows path:nth-child(n + 4) { animation: move-on 260ms ease-out calc(var(--wait) + var(--i) * 170ms) backwards; }
+.move-windows path:nth-child(7) { --i: 0; } .move-windows path:nth-child(6) { --i: 1; } .move-windows path:nth-child(5) { --i: 2; } .move-windows path:nth-child(4) { --i: 3; }
+@keyframes move-on { from { opacity: 0; } }
+.move-join path:nth-child(n + 2) { animation: move-join 700ms cubic-bezier(0.2, 0.7, 0.2, 1) var(--wait) backwards; }
+@keyframes move-join { from { opacity: 0; transform: translate(5px, -5px); } }
+.move-join path:nth-child(n + 4) { animation-name: move-join-low; }
+@keyframes move-join-low { from { opacity: 0; transform: translate(-5px, 5px); } }
+
+/* "עצירת אנימציות" בתפריט הנגישות: הכול עומד במצב הסופי שלו */
+html.motion-off *, html.motion-off *::before, html.motion-off *::after {
+  animation-duration: 0.001ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important; transition-delay: 0s !important; scroll-behavior: auto !important;
+}
+html.motion-off .btn-shine::after, html.motion-off .demo-scan { display: none; }
+html.motion-off .reveal { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .demo-step::after { transition: none !important; } }

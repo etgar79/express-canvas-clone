@@ -7,7 +7,8 @@ import {
   DialogTitle,
   DialogDescription,
 } from "@/components/ui/dialog";
-import { Accessibility, Plus, Minus, Eye, Link2, Moon, Sun } from "lucide-react";
+import { Accessibility, Plus, Minus, Eye, Link2, Moon, Sun, CirclePause, CirclePlay } from "lucide-react";
+import { setMotionOff, useMotionOff } from "@/lib/motion";
 
 export const AccessibilityMenu = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -15,6 +16,7 @@ export const AccessibilityMenu = () => {
   const [highContrast, setHighContrast] = useState(false);
   const [highlightLinks, setHighlightLinks] = useState(false);
   const [isDark, setIsDark] = useState(false);
+  const motionOff = useMotionOff();
 
   useEffect(() => {
     document.documentElement.style.fontSize = `${fontSize}%`;
@@ -49,6 +51,7 @@ export const AccessibilityMenu = () => {
     setHighContrast(false);
     setHighlightLinks(false);
     setIsDark(false);
+    setMotionOff(false);
   };
 
   return (
@@ -69,7 +72,7 @@ export const AccessibilityMenu = () => {
               תפריט נגישות
             </DialogTitle>
             <DialogDescription>
-              התאימו את האתר לצרכים שלכם: גודל טקסט, ניגודיות, הדגשת קישורים ומצב תצוגה.
+              התאימו את האתר לצרכים שלכם: גודל טקסט, ניגודיות, הדגשת קישורים, עצירת אנימציות ומצב תצוגה.
             </DialogDescription>
           </DialogHeader>
 
@@ -122,6 +125,17 @@ export const AccessibilityMenu = () => {
             >
               <Link2 className="h-4 w-4 ml-2" />
               הדגישו קישורים
+            </Button>
+
+            {/* Stop motion */}
+            <Button
+              variant={motionOff ? "default" : "outline"}
+              className="w-full justify-start"
+              onClick={() => setMotionOff(!motionOff)}
+              aria-pressed={motionOff}
+            >
+              {motionOff ? <CirclePlay className="h-4 w-4 ml-2" /> : <CirclePause className="h-4 w-4 ml-2" />}
+              עצירת אנימציות
             </Button>
 
             {/* Dark Mode */}

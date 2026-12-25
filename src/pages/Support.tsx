@@ -8,7 +8,8 @@ import { whatsappUrl } from "@/lib/whatsapp.mjs";
 import { useReveal } from "@/hooks/use-reveal";
 import { Mail, Smartphone, Apple, FileText, Package, Bot, Terminal, LockKeyhole, MonitorSmartphone, MessageCircle, Phone, ArrowLeft } from "lucide-react";
 import { Link } from "react-router-dom";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
+import { DrawCheck } from "@/components/DrawCheck";
 import type { LucideIcon } from "lucide-react";
 
 type Tool = { icon: LucideIcon; title: string; description: string; href: string; external: boolean; cta: string };
@@ -110,6 +111,7 @@ const ToolCard = ({ tool }: { tool: Tool }) => {
 
 const Support = () => {
   useReveal();
+  const [opened, setOpened] = useState(false); // לחצו על "התחברו עכשיו". לא יודעים אם ההורדה הסתיימה, ולכן לא כותבים את זה.
   useEffect(() => {
     document.title = "ללקוחות קיימים | Tech Therapy – אתגר אהרוני";
     let description = document.querySelector<HTMLMetaElement>('meta[name="description"]');
@@ -161,16 +163,22 @@ const Support = () => {
                   <b className="font-semibold text-foreground">תמיכה מרחוק</b>
                   <span className="ms-auto text-muted-foreground">שני צעדים</span>
                 </div>
-                <div className="ai-tile ai-tile-hot flex !min-h-0">
-                  <small>שלב 1</small>
+                <div className={`ai-tile support-step flex !min-h-0 ${opened ? "is-done" : "ai-tile-hot"}`}>
+                  <small>שלב 1{opened && <DrawCheck className="h-5 w-5 text-primary dark:text-foreground" />}</small>
                   <p className="text-xl font-bold text-foreground">לוחצים על הכפתור ומורידים את התוכנה</p>
                 </div>
-                <div className="ai-tile mt-3 flex !min-h-0">
+                <div className={`ai-tile support-step mt-3 flex !min-h-0 ${opened ? "ai-tile-hot" : ""}`}>
                   <small>שלב 2</small>
                   <p className="text-lg font-semibold text-foreground">מקריאים לי את המספר שמופיע. אתם רואים הכול ויכולים לנתק בכל רגע.</p>
+                  {opened && (
+                    <a href="tel:+972545368629" className="support-call">
+                      <Phone className="h-5 w-5" aria-hidden="true" />התקשרו להקריא את המספר
+                    </a>
+                  )}
                 </div>
+                <p className="sr-only" role="status">{opened ? "עוברים לשלב 2: התקשרו להקריא לי את המספר שמופיע בתוכנה." : ""}</p>
                 <Button asChild size="lg" className="btn-shine mt-4 min-h-14 w-full rounded-2xl px-8 text-lg font-bold text-navy-950 hover:brightness-105" style={{ background: "var(--gradient-button)" }}>
-                  <a href={byTitle("תמיכה מרחוק").href} target="_blank" rel="noopener noreferrer"><MonitorSmartphone className="ml-2 h-5 w-5" />התחברו עכשיו</a>
+                  <a href={byTitle("תמיכה מרחוק").href} target="_blank" rel="noopener noreferrer" onClick={() => setOpened(true)}><MonitorSmartphone className="ml-2 h-5 w-5" />התחברו עכשיו</a>
                 </Button>
               </div>
             </div>

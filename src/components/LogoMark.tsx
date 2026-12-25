@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef } from "react";
+import { isMotionOff, isStill, useMotionOff } from "@/lib/motion";
 import emblem from "@/assets/logo-emblem-clean-256.webp";
 import emblemLarge from "@/assets/logo-emblem-clean-512.webp";
 import sprite from "@/assets/logo-like-sprite.webp";
@@ -13,6 +14,9 @@ const START_MS = 900;
 const LOOP_MS = 2500; // תנועה של 1.4 שניות ונשימה קצרה
 const CALM_MS = 8000;
 const CALM_TIMES = 3;
+const LIKE_FRAME = 20; // האגודל למעלה, חד
+
+const framePos = (n: number) => `${((n % COLS) / (COLS - 1)) * 100}% ${(Math.floor(n / COLS) / (ROWS - 1)) * 100}%`;
 
 /** "הפחתת תנועה" (גם חיסכון בסוללה באנדרואיד): היד זזה במקום, שלוש פעמים, בלי לופ ובלי שהלוגו גדל. */
 const calm = () => !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
@@ -32,11 +36,12 @@ export const LogoMark = ({ className, large = false, alt = "" }: LogoMarkProps) 
   const raf = useRef(0);
   const ready = useRef(false);
   const sheet = large ? spriteLarge : sprite;
+  const stopped = useMotionOff();
 
   const play = useCallback(() => {
     const i = img.current;
     const h = hand.current;
-    if (!i || !h || !ready.current || raf.current) return;
+    if (!i || !h || !ready.current || raf.current || isMotionOff()) return;
     const zoom = calm() ? 0 : large ? 0.12 : 0.3;
     let start = 0;
     const tick = (now: number) => {
@@ -50,7 +55,7 @@ export const LogoMark = ({ className, large = false, alt = "" }: LogoMarkProps) 
         raf.current = 0;
         return;
       }
-      h.style.backgroundPosition = `${((n % COLS) / (COLS - 1)) * 100}% ${(Math.floor(n / COLS) / (ROWS - 1)) * 100}%`;
+      h.style.backgroundPosition = framePos(n);
       h.style.transform = `scale(${1 + zoom * Math.min(1, Math.sin(Math.PI * p) * 1.4)})`;
       h.style.opacity = "1";
       i.style.opacity = "0";
@@ -60,7 +65,9 @@ export const LogoMark = ({ className, large = false, alt = "" }: LogoMarkProps) 
   }, [large]);
 
   useEffect(() => {
-    if (!box.current) return;
+    if (!box.current || stopped) return;
+    const still = img.current;
+    const moving = hand.current;
     let alive = true;
     let timer = 0;
     let left = 0;
@@ -91,8 +98,11 @@ export const LogoMark = ({ className, large = false, alt = "" }: LogoMarkProps) 
       window.clearTimeout(timer);
       cancelAnimationFrame(raf.current);
       raf.current = 0;
+      // עצירה באמצע התנועה מחזירה את הלוגו הרגיל
+      if (still) still.style.opacity = "";
+      if (moving) { moving.style.opacity = "0"; moving.style.transform = ""; }
     };
-  }, [play, sheet]);
+  }, [play, sheet, stopped]);
 
   return (
     <span ref={box} className={`relative block ${className}`} onPointerEnter={play}>
@@ -114,5 +124,35 @@ export const LogoMark = ({ className, large = false, alt = "" }: LogoMarkProps) 
         style={{ width: `${(267 / 256) * 100}%`, backgroundSize: `${COLS * 100}% ${ROWS * 100}%`, transformOrigin: "48% 50%" }}
       />
     </span>
+  );
+};
+
+/** היד של הלוגו עושה לייק פעם אחת ונשארת שם. בלי תנועה: תמונה של הלייק. */
+export const LikeOnce = ({ className }: { className: string }) => {
+  const el = useRef<HTMLSpanElement>(null);
+
+  useEffect(() => {
+    const h = el.current;
+    if (!h || isStill()) return;
+    let raf = 0;
+    let start = 0;
+    const tick = (now: number) => {
+      start ||= now;
+      const n = isMotionOff() ? LIKE_FRAME : Math.min(LIKE_FRAME, Math.floor(((now - start) / 1000) * FPS));
+      h.style.backgroundPosition = framePos(n);
+      if (n < LIKE_FRAME) raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, []);
+
+  return (
+    <span
+      ref={el}
+      aria-hidden="true"
+      data-like=""
+      className={`block ${className}`}
+      style={{ aspectRatio: "267 / 256", backgroundImage: `url(${sprite})`, backgroundSize: `${COLS * 100}% ${ROWS * 100}%`, backgroundPosition: framePos(LIKE_FRAME) }}
+    />
   );
 };

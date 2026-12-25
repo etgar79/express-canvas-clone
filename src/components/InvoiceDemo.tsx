@@ -1,3 +1,4 @@
+import { isStill } from "@/lib/motion";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { CheckCircle2, Play, RotateCcw, ScanLine } from "lucide-react";
 
@@ -30,8 +31,7 @@ export const InvoiceDemo = () => {
   const run = useCallback(() => {
     clear();
     started.current = true;
-    const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-    if (reduce) {
+    if (isStill()) {
       setShown(FIELDS.length);
       setElapsed(0);
       setPhase("done");

@@ -1,3 +1,4 @@
+import { isStill } from "@/lib/motion";
 import { useEffect, useRef, useState } from "react";
 import { Pause, Play, RotateCcw, MessageCircle, ArrowLeft, Check, PenLine, X } from "lucide-react";
 import { whatsappUrl } from "@/lib/whatsapp.mjs";
@@ -163,14 +164,9 @@ export const DecisionDemo = () => {
   const [decisions, setDecisions] = useState(0);
   const [outcome, setOutcome] = useState<"ok" | "no" | null>(null);
   const [finished, setFinished] = useState(false);
-  const reduce = useRef(false);
   const cardRef = useRef<HTMLDivElement>(null);
   const nextRef = useRef<HTMLButtonElement>(null);
   const focusCard = useRef(false);
-
-  useEffect(() => {
-    reduce.current = !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-  }, []);
 
   const t = TASKS[task];
   const flags: Flags = Object.fromEntries(lessons.map((l) => [l.id, true]));
@@ -179,7 +175,7 @@ export const DecisionDemo = () => {
   useEffect(() => {
     if (phase !== "work" || paused) return;
     const total = fixing ? 1 : t.steps.length;
-    if (reduce.current) {
+    if (isStill()) {
       setStep(total);
       setPhase("decide");
       setFixing(false);
