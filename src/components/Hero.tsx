@@ -23,10 +23,10 @@ export const Hero = () => (
         <div>
           <p className="eyebrow">Tech Therapy · IT ו-AI לעסקים · פרדס חנה והסביבה</p>
           <h1 className="font-display mt-5 text-[2.6rem] leading-[1.08] sm:text-6xl lg:text-[4.4rem] font-bold text-foreground">
-            טכנולוגיה שעובדת <span className="text-accent-text">בשביל אנשים.</span>
+            טכנולוגיה שעובדת <span className="text-accent-text">בשבילך.</span>
           </h1>
           <p className="mt-6 max-w-xl text-lg md:text-xl leading-relaxed text-muted-foreground">
-            אנחנו מאמינים שטכנולוגיה טובה מאפשרת לאנשים ולעסקים להתמקד במה שחשוב להם.
+            אנחנו מאמינים שטכנולוגיה במיטבה היא טכנולוגיה שמרגישה טבעית. לכן אנחנו הופכים מחשבים, אוטומציה ו-AI לפשוטים, חכמים ומותאמים לאנשים.
           </p>
 
           <div className="mt-9 grid gap-4 sm:grid-cols-2" role="group" aria-label="במה אפשר לעזור?">
