@@ -10,8 +10,12 @@ const COLS = 7;
 const ROWS = 6;
 const FPS = 30;
 const START_MS = 900;
-const AGAIN_MS = 8000;
-const TIMES = 3; // בכל פעם שהלוגו נכנס למסך
+const LOOP_MS = 2500; // תנועה של 1.4 שניות ונשימה קצרה
+const CALM_MS = 8000;
+const CALM_TIMES = 3;
+
+/** "הפחתת תנועה" (גם חיסכון בסוללה באנדרואיד): היד זזה במקום, שלוש פעמים, בלי לופ ובלי שהלוגו גדל. */
+const calm = () => !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 
 interface LogoMarkProps {
   className: string;
@@ -20,7 +24,7 @@ interface LogoMarkProps {
   alt?: string;
 }
 
-/** הלוגו: היד יוצאת, עושה לייק וחוזרת. שלוש פעמים כשהוא נכנס למסך, ושוב במעבר עכבר או בנגיעה. */
+/** הלוגו: היד יוצאת, עושה לייק וחוזרת. בלופ כל עוד הוא על המסך, וגם במעבר עכבר או בנגיעה. */
 export const LogoMark = ({ className, large = false, alt = "" }: LogoMarkProps) => {
   const box = useRef<HTMLSpanElement>(null);
   const img = useRef<HTMLImageElement>(null);
@@ -33,8 +37,7 @@ export const LogoMark = ({ className, large = false, alt = "" }: LogoMarkProps) 
     const i = img.current;
     const h = hand.current;
     if (!i || !h || !ready.current || raf.current) return;
-    // "הפחתת תנועה" (גם חיסכון בסוללה באנדרואיד): היד זזה במקום, בלי שהלוגו גדל
-    const zoom = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ? 0 : large ? 0.12 : 0.3;
+    const zoom = calm() ? 0 : large ? 0.12 : 0.3;
     let start = 0;
     const tick = (now: number) => {
       start ||= now;
@@ -63,7 +66,7 @@ export const LogoMark = ({ className, large = false, alt = "" }: LogoMarkProps) 
     let left = 0;
     const next = () => {
       play();
-      if (--left > 0) timer = window.setTimeout(next, AGAIN_MS);
+      if (--left > 0) timer = window.setTimeout(next, calm() ? CALM_MS : LOOP_MS);
     };
     const begin = () => {
       if (ready.current) return next();
@@ -78,7 +81,7 @@ export const LogoMark = ({ className, large = false, alt = "" }: LogoMarkProps) 
     };
     const seen = new IntersectionObserver(([e]) => {
       window.clearTimeout(timer);
-      left = e.isIntersecting ? TIMES : 0;
+      left = !e.isIntersecting ? 0 : calm() ? CALM_TIMES : Infinity;
       if (e.isIntersecting) timer = window.setTimeout(begin, START_MS);
     }, { threshold: 0.6 });
     seen.observe(box.current);
