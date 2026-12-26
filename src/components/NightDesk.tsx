@@ -8,7 +8,7 @@ type Card = { tag: string; title: string; chips: string[]; hot?: boolean };
 export const NightDesk = ({ cards }: { cards: Card[] }) => {
   const { ref, cls } = useScene<HTMLDivElement>({ ms: 5000, threshold: 0.45 });
   return (
-    <div ref={ref} className={`ai-desk night-desk mx-auto mt-14 max-w-[1060px] text-right ${cls}`} role="img" aria-label="המחשה: מה קורה במערכות העסק בלילה, עד הבוקר – גיבוי הושלם, עדכוני אבטחה הותקנו, מדפסת תוקנה מרחוק">
+    <div ref={ref} className={`ai-desk night-desk mx-auto mt-14 max-w-[1060px] text-right ${cls}`} role="img" aria-label={`המחשה: מה קורה במערכות העסק בלילה, עד הבוקר. ${cards.map((c) => c.title).join(". ")}`}>
       <div className="flex items-center gap-5 px-1.5 pb-4 text-sm text-muted-foreground" aria-hidden="true">
         <b className="whitespace-nowrap font-semibold text-foreground">מצב המערכות הבוקר</b>
         <span className="ms-auto inline-flex items-center gap-2 text-muted-foreground">המחשה · נתוני דמה</span>
