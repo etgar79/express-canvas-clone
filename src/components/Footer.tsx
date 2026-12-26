@@ -15,7 +15,8 @@ export const Footer = () => {
         <div className="grid grid-cols-1 gap-10 md:grid-cols-12 mb-12">
           <div className="md:col-span-5">
             <BrandLogo />
-            <p className="mt-5 max-w-sm text-sm leading-relaxed text-muted-foreground">
+            <p className="mt-5 text-base font-bold text-foreground">טכנולוגיה שעובדת בשבילך</p>
+            <p className="mt-2 max-w-sm text-sm leading-relaxed text-muted-foreground">
               ייעוץ והטמעת טכנולוגיה לעסקים, בגישה אישית. תמיכת IT, שירותי AI ואוטומציות בפרדס חנה-כרכור, חדרה, בנימינה, זכרון יעקב וקיסריה.
             </p>
           </div>
