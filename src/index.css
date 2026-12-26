@@ -766,6 +766,34 @@ html {
 .ai-chip { border-color: hsl(var(--border)); color: hsl(var(--muted-foreground)); background: hsl(var(--card)); }
 .ai-tile-hot { background: hsl(var(--accent) / 0.12); border-color: hsl(var(--accent) / 0.45); }
 .ai-tile-hot small, .ai-tile-hot h3, .ai-tile-hot .ai-chip { color: hsl(var(--foreground)); border-color: hsl(var(--accent) / 0.45); }
+
+/* הלילה שעבר: מהירח לשמש, והמשימות מסומנות בדרך */
+.night-sky { position: relative; height: 44px; overflow: hidden; border-radius: 12px; background: linear-gradient(270deg, hsl(var(--surface-2)), hsl(var(--accent) / 0.4)); }
+.night-dark { position: absolute; inset: 0; opacity: 0; background:
+  radial-gradient(circle at 7% 30%, hsl(0 0% 100% / 0.9) 1px, transparent 1.6px), radial-gradient(circle at 13% 72%, hsl(0 0% 100% / 0.6) 0.8px, transparent 1.4px), radial-gradient(circle at 24% 22%, hsl(0 0% 100% / 0.7) 0.9px, transparent 1.5px), radial-gradient(circle at 33% 60%, hsl(0 0% 100% / 0.9) 1px, transparent 1.6px), radial-gradient(circle at 41% 28%, hsl(0 0% 100% / 0.5) 0.8px, transparent 1.4px), radial-gradient(circle at 52% 74%, hsl(0 0% 100% / 0.8) 1px, transparent 1.6px), radial-gradient(circle at 63% 24%, hsl(0 0% 100% / 0.9) 1.1px, transparent 1.7000000000000002px), radial-gradient(circle at 71% 58%, hsl(0 0% 100% / 0.5) 0.8px, transparent 1.4px), radial-gradient(circle at 82% 34%, hsl(0 0% 100% / 0.8) 1px, transparent 1.6px), radial-gradient(circle at 91% 70%, hsl(0 0% 100% / 0.6) 0.9px, transparent 1.5px),
+  linear-gradient(270deg, hsl(var(--navy-950)), hsl(var(--navy-800))); }
+.night-ride { position: absolute; inset: 4px; transform: none; }
+.night-orb { position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: hsl(var(--accent)); color: hsl(var(--navy-950)); }
+.night-orb svg { grid-area: 1 / 1; } .night-moon { opacity: 0; }
+.night-hours { display: flex; justify-content: space-between; padding: 6px 6px 14px; font-size: 0.8125rem; font-weight: 600; font-variant-numeric: tabular-nums; color: hsl(var(--muted-foreground)); }
+.night-tile { position: relative; opacity: 1; transform: none; animation: none; }
+.night-tile small::before { display: none; }
+.night-box { display: grid; place-items: center; width: 18px; height: 18px; border-radius: 6px; background: hsl(var(--primary)); color: hsl(var(--primary-foreground)); }
+.night-tile::after { content: ""; position: absolute; inset: -1px; border-radius: inherit; border: 2px solid hsl(var(--accent)); opacity: 0; pointer-events: none; }
+.scene-wait .night-dark { opacity: 1; } .scene-wait .night-ride { transform: translateX(calc(100% - 36px)); }
+.scene-wait .night-moon { opacity: 1; } .scene-wait .night-sun { opacity: 0; }
+.night-tile { --at: calc(900ms + var(--i) * 560ms); }
+@media (max-width: 639px) { .night-tile { --at: calc(1100ms + var(--i) * 1150ms); } }
+.scene-wait .night-box { opacity: 0.18; } .scene-wait .night-box svg { opacity: 0; }
+.scene-play .night-ride { animation: s-night 4000ms cubic-bezier(0.35, 0.1, 0.55, 1) 300ms both; }
+.scene-play .night-dark { animation: s-out 1800ms ease-in 2300ms both; }
+.scene-play .night-moon { animation: s-out 500ms ease-out 3300ms both; } .scene-play .night-sun { animation: s-in 500ms ease-out 3300ms both; }
+.scene-play .night-box { animation: s-box 350ms ease-out var(--at) both; }
+.scene-play .night-box .draw-line { animation-delay: calc(var(--at) + 150ms); }
+.scene-play .night-tile::after { animation: tile-glow 1100ms ease-out var(--at) both; }
+@keyframes s-night { from { transform: translateX(calc(100% - 36px)); } }
+@keyframes s-box { from { opacity: 0.18; } to { opacity: 1; } }
+@keyframes tile-glow { 0%, 100% { opacity: 0; } 30% { opacity: 0.8; } }
 .ai-ask {
   margin-top: 0.75rem; background: hsl(var(--card)); border: 1px solid hsl(var(--border)); border-radius: 16px;
   color: hsl(var(--foreground)); font-weight: 600;

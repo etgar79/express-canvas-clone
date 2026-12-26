@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { faqs } from "@/components/FAQ";
 import { whatsappUrl } from "@/lib/whatsapp.mjs";
+import { NightDesk } from "@/components/NightDesk";
 import { useReveal } from "@/hooks/use-reveal";
 import supportPhoto from "@/assets/people-support.webp";
 import { CheckCircle2, MessageCircle, Phone, Monitor, Building2, Briefcase } from "lucide-react";
@@ -112,24 +113,7 @@ const ItMaintenance = () => {
             </div>
 
             <div className="text-center">
-            <div className="ai-desk mx-auto mt-14 max-w-[1060px] text-right" role="img" aria-label="המחשה: מצב המערכות בעסק הבוקר – גיבוי הושלם, עדכוני אבטחה הותקנו, מדפסת תוקנה מרחוק, תיבת מייל נפתחה, רשת ושרת תקינים, חידוש דומיין מטופל">
-              <div className="flex items-center gap-5 px-1.5 pb-4 text-sm text-muted-foreground" aria-hidden="true">
-                <b className="whitespace-nowrap font-semibold text-foreground">מצב המערכות הבוקר</b>
-                <span className="hidden sm:inline">גיבויים</span>
-                <span className="hidden sm:inline">אבטחה</span>
-                <span className="hidden sm:inline">רשת</span>
-                <span className="ms-auto inline-flex items-center gap-2 text-muted-foreground">המחשה · נתוני דמה</span>
-              </div>
-              <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3" aria-hidden="true">
-                {deskCards.map((c, i) => (
-                  <div key={c.title} className={`ai-tile ${c.hot ? "ai-tile-hot" : ""} ${i >= 3 ? "hidden sm:flex" : "flex"}`} style={{ animationDelay: `${i * 0.15}s` }}>
-                    <small>{c.tag}</small>
-                    <h3>{c.title}</h3>
-                    <div className="mt-auto flex flex-wrap gap-1.5">{c.chips.map((ch) => <span key={ch} className="ai-chip">{ch}</span>)}</div>
-                  </div>
-                ))}
-              </div>
-            </div>
+            <NightDesk cards={deskCards} />
             <a href={whatsappUrl('maintenance')} target="_blank" rel="noopener noreferrer" className="ai-ask mx-auto max-w-[1060px]">
               <span>מה הכי מעצבן אתכם היום במחשבים של העסק?</span>
               <span className="ai-ask-btn" aria-hidden="true"><MessageCircle className="h-5 w-5" /></span>
