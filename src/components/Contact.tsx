@@ -1,5 +1,6 @@
 import { whatsappUrl } from "@/lib/whatsapp.mjs";
 import { Mail, Phone, MessageCircle, MonitorSmartphone, ArrowLeft } from "lucide-react";
+import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { Link } from "react-router-dom";
 import supportPhoto from "@/assets/people-support.webp";
 
@@ -23,16 +24,7 @@ export const Contact = () => (
             טכנאי מחשבים ושירותי AI בפרדס חנה ובאזור – שיחת היכרות קצרה וללא עלות, ואתם יודעים בדיוק מה עושים הלאה.
           </p>
           <div className="mt-8 flex flex-col sm:flex-row gap-3">
-            <a
-              href={whatsappUrl()}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-shine inline-flex min-h-14 items-center justify-center gap-2 rounded-2xl px-8 text-lg font-bold text-navy-950 hover:brightness-105"
-              style={{ background: "var(--gradient-button)" }}
-            >
-              <MessageCircle className="h-5 w-5" aria-hidden="true" />
-              דברו איתי בוואטסאפ
-            </a>
+            <WhatsAppButton />
             <a href="tel:+972545368629" className="inline-flex min-h-14 items-center justify-center gap-2 rounded-2xl border border-border bg-card px-7 text-base font-semibold text-foreground hover:border-primary/40">
               <Phone className="h-5 w-5 text-primary" aria-hidden="true" />
               התקשרו עכשיו
