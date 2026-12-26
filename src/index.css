@@ -826,6 +826,28 @@ html {
 .move-join path:nth-child(n + 4) { animation-name: move-join-low; }
 @keyframes move-join-low { from { opacity: 0; transform: translate(-5px, 5px); } }
 
+/* האות מהלוגו לכל שירות */
+.traces-svg { position: absolute; inset: 0; overflow: visible; pointer-events: none; }
+.traces-logo { position: relative; width: 76px; height: 76px; margin: -8px 0 34px; }
+.trace-base { stroke: hsl(var(--border)); stroke-width: 1.5; }
+.trace-lit { stroke: hsl(var(--accent)); stroke-width: 1.5; opacity: 0; transition: opacity 500ms ease-out; }
+.trace-lit circle { fill: hsl(var(--accent)); stroke: hsl(var(--background)); stroke-width: 2; }
+.trace-lit.is-on { opacity: 0.5; }
+html.motion-off .trace-lit { transition: none !important; }
+.trace-spark {
+  position: absolute; left: -5px; top: -5px; width: 10px; height: 10px; border-radius: 50%; opacity: 0; pointer-events: none;
+  background: hsl(var(--accent)); box-shadow: 0 0 0 4px hsl(var(--accent) / 0.18);
+}
+.spark-1, .spark-2, .spark-3, .spark-4 { box-shadow: none; }
+.spark-2, .spark-3 { width: 8px; height: 8px; left: -4px; top: -4px; }
+.spark-4 { width: 6px; height: 6px; left: -3px; top: -3px; }
+.tile-ring { position: absolute; inset: -4px; border-radius: 16px; border: 2px solid hsl(var(--accent)); opacity: 0; animation: tile-ring 1100ms ease-out; }
+@keyframes tile-ring { 0% { opacity: 0; transform: scale(0.88); } 25% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+.icon-tile .is-hold, .icon-tile .is-hold * { animation: none !important; }
+@media (min-width: 768px) {
+  .traces-logo { position: absolute; left: 0; top: 4px; width: 132px; height: 132px; margin: 0; }
+}
+
 /* "עצירת אנימציות" בתפריט הנגישות: הכול עומד במצב הסופי שלו */
 html.motion-off *, html.motion-off *::before, html.motion-off *::after {
   animation-duration: 0.001ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important;

@@ -1,4 +1,6 @@
+import { useState } from "react";
 import { ServiceCard } from "./ServiceCard";
+import { ServiceTraces } from "./ServiceTraces";
 import { Monitor, Bot, Wrench, Lightbulb, Building2, Sparkles } from "lucide-react";
 
 export const Services = () => {
@@ -57,9 +59,12 @@ export const Services = () => {
     }
   ];
 
+  const [cues, setCues] = useState<number[]>(() => services.map(() => 0));
+
   return (
     <section id="services" className="scroll-mt-[68px] lg:scroll-mt-[76px] py-16 md:py-24 bg-background">
       <div className="container px-4">
+       <div className="relative">
         <div className="reveal max-w-3xl mb-10 md:mb-14">
           <p className="eyebrow">מה אני עושה</p>
           <h2 className="font-display mt-4 text-4xl md:text-[3.25rem] font-bold leading-[1.1] text-foreground">
@@ -69,11 +74,13 @@ export const Services = () => {
             שירותי AI, תיקוני מחשבים ופתרונות טכנולוגיים בפרדס חנה – עם גישה אישית לכל לקוח
           </p>
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6">
+        <ServiceTraces onArrive={(i) => setCues((c) => c.map((n, j) => (j === i ? n + 1 : n)))} />
+        <div data-trace-grid="" className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6">
           {services.map((service, index) => (
-            <ServiceCard key={service.title} {...service} delay={(index % 3) * 90} />
+            <ServiceCard key={service.title} {...service} delay={(index % 3) * 90} cue={cues[index]} />
           ))}
         </div>
+       </div>
       </div>
     </section>
   );

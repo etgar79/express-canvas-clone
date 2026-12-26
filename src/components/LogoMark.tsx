@@ -27,10 +27,12 @@ interface LogoMarkProps {
   /** ללוגו הגדול: קובץ בחדות כפולה, שנטען רק כשמגיעים אליו. */
   large?: boolean;
   alt?: string;
+  /** מנוגן רק לפי אות מבחוץ: כל שינוי במספר מפעיל לייק אחד, בלי לופ. */
+  cue?: number;
 }
 
 /** הלוגו: היד יוצאת, עושה לייק וחוזרת. בלופ כל עוד הוא על המסך, וגם במעבר עכבר או בנגיעה. */
-export const LogoMark = ({ className, large = false, alt = "" }: LogoMarkProps) => {
+export const LogoMark = ({ className, large = false, alt = "", cue }: LogoMarkProps) => {
   const box = useRef<HTMLSpanElement>(null);
   const img = useRef<HTMLImageElement>(null);
   const hand = useRef<HTMLSpanElement>(null);
@@ -39,13 +41,15 @@ export const LogoMark = ({ className, large = false, alt = "" }: LogoMarkProps) 
   const rest = useRef<(() => void) | null>(null);
   const sheet = large ? spriteLarge : sprite;
   const stopped = useMotionOff();
+  const cued = cue !== undefined;
+  const waiting = useRef(false); // האות הגיע לפני שהגיליון נטען
 
   const play = useCallback(() => {
     const i = img.current;
     const h = hand.current;
-    if (!i || !h || !ready.current || raf.current || isMotionOff() || isStageBusy()) return;
-    rest.current = logoMoves();
-    const zoom = calm() ? 0 : large ? 0.12 : 0.3;
+    if (!i || !h || !ready.current || raf.current || isMotionOff() || (!cued && isStageBusy())) return;
+    if (!cued) rest.current = logoMoves();
+    const zoom = calm() ? 0 : large || cued ? 0.12 : 0.3;
     let start = 0;
     const tick = (now: number) => {
       start ||= now;
@@ -66,7 +70,7 @@ export const LogoMark = ({ className, large = false, alt = "" }: LogoMarkProps) 
       raf.current = requestAnimationFrame(tick);
     };
     raf.current = requestAnimationFrame(tick);
-  }, [large]);
+  }, [large, cued]);
 
   useEffect(() => {
     if (!box.current || stopped) return;
@@ -76,6 +80,7 @@ export const LogoMark = ({ className, large = false, alt = "" }: LogoMarkProps) 
     let timer = 0;
     let left = 0;
     const next = () => {
+      if (cued) return;
       play();
       if (--left > 0) timer = window.setTimeout(next, calm() ? CALM_MS : LOOP_MS);
     };
@@ -87,13 +92,14 @@ export const LogoMark = ({ className, large = false, alt = "" }: LogoMarkProps) 
         if (!alive || !hand.current) return;
         hand.current.style.backgroundImage = `url(${sheet})`;
         ready.current = true;
+        if (waiting.current) { waiting.current = false; play(); }
         if (left > 0) next();
       }, () => undefined);
     };
     const seen = new IntersectionObserver(([e]) => {
       window.clearTimeout(timer);
       left = !e.isIntersecting ? 0 : calm() ? CALM_TIMES : Infinity;
-      if (e.isIntersecting) timer = window.setTimeout(begin, START_MS);
+      if (e.isIntersecting) timer = window.setTimeout(begin, cued ? 0 : START_MS);
     }, { threshold: 0.6 });
     seen.observe(box.current);
     return () => {
@@ -107,10 +113,16 @@ export const LogoMark = ({ className, large = false, alt = "" }: LogoMarkProps) 
       if (still) still.style.opacity = "";
       if (moving) { moving.style.opacity = "0"; moving.style.transform = ""; }
     };
-  }, [play, sheet, stopped]);
+  }, [play, sheet, stopped, cued]);
+
+  useEffect(() => {
+    if (!cue) return;
+    if (ready.current) play();
+    else waiting.current = true;
+  }, [cue, play]);
 
   return (
-    <span ref={box} className={`relative block ${className}`} onPointerEnter={play}>
+    <span ref={box} className={`relative block ${className}`} onPointerEnter={cued ? undefined : play}>
       <img
         ref={img}
         src={large ? emblemLarge : emblem}

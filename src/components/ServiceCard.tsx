@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { type LucideIcon, ArrowLeft } from "lucide-react";
 import { Link } from "react-router-dom";
 
@@ -21,11 +21,14 @@ interface ServiceCardProps {
   href?: string;
   className?: string;
   delay?: number;
+  /** האייקון מחכה לאות שמגיע מהלוגו: כל שינוי במספר מפעיל אותו פעם אחת. */
+  cue?: number;
 }
 
-export const ServiceCard = ({ icon: Icon, move, title, question, description, benefit, href, className = "", delay = 0 }: ServiceCardProps) => {
+export const ServiceCard = ({ icon: Icon, move, title, question, description, benefit, href, className = "", delay = 0, cue }: ServiceCardProps) => {
   const [again, setAgain] = useState(0); // מפתח חדש מנגן את האייקון מההתחלה
   const replay = () => setAgain((n) => n + 1);
+  useEffect(() => { if (cue) setAgain((n) => n + 1); }, [cue]);
   return (
   <article
     onPointerEnter={(e) => { if (e.pointerType === "mouse") replay(); }}
@@ -33,8 +36,9 @@ export const ServiceCard = ({ icon: Icon, move, title, question, description, be
     className={`group reveal relative flex flex-col rounded-2xl border border-border bg-card p-6 md:p-7 ${href ? "card-lift" : ""} ${className}`}
     style={{ ["--reveal-delay" as string]: `${delay}ms` }}
   >
-    <span className="icon-tile h-12 w-12" aria-hidden="true">
-      <Icon key={again} className={`h-6 w-6 ${move ? `move-${move}` : ""} ${again ? "is-again" : ""}`}>{move && EXTRA[move]}</Icon>
+    <span className="icon-tile relative h-12 w-12" aria-hidden="true">
+      {!!cue && <i key={cue} className="tile-ring" />}
+      <Icon key={again} className={`h-6 w-6 ${move ? `move-${move}` : ""} ${again ? "is-again" : cue !== undefined ? "is-hold" : ""}`}>{move && EXTRA[move]}</Icon>
     </span>
     {question && <p className="mt-6 text-sm font-semibold text-accent-text">{question}</p>}
     <h3 className="mt-1.5 text-xl md:text-2xl font-bold leading-tight text-foreground">{title}</h3>
