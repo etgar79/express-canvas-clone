@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef } from "react";
 import { isMotionOff, isStill, useMotionOff } from "@/lib/motion";
+import { isStageBusy, logoMoves } from "@/lib/stage";
 import emblem from "@/assets/logo-emblem-clean-256.webp";
 import emblemLarge from "@/assets/logo-emblem-clean-512.webp";
 import sprite from "@/assets/logo-like-sprite.webp";
@@ -35,13 +36,15 @@ export const LogoMark = ({ className, large = false, alt = "" }: LogoMarkProps) 
   const hand = useRef<HTMLSpanElement>(null);
   const raf = useRef(0);
   const ready = useRef(false);
+  const rest = useRef<(() => void) | null>(null);
   const sheet = large ? spriteLarge : sprite;
   const stopped = useMotionOff();
 
   const play = useCallback(() => {
     const i = img.current;
     const h = hand.current;
-    if (!i || !h || !ready.current || raf.current || isMotionOff()) return;
+    if (!i || !h || !ready.current || raf.current || isMotionOff() || isStageBusy()) return;
+    rest.current = logoMoves();
     const zoom = calm() ? 0 : large ? 0.12 : 0.3;
     let start = 0;
     const tick = (now: number) => {
@@ -53,6 +56,7 @@ export const LogoMark = ({ className, large = false, alt = "" }: LogoMarkProps) 
         h.style.opacity = "0";
         h.style.transform = "";
         raf.current = 0;
+        rest.current?.();
         return;
       }
       h.style.backgroundPosition = framePos(n);
@@ -98,6 +102,7 @@ export const LogoMark = ({ className, large = false, alt = "" }: LogoMarkProps) 
       window.clearTimeout(timer);
       cancelAnimationFrame(raf.current);
       raf.current = 0;
+      rest.current?.();
       // עצירה באמצע התנועה מחזירה את הלוגו הרגיל
       if (still) still.style.opacity = "";
       if (moving) { moving.style.opacity = "0"; moving.style.transform = ""; }

@@ -57,6 +57,8 @@ export async function prerender({ input = 'dist', output = '.', origin: supplied
     for (const route of PRERENDER_ROUTES) {
       const page = await browser.newPage();
       await page.setViewport({ width: 1280, height: 1800 });
+      // Capture scenes in their final state, never in the middle of a movement.
+      await page.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]);
       // Prerender never needs remote APIs or a visitor session.
       await page.setRequestInterception(true);
       page.on('request', request => {
