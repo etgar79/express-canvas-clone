@@ -9,6 +9,7 @@ import { useReveal } from "@/hooks/use-reveal";
 import { Mail, Smartphone, Apple, FileText, Package, Bot, Terminal, LockKeyhole, MonitorSmartphone, MessageCircle, Phone, ArrowLeft } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useEffect, useState } from "react";
+import { RemoteScene } from "@/components/RemoteScene";
 import { DrawCheck } from "@/components/DrawCheck";
 import type { LucideIcon } from "lucide-react";
 
@@ -180,6 +181,7 @@ const Support = () => {
                 <Button asChild size="lg" className="btn-shine mt-4 min-h-14 w-full rounded-2xl px-8 text-lg font-bold text-navy-950 hover:brightness-105" style={{ background: "var(--gradient-button)" }}>
                   <a href={byTitle("תמיכה מרחוק").href} target="_blank" rel="noopener noreferrer" onClick={() => setOpened(true)}><MonitorSmartphone className="ml-2 h-5 w-5" />התחברו עכשיו</a>
                 </Button>
+                <RemoteScene />
               </div>
             </div>
           </div>

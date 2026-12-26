@@ -808,6 +808,51 @@ html {
 }
 @keyframes ai-in-soft { from { opacity: 0; transform: translateY(6px); } }
 
+/* תמיכה מרחוק: הסמן שלי במסך שלכם */
+.remote { position: relative; overflow: hidden; border: 1px solid hsl(var(--border)); border-radius: 14px; background: hsl(var(--background)); }
+.remote-bar { display: flex; align-items: center; justify-content: space-between; min-height: 40px; padding: 0 14px; border-bottom: 1px solid hsl(var(--border)); background: hsl(var(--surface-2)); font-size: 0.8125rem; }
+.remote-bar small { margin-inline-start: 6px; font-size: 0.75rem; color: hsl(var(--muted-foreground)); }
+.remote-cut { display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px; border: 1px solid hsl(var(--border)); border-radius: 8px; background: hsl(var(--card)); font-weight: 600; color: hsl(var(--foreground)); }
+.remote-body { display: grid; grid-template-columns: 5.5rem 1fr; align-items: center; gap: 12px; height: 136px; padding: 0 16px; }
+.remote-printer { position: relative; display: grid; place-items: center; height: 100%; color: hsl(var(--primary)); }
+.dark .remote-printer { color: hsl(215 80% 82%); }
+.remote-printer svg { position: relative; }
+.remote-paper { position: absolute; z-index: 1; top: calc(50% + 11px); left: calc(50% - 13px); width: 26px; height: 32px; padding: 7px 5px; display: grid; gap: 3px; align-content: start; background: hsl(var(--card)); border: 1.5px solid hsl(var(--primary)); border-radius: 0 0 4px 4px; transform-origin: top; }
+.remote-paper i { height: 2px; border-radius: 1px; background: hsl(var(--accent)); }
+.remote-msg { display: grid; }
+.remote-msg > div { grid-area: 1 / 1; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+.remote-msg b { font-size: 1.0625rem; color: hsl(var(--foreground)); }
+.remote-before { opacity: 0; }
+.remote-fix, .remote-ok { display: inline-flex; align-items: center; gap: 6px; min-height: 34px; padding: 0 16px; border-radius: 10px; font-size: 0.875rem; font-weight: 700; }
+.remote-fix { background: hsl(var(--primary)); color: hsl(var(--primary-foreground)); }
+.remote-ok { background: hsl(var(--accent) / 0.15); color: hsl(var(--foreground)); }
+/* היעד: אמצע כפתור התיקון, מימין */
+.remote-cursor { position: absolute; top: 128px; right: calc(16px + 5.5rem + 12px + 50px); width: 24px; opacity: 0; }
+.remote-cursor svg { position: relative; fill: hsl(var(--accent)); stroke: hsl(var(--card)); stroke-width: 1.5; }
+.remote-cursor span { position: absolute; top: 20px; left: 16px; padding: 1px 9px; border-radius: 4px 10px 10px 10px; background: hsl(var(--accent)); color: hsl(var(--navy-950)); font-size: 0.8125rem; font-weight: 700; }
+.remote-tap { position: absolute; left: -12px; top: -13px; width: 32px; height: 32px; border-radius: 50%; border: 2px solid hsl(var(--accent)); opacity: 0; }
+.scene-wait .remote-before { opacity: 1; } .scene-wait .remote-after { opacity: 0; } .scene-wait .remote-paper { transform: scaleY(0); }
+.scene-play .remote-before { animation: s-out 170ms ease-out 2230ms both; }
+.scene-play .remote-after { animation: s-in 260ms ease-out 2420ms both; }
+.scene-play .remote-after .draw-line { animation-delay: 2600ms; }
+.scene-play .remote-fix { animation: s-press 320ms ease-in-out 1980ms; }
+.scene-play .remote-paper { animation: s-paper 1100ms cubic-bezier(0.3, 0, 0.2, 1) 2700ms both; }
+.scene-play .remote-cursor { animation: s-cursor 4600ms linear 300ms both; }
+.scene-play .remote-tap { animation: s-tap 600ms ease-out 2050ms both; }
+@keyframes s-press { 50% { transform: scale(0.94); } }
+@keyframes s-paper { from { transform: scaleY(0); } }
+@keyframes s-tap { 0% { opacity: 0; transform: scale(0.4); } 30% { opacity: 1; } 100% { opacity: 0; transform: scale(1.5); } }
+@keyframes s-cursor {
+  0% { opacity: 0; transform: translate(-190px, 46px); animation-timing-function: cubic-bezier(0.3, 0, 0.15, 1); }
+  8% { opacity: 1; }
+  33% { opacity: 1; transform: none; animation-timing-function: ease-in-out; }
+  37.5% { transform: translate(1px, 2px) scale(0.9); }
+  42% { transform: none; }
+  68% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(0.5, 0, 0.7, 0.4); }
+  92% { opacity: 1; }
+  100% { opacity: 0; transform: translate(-210px, 40px); }
+}
+
 /* כרטיסי שירות: כל אייקון עושה פעולה אחת כשהכרטיס נכנס למסך */
 .icon-tile [class*="move-"], .icon-tile [class*="move-"] * { animation-play-state: paused; }
 .reveal.is-in .icon-tile [class*="move-"], .reveal.is-in .icon-tile [class*="move-"] * { animation-play-state: running; }
