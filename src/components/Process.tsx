@@ -1,8 +1,11 @@
+import { MessageCircle, Search, ShieldCheck, Wrench, type LucideIcon } from "lucide-react";
+import { useScene } from "@/hooks/use-scene";
+
 const STEPS = [
-  { title: "שולחים הודעה", text: "וואטסאפ, טלפון או מייל. מספרים לי מה קורה, בלי מונחים טכניים." },
-  { title: "אבחון מהיר", text: "מתחבר מרחוק או מגיע אליכם, ומבין בדיוק מה הבעיה ומה הפתרון." },
-  { title: "פתרון", text: "מתקן, מקים או מטמיע – ומסביר מה עשיתי ולמה, בשפה פשוטה." },
-  { title: "ליווי שוטף", text: "ניטור, עדכונים וגיבויים שרצים ברקע, כדי שהתקלה הבאה לא תגיע." },
+  { icon: MessageCircle, title: "שולחים הודעה", text: "וואטסאפ, טלפון או מייל. מספרים לי מה קורה, בלי מונחים טכניים." },
+  { icon: Search, title: "אבחון מהיר", text: "מתחבר מרחוק או מגיע אליכם, ומבין בדיוק מה הבעיה ומה הפתרון." },
+  { icon: Wrench, title: "פתרון", text: "מתקן, מקים או מטמיע – ומסביר מה עשיתי ולמה, בשפה פשוטה." },
+  { icon: ShieldCheck, title: "ליווי שוטף", text: "ניטור, עדכונים וגיבויים שרצים ברקע, כדי שהתקלה הבאה לא תגיע." },
 ];
 
 const TRUST = [
@@ -11,6 +14,23 @@ const TRUST = [
   { title: "חיבור מוצפן", text: "חיבור מוצפן, רק באישורכם, וכל פעולה מתועדת." },
   { title: "פרטיות ונגישות", text: "מדיניות פרטיות והצהרת נגישות מלאות – כי אמון מתחיל בפרטים הקטנים." },
 ];
+
+/** הקו מתמלא והאייקון נוסע עליו מימין לשמאל. הצעדים רצים בזה אחר זה, כל אחד כשהוא על המסך. */
+const Step = ({ icon: Icon, title, text, i }: { icon: LucideIcon; title: string; text: string; i: number }) => {
+  const { ref, cls } = useScene<HTMLDivElement>({ ms: 800, threshold: 0.7, lead: 450 });
+  return (
+    <li className="reveal path-step" style={{ ["--reveal-delay" as string]: `${i * 110}ms` }}>
+      {/* .reveal מקבל את is-in ישירות ב-DOM, ולכן הסצנה יושבת על אלמנט פנימי */}
+      <div ref={ref} className={`path-in pt-5 ${cls}`}>
+      <span className="path-line" aria-hidden="true" />
+      <span className="path-ride" aria-hidden="true"><span className={`path-dot ${i === 3 ? "is-last" : ""}`}><Icon className="h-[18px] w-[18px]" /></span></span>
+      <span className="font-display text-4xl font-medium text-accent-text tabular-nums" dir="ltr" aria-hidden="true">0{i + 1}</span>
+      <h3 className="mt-3 text-xl font-bold text-foreground">{title}</h3>
+      <p className="mt-2 text-[15px] leading-relaxed text-muted-foreground">{text}</p>
+      </div>
+    </li>
+  );
+};
 
 export const Process = () => (
   <section id="process" className="bg-[hsl(var(--surface-2))] py-16 md:py-24">
@@ -25,11 +45,7 @@ export const Process = () => (
 
       <ol className="grid gap-x-8 gap-y-8 md:grid-cols-2 lg:grid-cols-4">
         {STEPS.map((s, i) => (
-          <li key={s.title} className="reveal border-t-2 border-primary/25 pt-5" style={{ ["--reveal-delay" as string]: `${i * 110}ms` }}>
-            <span className="font-display text-4xl font-medium text-accent-text tabular-nums" dir="ltr" aria-hidden="true">0{i + 1}</span>
-            <h3 className="mt-3 text-xl font-bold text-foreground">{s.title}</h3>
-            <p className="mt-2 text-[15px] leading-relaxed text-muted-foreground">{s.text}</p>
-          </li>
+          <Step key={s.title} {...s} i={i} />
         ))}
       </ol>
 
